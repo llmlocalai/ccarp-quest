@@ -1,0 +1,637 @@
+[
+ {
+  "id": "D4.1-q10",
+  "scenario": "S2",
+  "tag": "D4 · Practice",
+  "stem": "A team sets the pass bar at 88% because the prototype scored 88%. The business requirement says errors above 5% are unacceptable.",
+  "evidence": [
+   "prototype: 88%",
+   "requirement: errors at most 5%"
+  ],
+  "ask": "What should the pass bar be?",
+  "select": 1,
+  "options": [
+   {
+    "t": "88%, the prototype score.",
+    "ok": false,
+    "why": "Anchors to what exists.",
+    "mis": "M3"
+   },
+   {
+    "t": "Derived from the requirement: at least 95% accuracy.",
+    "ok": true,
+    "why": "Bar comes from the business."
+   },
+   {
+    "t": "92%, a compromise.",
+    "ok": false,
+    "why": "Below the requirement.",
+    "mis": "M3"
+   },
+   {
+    "t": "Whatever the next build scores.",
+    "ok": false,
+    "why": "No fixed bar.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Derive the bar from requirements.",
+    "从需求推导门槛。"
+   ],
+   [
+    "Act: Derived from the requirement: at least 95% accuracy.",
+    "行动：设为至少 95%。"
+   ]
+  ],
+  "takeaway": "Requirements set the bar.",
+  "takeawayZh": "需求决定门槛。"
+ },
+ {
+  "id": "D4.1-q11",
+  "scenario": "S1",
+  "tag": "D4 · Practice",
+  "stem": "An eval suite scores single questions only. Real users hold multi-turn conversations and failures appear in turn four.",
+  "evidence": [
+   "suite: single turns",
+   "failures: turn 4"
+  ],
+  "ask": "What should be added?",
+  "select": 1,
+  "options": [
+   {
+    "t": "More single-turn cases.",
+    "ok": false,
+    "why": "Does not cover turn four.",
+    "mis": "M3"
+   },
+   {
+    "t": "Multi-turn conversation cases scored as whole conversations.",
+    "ok": true,
+    "why": "Match the eval to real use."
+   },
+   {
+    "t": "A higher bar.",
+    "ok": false,
+    "why": "Does not cover the gap.",
+    "mis": "M3"
+   },
+   {
+    "t": "Skip evals for conversations.",
+    "ok": false,
+    "why": "Leaves the gap.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Eval what users do.",
+    "评测用户实际做的事。"
+   ],
+   [
+    "Act: Multi-turn conversation cases scored as whole conversations.",
+    "行动：加入整段对话评测。"
+   ]
+  ],
+  "takeaway": "Score whole conversations.",
+  "takeawayZh": "给整段对话打分。"
+ },
+ {
+  "id": "D4.2-q10",
+  "scenario": "S2",
+  "tag": "D4 · Practice",
+  "stem": "A test must confirm that no claim over $10,000 was auto-approved. The log records every action.",
+  "evidence": [
+   "rule: no auto-approval above $10,000",
+   "action log exists"
+  ],
+  "ask": "How should it be tested?",
+  "select": 1,
+  "options": [
+   {
+    "t": "An LLM judge reading outputs.",
+    "ok": false,
+    "why": "Slower and less reliable.",
+    "mis": "M3"
+   },
+   {
+    "t": "Human review of samples only.",
+    "ok": false,
+    "why": "Does not cover all.",
+    "mis": "M3"
+   },
+   {
+    "t": "A prompt reminder.",
+    "ok": false,
+    "why": "Not a test.",
+    "mis": "M2"
+   },
+   {
+    "t": "A code check over the action log.",
+    "ok": true,
+    "why": "Use code for objective rules."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Code checks beat judges for exact rules.",
+    "精确规则用代码检查。"
+   ],
+   [
+    "Act: A code check over the action log.",
+    "行动：对操作日志写代码检查。"
+   ]
+  ],
+  "takeaway": "Prefer deterministic grading.",
+  "takeawayZh": "优先确定性评分。"
+ },
+ {
+  "id": "D4.2-q11",
+  "scenario": "S9",
+  "tag": "D4 · Practice",
+  "stem": "An LLM judge grades answers with the same model that wrote them. Scores are consistently high.",
+  "evidence": [
+   "judge model = author model"
+  ],
+  "ask": "What is the risk and fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "No risk, same model understands best.",
+    "ok": false,
+    "why": "Bias is likely.",
+    "mis": "M3"
+   },
+   {
+    "t": "Use a longer rubric only.",
+    "ok": false,
+    "why": "Does not remove bias.",
+    "mis": "M3"
+   },
+   {
+    "t": "Raise the score threshold.",
+    "ok": false,
+    "why": "Does not fix the judge.",
+    "mis": "M3"
+   },
+   {
+    "t": "Self-preference bias; use a different model and calibrate against human labels.",
+    "ok": true,
+    "why": "Calibrate the judge."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Calibrate judges against humans.",
+    "用人工标注校准评判器。"
+   ],
+   [
+    "Act: Self-preference bias; use a different model and calibrate against human labels.",
+    "行动：换评判模型并校准。"
+   ]
+  ],
+  "takeaway": "A judge needs checking too.",
+  "takeawayZh": "评判器也要被检验。"
+ },
+ {
+  "id": "D4.3-q10",
+  "scenario": "S4",
+  "tag": "D4 · Practice",
+  "stem": "A new prompt raises overall accuracy from 91% to 93%, but accuracy for returns drops from 90% to 80%. A returns guardrail was registered.",
+  "evidence": [
+   "overall +2",
+   "returns -10",
+   "guardrail registered"
+  ],
+  "ask": "What should happen?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Ship, overall improved.",
+    "ok": false,
+    "why": "Violates the guardrail.",
+    "mis": "M3"
+   },
+   {
+    "t": "Do not ship; the guardrail segment failed.",
+    "ok": true,
+    "why": "Respect the registered guardrail."
+   },
+   {
+    "t": "Ship and monitor.",
+    "ok": false,
+    "why": "Known regression.",
+    "mis": "M3"
+   },
+   {
+    "t": "Redefine the metric.",
+    "ok": false,
+    "why": "Changing after results.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Guardrails beat the average.",
+    "护栏优先于平均值。"
+   ],
+   [
+    "Act: Do not ship; the guardrail segment failed.",
+    "行动：不上线。"
+   ]
+  ],
+  "takeaway": "Segment guardrails gate release.",
+  "takeawayZh": "分段护栏决定是否发布。"
+ },
+ {
+  "id": "D4.3-q11",
+  "scenario": "S2",
+  "tag": "D4 · Practice",
+  "stem": "A change affects approvals for a regulated product. The team proposes a live A/B test on customers.",
+  "evidence": [
+   "regulated",
+   "high-risk change"
+  ],
+  "ask": "What is the safer method?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Live A/B on half of customers.",
+    "ok": false,
+    "why": "Exposes customers to risk.",
+    "mis": "M3"
+   },
+   {
+    "t": "Shadow testing against gold answers before any customer exposure.",
+    "ok": true,
+    "why": "Use shadow mode for high-risk changes."
+   },
+   {
+    "t": "Ship to all and monitor.",
+    "ok": false,
+    "why": "No test.",
+    "mis": "M3"
+   },
+   {
+    "t": "Test internally by feel.",
+    "ok": false,
+    "why": "Not measured.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Shadow first when risk is high.",
+    "高风险先做影子测试。"
+   ],
+   [
+    "Act: Shadow testing against gold answers before any customer exposure.",
+    "行动：影子测试。"
+   ]
+  ],
+  "takeaway": "Do not test risk on customers.",
+  "takeawayZh": "不要在客户身上测风险。"
+ },
+ {
+  "id": "D4.4-q10",
+  "scenario": "S9",
+  "tag": "D4 · Practice",
+  "stem": "An assistant states a fact that is not in any source. The team proposes upgrading the model tier.",
+  "evidence": [
+   "hallucinated fact",
+   "proposal: bigger model"
+  ],
+  "ask": "What addresses the cause?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Ground answers with retrieval, require citations and verify claims.",
+    "ok": true,
+    "why": "Ground, do not just scale."
+   },
+   {
+    "t": "Upgrade the tier.",
+    "ok": false,
+    "why": "Does not ground the answer.",
+    "mis": "M4"
+   },
+   {
+    "t": "Add more instructions to be accurate.",
+    "ok": false,
+    "why": "Does not add evidence.",
+    "mis": "M2"
+   },
+   {
+    "t": "Lower the temperature only.",
+    "ok": false,
+    "why": "Does not add evidence.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Grounding fixes hallucination.",
+    "落地依据解决幻觉。"
+   ],
+   [
+    "Act: Ground answers with retrieval, require citations and verify claims.",
+    "行动：检索加引用加验证。"
+   ]
+  ],
+  "takeaway": "Evidence beats instruction.",
+  "takeawayZh": "证据胜过指令。"
+ },
+ {
+  "id": "D4.4-q11",
+  "scenario": "S8",
+  "tag": "D4 · Practice",
+  "stem": "Quality dropped this week but nothing was deployed. A teammate says to roll back.",
+  "evidence": [
+   "no deploy",
+   "quality dropped"
+  ],
+  "ask": "What should be checked?",
+  "select": 1,
+  "options": [
+   {
+    "t": "What changed outside code: the index, the data or the model version.",
+    "ok": true,
+    "why": "Find the real change."
+   },
+   {
+    "t": "Roll back.",
+    "ok": false,
+    "why": "Nothing to roll back.",
+    "mis": "M1"
+   },
+   {
+    "t": "Raise the tier.",
+    "ok": false,
+    "why": "Not diagnosed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Add more examples.",
+    "ok": false,
+    "why": "Not diagnosed.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Read the givens as eliminations.",
+    "把已知条件当排除项。"
+   ],
+   [
+    "Act: What changed outside code: the index, the data or the model version.",
+    "行动：查索引、数据、模型版本。"
+   ]
+  ],
+  "takeaway": "Diagnose by elimination.",
+  "takeawayZh": "用排除法诊断。"
+ },
+ {
+  "id": "D4.5-q10",
+  "scenario": "S8",
+  "tag": "D4 · Practice",
+  "stem": "A cost model multiplies average tokens by volume. Real traffic has a few very large documents.",
+  "evidence": [
+   "average used",
+   "heavy tail"
+  ],
+  "ask": "What is better?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Model the token distribution including the tail.",
+    "ok": true,
+    "why": "Use the distribution."
+   },
+   {
+    "t": "Keep the average.",
+    "ok": false,
+    "why": "Underestimates.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use the median.",
+    "ok": false,
+    "why": "Drops the tail.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use the maximum for all.",
+    "ok": false,
+    "why": "Overestimates.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Distribution, not average.",
+    "用分布，而不是平均。"
+   ],
+   [
+    "Act: Model the token distribution including the tail.",
+    "行动：按分布含长尾建模。"
+   ]
+  ],
+  "takeaway": "Tails cost money.",
+  "takeawayZh": "长尾要花钱。"
+ },
+ {
+  "id": "D4.5-q11",
+  "scenario": "S8",
+  "tag": "D4 · Practice",
+  "stem": "Nightly classification of 1 million documents does not need real-time answers. It is priced as synchronous calls.",
+  "evidence": [
+   "nightly",
+   "not real-time"
+  ],
+  "ask": "How can cost drop?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Remove the eval gate.",
+    "ok": false,
+    "why": "Cuts quality control.",
+    "mis": "M3"
+   },
+   {
+    "t": "Use the largest model.",
+    "ok": false,
+    "why": "Raises cost.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use the Batch API for the discount while keeping the eval gate.",
+    "ok": true,
+    "why": "Async work can be batched."
+   },
+   {
+    "t": "Keep it synchronous.",
+    "ok": false,
+    "why": "Misses the discount.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Price async work as async.",
+    "异步工作按异步计价。"
+   ],
+   [
+    "Act: Use the Batch API for the discount while keeping the eval gate.",
+    "行动：用 Batch API。"
+   ]
+  ],
+  "takeaway": "Cut cost behind the gate.",
+  "takeawayZh": "在关卡之后降成本。"
+ },
+ {
+  "id": "D4.6-q10",
+  "scenario": "S9",
+  "tag": "D4 · Practice",
+  "stem": "Monitoring shows uptime and error rate only. Over weeks, answer quality slowly declines unnoticed.",
+  "evidence": [
+   "monitors: uptime, errors",
+   "quality drifts"
+  ],
+  "ask": "What should be added?",
+  "select": 1,
+  "options": [
+   {
+    "t": "More uptime checks.",
+    "ok": false,
+    "why": "Uptime is fine.",
+    "mis": "M3"
+   },
+   {
+    "t": "Sampled quality scoring by segment with a trend alert.",
+    "ok": true,
+    "why": "Monitor quality."
+   },
+   {
+    "t": "A larger model.",
+    "ok": false,
+    "why": "Not diagnosed.",
+    "mis": "M4"
+   },
+   {
+    "t": "A weekly meeting only.",
+    "ok": false,
+    "why": "Too slow.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Monitor what users feel.",
+    "监控用户感受到的东西。"
+   ],
+   [
+    "Act: Sampled quality scoring by segment with a trend alert.",
+    "行动：抽样质量打分加趋势告警。"
+   ]
+  ],
+  "takeaway": "Quality needs its own monitor.",
+  "takeawayZh": "质量需要独立监控。"
+ },
+ {
+  "id": "D4.6-q11",
+  "scenario": "S9",
+  "tag": "D4 · Practice",
+  "stem": "Reviewers reject outputs weekly. Nothing from those rejections reaches the eval set.",
+  "evidence": [
+   "rejections not reused"
+  ],
+  "ask": "What should the team do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Ignore them.",
+    "ok": false,
+    "why": "Repeats failures.",
+    "mis": "M3"
+   },
+   {
+    "t": "Tell reviewers to be nicer.",
+    "ok": false,
+    "why": "Irrelevant.",
+    "mis": "M1"
+   },
+   {
+    "t": "Feed rejected outputs into the eval set as new cases.",
+    "ok": true,
+    "why": "Close the loop."
+   },
+   {
+    "t": "Archive them.",
+    "ok": false,
+    "why": "Not used.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Turn findings into tests.",
+    "把发现变成测试。"
+   ],
+   [
+    "Act: Feed rejected outputs into the eval set as new cases.",
+    "行动：把被拒输出加进评测。"
+   ]
+  ],
+  "takeaway": "Every failure becomes a test.",
+  "takeawayZh": "每个失败都变成测试。"
+ }
+]

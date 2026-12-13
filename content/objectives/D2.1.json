@@ -71,24 +71,32 @@
    "trap": "Use the smallest tier because 94% is close enough.",
    "move": "Compare to the 95% requirement; use the tier that clears it.",
    "why": "Smallest means smallest that clears the bar.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "因为 94% 差不多够了，就用最小档。",
+   "moveZh": "对照 95% 的要求，用能达标的那一档。"
   },
   {
    "trap": "Use the largest tier to add a safety margin.",
    "move": "Use the lightest tier that passes eval.",
    "why": "Not choosing a tier chooses the most expensive one.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "用最大档来增加安全余量。",
+   "moveZh": "用能通过评测的最轻一档。"
   },
   {
    "trap": "Add chain-of-thought to the small tier without re-running the eval.",
    "move": "Re-run the eval after any prompt or model change.",
    "why": "What ships is the prompt-plus-model pair.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "给小档加思维链，却不重跑评测。",
+   "moveZh": "任何 prompt 或模型改动后都要重跑评测。"
   },
   {
    "trap": "Swap models in one change for all traffic.",
    "move": "Migrate by segment behind thresholds set in advance.",
-   "why": "Easy segments can move while hard segments stay."
+   "why": "Easy segments can move while hard segments stay.",
+   "trapZh": "一次改动就把所有流量换模型。",
+   "moveZh": "按分段迁移，并提前设好阈值。"
   }
  ],
  "cues": [

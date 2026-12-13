@@ -72,24 +72,32 @@
    "trap": "Claude refused every harmful test, so it will block cross-tenant access.",
    "move": "Enforce tenant isolation in the application layer.",
    "why": "Trained behavior does not know your policy.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "Claude 拒绝了所有有害测试，所以它能阻止跨租户访问。",
+   "moveZh": "在应用层强制租户隔离。"
   },
   {
    "trap": "Put the never-allowed rule in a Skill or prompt.",
    "move": "Use a hook or authorization.",
    "why": "Neither a Skill nor a prompt enforces.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "把\"绝不允许\"的规则放进 Skill 或 prompt。",
+   "moveZh": "用 hook 或授权。"
   },
   {
    "trap": "Add trace IDs when a gate is available.",
    "move": "Prevent first; log as well.",
    "why": "Logs tell you later.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "能设关卡时却加追踪 ID。",
+   "moveZh": "先预防，同时也记日志。"
   },
   {
    "trap": "Let the screening service pass traffic on timeout.",
    "move": "Fail closed and log.",
-   "why": "A guardrail that fails open is worse than none."
+   "why": "A guardrail that fails open is worse than none.",
+   "trapZh": "筛查服务超时就放行流量。",
+   "moveZh": "失败即关闭并记录。"
   }
  ],
  "cues": [

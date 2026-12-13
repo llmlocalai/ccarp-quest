@@ -94,24 +94,32 @@
    "trap": "Add few-shot examples to a task with categories already listed.",
    "move": "Use zero-shot and measure.",
    "why": "More technique adds tokens and latency with no gain.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "在类别已经列出的任务里加少样本示例。",
+   "moveZh": "用零样本并测量。"
   },
   {
    "trap": "Add chain-of-thought to a simple classification.",
    "move": "Reserve it for interacting conditions.",
    "why": "Heavier than needed.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "给简单分类加思维链。",
+   "moveZh": "留给条件相互作用的情形。"
   },
   {
    "trap": "Use unbalanced few-shot examples.",
    "move": "Balance the examples and maintain them.",
-   "why": "They can introduce bias."
+   "why": "They can introduce bias.",
+   "trapZh": "使用不平衡的少样本示例。",
+   "moveZh": "让示例平衡并持续维护。"
   },
   {
    "trap": "Copy eval cases into the prompt as examples.",
    "move": "Keep the eval set separate.",
    "why": "The suite stops measuring anything new.",
-   "mis": "M11"
+   "mis": "M11",
+   "trapZh": "把评测用例复制进 prompt 当示例。",
+   "moveZh": "评测集要单独保存。"
   }
  ],
  "cues": [

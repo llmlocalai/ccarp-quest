@@ -70,24 +70,32 @@
    "trap": "Watch only uptime and error rate.",
    "move": "Add sampled quality scoring by segment.",
    "why": "Failures are quiet.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "只盯运行时间和错误率。",
+   "moveZh": "加按分段的抽样质量打分。"
   },
   {
    "trap": "Add logging where a gate is possible.",
    "move": "Prefer the preventive control, log as well.",
    "why": "Logs tell you later.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "在可以设关卡的地方只加日志。",
+   "moveZh": "优先预防性控制，同时也记日志。"
   },
   {
    "trap": "Never convert findings into tests.",
    "move": "Feed rejected outputs back into eval.",
    "why": "The suite goes stale.",
-   "mis": "M9"
+   "mis": "M9",
+   "trapZh": "从不把发现转成测试。",
+   "moveZh": "把被拒绝的输出回灌进评测。"
   },
   {
    "trap": "Keep full logs forever.",
    "move": "Minimize and limit retention.",
-   "why": "The log is sensitive data."
+   "why": "The log is sensitive data.",
+   "trapZh": "永久保留完整日志。",
+   "moveZh": "最小化并限制保留期。"
   }
  ],
  "cues": [

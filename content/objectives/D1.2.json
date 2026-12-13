@@ -105,25 +105,33 @@
    "trap": "Refresh the index every 15 minutes to fix stale order status.",
    "move": "Call the order-management API for live state.",
    "why": "Status data fails in retrieval by design.",
-   "mis": "M9"
+   "mis": "M9",
+   "trapZh": "每 15 分钟刷新一次索引来修复过期的订单状态。",
+   "moveZh": "调用订单管理 API 获取实时状态。"
   },
   {
    "trap": "Switch to a stronger embedding model.",
    "move": "Change the architecture, not the index.",
    "why": "Similar is not the same as true.",
-   "mis": "M9"
+   "mis": "M9",
+   "trapZh": "换成更强的嵌入模型。",
+   "moveZh": "改变架构，而不是改索引。"
   },
   {
    "trap": "Add a similarity threshold that declines low-score answers.",
    "move": "Route live questions to a tool.",
    "why": "A threshold hides the symptom and leaves stale chunks.",
-   "mis": "M9"
+   "mis": "M9",
+   "trapZh": "加相似度阈值，拒答低分结果。",
+   "moveZh": "把实时问题路由给工具。"
   },
   {
    "trap": "Judge a combined system on one overall score.",
    "move": "Give each component its own eval set.",
    "why": "A healthy average can hide a failing component.",
-   "mis": "M11"
+   "mis": "M11",
+   "trapZh": "用一个总分评判组合系统。",
+   "moveZh": "给每个组件各自的评测集。"
   }
  ],
  "cues": [

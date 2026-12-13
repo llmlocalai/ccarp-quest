@@ -26,7 +26,7 @@ export interface Section {
 }
 
 export interface Rule { en: string; zh: string }
-export interface Trap { trap: string; move: string; why: string; mis?: string }
+export interface Trap { trap: string; move: string; why: string; mis?: string; trapZh?: string; moveZh?: string }
 
 export interface SceneNode {
   id: string;

@@ -71,23 +71,31 @@
    "trap": "Report mean latency as meeting the SLA.",
    "move": "Report p95.",
    "why": "The tail fails one in ten users.",
-   "mis": "M10"
+   "mis": "M10",
+   "trapZh": "用平均延迟说明达到了 SLA。",
+   "moveZh": "报告 p95。"
   },
   {
    "trap": "Retry the whole agent loop on a 429.",
    "move": "Retry at the API call with backoff and jitter.",
-   "why": "Higher up multiplies calls."
+   "why": "Higher up multiplies calls.",
+   "trapZh": "遇到 429 就重试整个 agent 循环。",
+   "moveZh": "在 API 调用层用退避加抖动重试。"
   },
   {
    "trap": "Bury a model downgrade in the retry wrapper.",
    "move": "Put fallback in orchestration.",
-   "why": "It silently swaps models."
+   "why": "It silently swaps models.",
+   "trapZh": "把降级模型藏在重试包装里。",
+   "moveZh": "把回退放在编排层。"
   },
   {
    "trap": "Cache a prefix that includes live state.",
    "move": "Keep live state outside the cached prefix.",
    "why": "It goes stale.",
-   "mis": "M9"
+   "mis": "M9",
+   "trapZh": "缓存含有实时状态的前缀。",
+   "moveZh": "让实时状态留在缓存前缀之外。"
   }
  ],
  "cues": [

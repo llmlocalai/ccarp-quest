@@ -99,24 +99,32 @@
    "trap": "Raise the model tier for a quiet quality decline.",
    "move": "Rerun the eval and check drift.",
    "why": "The cause is unknown.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "安静的质量下降就提高模型档位。",
+   "moveZh": "重跑评测并检查漂移。"
   },
   {
    "trap": "Disable caching to debug cost.",
    "move": "Check cache-hit rate first.",
    "why": "Disabling hides the cause.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "为排查成本而关闭缓存。",
+   "moveZh": "先查缓存命中率。"
   },
   {
    "trap": "Roll back an unchanged system.",
    "move": "Read the givens as eliminations.",
    "why": "No deploy means no rollback.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "回滚一个没有变化的系统。",
+   "moveZh": "把已知条件当作排除项来读。"
   },
   {
    "trap": "Fix every incident personally.",
    "move": "Leave a runbook and escalation path.",
-   "why": "That is firefighting, not enablement."
+   "why": "That is firefighting, not enablement.",
+   "trapZh": "亲自修每一个事件。",
+   "moveZh": "留下运行手册和升级路径。"
   }
  ],
  "cues": [

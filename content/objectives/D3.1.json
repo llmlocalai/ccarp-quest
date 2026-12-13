@@ -71,25 +71,33 @@
    "trap": "Add logging to the refund and delete tools.",
    "move": "Remove the tools from the configuration.",
    "why": "Logging is detective and the privilege stays.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "给退款和删除工具加日志。",
+   "moveZh": "把这些工具从配置里移除。"
   },
   {
    "trap": "Keep all tools but add a confirmation prompt.",
    "move": "Remove unused tools.",
    "why": "A prompt is a compensating control, not removal.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "保留所有工具，只加确认提示。",
+   "moveZh": "移除不用的工具。"
   },
   {
    "trap": "Replace the agent with a larger model that follows instructions better.",
    "move": "Reduce scope of authority.",
    "why": "Model size is unrelated to authorization scope.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "换成更善于遵循指令的更大模型。",
+   "moveZh": "缩小权限范围。"
   },
   {
    "trap": "Fix a write risk with a read-only control.",
    "move": "Match the control to the named risk.",
    "why": "A distractor solves a real but different risk.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "用只读控制去解决写入风险。",
+   "moveZh": "让控制措施匹配所点名的风险。"
   }
  ],
  "cues": [

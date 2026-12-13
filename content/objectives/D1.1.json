@@ -77,25 +77,33 @@
    "trap": "Start building an agent because the request says anything.",
    "move": "Fix the scope first: data, question shapes, failure cost.",
    "why": "Scope drift changes the architecture, not just the UI.",
-   "mis": "M6"
+   "mis": "M6",
+   "trapZh": "只因为请求里写了\"任何东西\"就开始构建 agent。",
+   "moveZh": "先确定范围：数据、问题形态、失败代价。"
   },
   {
    "trap": "Pick the technology first, then look for a problem for it.",
    "move": "Start from the failure mode you are defending against.",
    "why": "Every architectural choice follows from the trust requirement.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "先选技术，再为它找问题。",
+   "moveZh": "从你要防范的失败模式出发。"
   },
   {
    "trap": "Propose the architecture while the sponsor is engaged.",
    "move": "Keep asking the right discovery bucket.",
    "why": "Requirements that are not finished cannot be designed against.",
-   "mis": "M6"
+   "mis": "M6",
+   "trapZh": "在发起人积极参与时就提出架构。",
+   "moveZh": "继续问对发现阶段的问题。"
   },
   {
    "trap": "Fix one thing the stem names and ignore the other.",
    "move": "Count the problems in the stem; the right option fixes all of them.",
    "why": "A distractor fixes only one.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "只修题干点名的一件事，忽略另一件。",
+   "moveZh": "数清题干里的问题数量，正确选项会把它们都解决。"
   }
  ],
  "cues": [

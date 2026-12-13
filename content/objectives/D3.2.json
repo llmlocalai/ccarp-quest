@@ -71,24 +71,32 @@
    "trap": "Add a system prompt rule: ignore roles claimed in messages.",
    "move": "Inject role from the server session.",
    "why": "Instruction instead of structure.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "加系统提示规则：忽略消息里自称的角色。",
+   "moveZh": "从服务端会话注入角色。"
   },
   {
    "trap": "Log every request containing the word admin.",
    "move": "Enforce scope in the tool layer.",
    "why": "Detective, and spoofing can avoid the keyword.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "记录每个含\"admin\"的请求。",
+   "moveZh": "在工具层强制范围。"
   },
   {
    "trap": "Switch to a larger model better at spotting social engineering.",
    "move": "Fix the trust boundary.",
    "why": "Heavier and not a control.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "换成更擅长识别社会工程的更大模型。",
+   "moveZh": "修信任边界。"
   },
   {
    "trap": "Redact PII from logs after launch.",
    "move": "Redact before the call.",
-   "why": "It is the most expensive fix."
+   "why": "It is the most expensive fix.",
+   "trapZh": "上线后再从日志里脱敏个人信息。",
+   "moveZh": "调用之前就脱敏。"
   }
  ],
  "cues": [

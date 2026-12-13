@@ -95,24 +95,32 @@
    "trap": "Use an LLM judge for no claim was auto-denied.",
    "move": "Write a code check on the action log.",
    "why": "A deterministic check exists.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "用 LLM 评判\"没有理赔被自动拒绝\"。",
+   "moveZh": "对操作日志写代码检查。"
   },
   {
    "trap": "Judge with the same model that wrote the answer.",
    "move": "Use a different model for the judge.",
-   "why": "A model favors its own style."
+   "why": "A model favors its own style.",
+   "trapZh": "让写答案的同一个模型来评判。",
+   "moveZh": "评判用另一个模型。"
   },
   {
    "trap": "Trust an uncalibrated judge.",
    "move": "Calibrate against human labels first.",
    "why": "Worse than none.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "相信没有校准的评判器。",
+   "moveZh": "先对照人工标注校准。"
   },
   {
    "trap": "Keep the old golden set after a prompt rewrite.",
    "move": "Update it with the prompt.",
    "why": "It measures behavior that no longer exists.",
-   "mis": "M9"
+   "mis": "M9",
+   "trapZh": "重写 prompt 后仍沿用旧的金标准集。",
+   "moveZh": "随 prompt 一起更新。"
   }
  ],
  "cues": [

@@ -14,7 +14,7 @@ ke = Kokoro(os.path.join(HERE, 'kokoro-v1.0.onnx'), os.path.join(HERE, 'voices-v
 SPELL = {'API':'A P I','SDK':'S D K','MCP':'M C P','ITPM':'I T P M','OTPM':'O T P M','RPM':'R P M','TTFT':'T T F T','SLO':'S L O','SLI':'S L I',
          'ZDR':'Z D R','PII':'P I I','ID':'I D','CI':'C I','GL':'G L','FMR':'F M R','CUI':'C U I','TAS':'T A S','CVN':'C V N','JSON':'jason',
          'HTTP':'H T T P','PR':'P R','OWASP':'oh wasp','NIST':'nist','SSE':'S S E','OAuth':'oh auth','BM25':'B M twenty five','LLM':'L L M','RAG':'rag',
-         'SQL':'sequel','PDF':'P D F','FM':'F M','DoD':'D O D','SSN':'S S N','MDM':'M D M','A/B':'A B','UUID':'U U I D','ERP':'E R P','NFR':'N F R','PBC':'P B C','GAO':'G A O'}
+         'SQL':'sequel','PDF':'P D F','FM':'F M','DoD':'D O D','SSN':'S S N','MDM':'M D M','A/B':'A B','UUID':'U U I D','ERP':'E R P','NFR':'N F R','PBC':'P B C','GAO':'G A O','SLA':'S L A','HITL':'H I T L','CCAR':'C C A R','S3':'S three','MCP':'M C P','CLAUDE.md':'claude M D'}
 def en_cb(t):
     words = ' '.join(SPELL.get(w, w) for w in re.split(r'\s+', t.replace('_', ' ').replace('-', ' ')))
     return ke.tokenizer.phonemize(words, 'en-us')

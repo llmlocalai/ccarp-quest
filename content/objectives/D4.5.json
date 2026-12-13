@@ -71,23 +71,31 @@
    "trap": "Multiply average tokens by volume.",
    "move": "Model the token distribution.",
    "why": "The long tail skews it 2 to 3 times.",
-   "mis": "M10"
+   "mis": "M10",
+   "trapZh": "用平均 token 乘以量。",
+   "moveZh": "为 token 分布建模。"
   },
   {
    "trap": "Cut cost by dropping the eval gate.",
    "move": "Cut cost behind the gate.",
    "why": "You lose the quality bar.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "通过去掉评测关卡来降成本。",
+   "moveZh": "在关卡之后降成本。"
   },
   {
    "trap": "Estimate volume from sampled logs.",
    "move": "Get it from the business owner.",
-   "why": "Logs miss growth and follow-ups."
+   "why": "Logs miss growth and follow-ups.",
+   "trapZh": "用抽样日志估算量。",
+   "moveZh": "向业务负责人获取。"
   },
   {
    "trap": "Price synchronous work when async is allowed.",
    "move": "Price the Batch API discount.",
-   "why": "A lever left unpriced."
+   "why": "A lever left unpriced.",
+   "trapZh": "允许异步时仍按同步工作定价。",
+   "moveZh": "计入 Batch API 折扣。"
   }
  ],
  "cues": [

@@ -70,23 +70,31 @@
    "trap": "Answer only with the per-call cost.",
    "move": "Convert to monthly cost at production scale.",
    "why": "The sponsor cannot decide on a per-call number.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "只回答单次调用的成本。",
+   "moveZh": "换算成生产规模下的月成本。"
   },
   {
    "trap": "Omit the cost of reversing.",
    "move": "State it in the readout.",
-   "why": "The cost of change is the hidden part."
+   "why": "The cost of change is the hidden part.",
+   "trapZh": "省略撤回方案的成本。",
+   "moveZh": "写进汇报。"
   },
   {
    "trap": "Hide limitations to win approval.",
    "move": "State them honestly.",
-   "why": "The sponsor must defend the decision."
+   "why": "The sponsor must defend the decision.",
+   "trapZh": "为获批而隐藏局限。",
+   "moveZh": "如实说明。"
   },
   {
    "trap": "Cut logging for latency without a compliance note.",
    "move": "State the compliance effect.",
    "why": "Visibility drops in regulated settings.",
-   "mis": "M5"
+   "mis": "M5",
+   "trapZh": "为降延迟砍日志却不写合规说明。",
+   "moveZh": "说明对合规的影响。"
   }
  ],
  "cues": [

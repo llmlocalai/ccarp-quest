@@ -99,24 +99,32 @@
    "trap": "Rely on a Claude Enterprise license for CUI.",
    "move": "Use an authorized FedRAMP route.",
    "why": "License is not authorization.",
-   "mis": "M5"
+   "mis": "M5",
+   "trapZh": "靠 Claude Enterprise 许可证处理 CUI。",
+   "moveZh": "使用获授权的 FedRAMP 路径。"
   },
   {
    "trap": "Name a control with no owner or evidence.",
    "move": "Fill all three.",
-   "why": "Reviewers do not accept it."
+   "why": "Reviewers do not accept it.",
+   "trapZh": "列出一个没有负责人或证据的控制项。",
+   "moveZh": "三项都要填全。"
   },
   {
    "trap": "Accept a default region on a cloud route.",
    "move": "Set the region explicitly.",
    "why": "The classic residency violation.",
-   "mis": "M5"
+   "mis": "M5",
+   "trapZh": "接受云路径的默认区域。",
+   "moveZh": "明确设置区域。"
   },
   {
    "trap": "Choose the route for lowest cost first.",
    "move": "Let governance exclude options first.",
    "why": "Cost decides only among what is left.",
-   "mis": "M5"
+   "mis": "M5",
+   "trapZh": "先按最低成本选路径。",
+   "moveZh": "先让治理排除选项。"
   }
  ],
  "cues": [

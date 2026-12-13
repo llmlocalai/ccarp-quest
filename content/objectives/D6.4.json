@@ -70,24 +70,32 @@
   {
    "trap": "Hand over only a detailed diagram.",
    "move": "Add the decision log with rejected options.",
-   "why": "A successor will reopen a load-bearing choice."
+   "why": "A successor will reopen a load-bearing choice.",
+   "trapZh": "只交一张详细的图。",
+   "moveZh": "加上含被否决选项的决策日志。"
   },
   {
    "trap": "File the decision log as compliance evidence.",
    "move": "Classify it as handoff and intent.",
-   "why": "The course classifies by primary reader."
+   "why": "The course classifies by primary reader.",
+   "trapZh": "把决策日志当作合规证据归档。",
+   "moveZh": "归类为移交和意图记录。"
   },
   {
    "trap": "Document assumptions as facts.",
    "move": "Label them with owners.",
    "why": "Future architects cannot tell them apart.",
-   "mis": "M6"
+   "mis": "M6",
+   "trapZh": "把假设写成事实。",
+   "moveZh": "标明假设并指定负责人。"
   },
   {
    "trap": "Accept a verbal assurance as evidence.",
    "move": "Link written evidence.",
    "why": "No verbal assertions accepted.",
-   "mis": "M5"
+   "mis": "M5",
+   "trapZh": "把口头保证当证据。",
+   "moveZh": "链接书面证据。"
   }
  ],
  "cues": [

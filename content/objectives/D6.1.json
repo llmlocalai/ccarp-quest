@@ -71,23 +71,31 @@
    "trap": "Propose a design mid-call once the sponsor agrees.",
    "move": "Keep asking until all four categories are covered.",
    "why": "A hidden constraint will surface later.",
-   "mis": "M6"
+   "mis": "M6",
+   "trapZh": "发起人同意后就在通话中提出设计。",
+   "moveZh": "继续问，直到四类都覆盖。"
   },
   {
    "trap": "Record a casual remark as a confirmed requirement.",
    "move": "Label it an assumption to confirm.",
    "why": "It traces to nothing solid.",
-   "mis": "M6"
+   "mis": "M6",
+   "trapZh": "把随口的一句话记成已确认的需求。",
+   "moveZh": "标成待确认的假设。"
   },
   {
    "trap": "Skip the must-not-do bucket.",
    "move": "Ask for prohibited actions and human-only cases.",
-   "why": "Stakeholders rarely volunteer it."
+   "why": "Stakeholders rarely volunteer it.",
+   "trapZh": "跳过\"不得做什么\"这一类。",
+   "moveZh": "询问被禁止的动作和只能由人处理的情形。"
   },
   {
    "trap": "Accept \"fast and simple\" as written.",
    "move": "Translate into p95 and handoff rules.",
-   "why": "Experience words hide constraints."
+   "why": "Experience words hide constraints.",
+   "trapZh": "照字面接受\"又快又简单\"。",
+   "moveZh": "转换成 p95 和移交规则。"
   }
  ],
  "cues": [

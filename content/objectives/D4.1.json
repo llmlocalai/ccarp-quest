@@ -71,24 +71,32 @@
    "trap": "Set the pass bar to match what the prototype scored.",
    "move": "Derive it from the business requirement.",
    "why": "The bar then carries no information.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "把通过线定在原型得到的分数上。",
+   "moveZh": "从业务需求推导通过线。"
   },
   {
    "trap": "Report one overall average.",
    "move": "Report per category and per segment.",
    "why": "An average hides an edge-case regression.",
-   "mis": "M11"
+   "mis": "M11",
+   "trapZh": "只报告一个总体平均值。",
+   "moveZh": "按类别和分段分别报告。"
   },
   {
    "trap": "Write the evals after the build is done.",
    "move": "Write them first.",
    "why": "Assumptions are cheapest to expose early.",
-   "mis": "M6"
+   "mis": "M6",
+   "trapZh": "等构建完成后才写评测。",
+   "moveZh": "先写评测。"
   },
   {
    "trap": "Skip multi-turn conversations in the suite.",
    "move": "Score whole conversations.",
-   "why": "The unit of scoring is the conversation."
+   "why": "The unit of scoring is the conversation.",
+   "trapZh": "评测套件里跳过多轮对话。",
+   "moveZh": "给整段对话打分。"
   }
  ],
  "cues": [

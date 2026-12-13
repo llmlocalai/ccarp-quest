@@ -71,23 +71,31 @@
    "trap": "Route by model confidence alone.",
    "move": "Weight stakes: reversibility and cost.",
    "why": "Confidence sets volume, not risk.",
-   "mis": "M12"
+   "mis": "M12",
+   "trapZh": "只按模型置信度路由。",
+   "moveZh": "按风险权衡：可逆性和代价。"
   },
   {
    "trap": "Send every output to a human.",
    "move": "Route by risk tier.",
-   "why": "Volume breeds rubber-stamping."
+   "why": "Volume breeds rubber-stamping.",
+   "trapZh": "把每个输出都交给人。",
+   "moveZh": "按风险等级路由。"
   },
   {
    "trap": "Show reviewers only the output.",
    "move": "Show input, output and flag reason.",
-   "why": "Missing context disables review."
+   "why": "Missing context disables review.",
+   "trapZh": "只给审核员看输出。",
+   "moveZh": "展示输入、输出和标记原因。"
   },
   {
    "trap": "Use post-action audit for an irreversible denial.",
    "move": "Use pre-action approval.",
    "why": "The error already happened.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "对不可逆的拒绝只做事后审计。",
+   "moveZh": "用事前批准。"
   }
  ],
  "cues": [

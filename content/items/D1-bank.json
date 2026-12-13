@@ -1,0 +1,640 @@
+[
+ {
+  "id": "D1.1-q10",
+  "scenario": "S1",
+  "tag": "D1 · Practice",
+  "stem": "A benefits office asks for an \"AI that handles everything\" for citizens. No one has said what data it reads, what questions arrive or what a wrong answer costs.",
+  "evidence": [
+   "request: handle everything",
+   "data, questions, failure cost: unknown"
+  ],
+  "ask": "What should the architect do first?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Start building a general agent.",
+    "ok": false,
+    "why": "Builds on an unknown scope.",
+    "mis": "M1"
+   },
+   {
+    "t": "Run discovery to fix scope: data sources, question shapes and the cost of a wrong answer.",
+    "ok": true,
+    "why": "Scope comes before design."
+   },
+   {
+    "t": "Pick the largest model for safety.",
+    "ok": false,
+    "why": "Model size does not fix scope.",
+    "mis": "M4"
+   },
+   {
+    "t": "Draft the final architecture on the call.",
+    "ok": false,
+    "why": "Too early; discovery is incomplete.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Discovery fixes scope first.",
+    "发现阶段先确定范围。"
+   ],
+   [
+    "Act: Run discovery to fix scope: data sources, question shapes and the cost of a wrong answer.",
+    "行动：先做发现，明确范围。"
+   ]
+  ],
+  "takeaway": "Ask before you design.",
+  "takeawayZh": "先问清楚，再设计。"
+ },
+ {
+  "id": "D1.1-q11",
+  "scenario": "S9",
+  "tag": "D1 · Practice",
+  "stem": "A sponsor says the research assistant must be \"accurate\". The architect hears two problems in the stem: answers go stale and sources are not shown.",
+  "evidence": [
+   "problem 1: stale answers",
+   "problem 2: no sources shown"
+  ],
+  "ask": "Which design is best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "One that addresses both: live or refreshed retrieval and visible citations.",
+    "ok": true,
+    "why": "Count the problems in the stem."
+   },
+   {
+    "t": "Add citations only.",
+    "ok": false,
+    "why": "Fixes one problem and ignores staleness.",
+    "mis": "M3"
+   },
+   {
+    "t": "Refresh the index only.",
+    "ok": false,
+    "why": "Fixes one problem and ignores sources.",
+    "mis": "M3"
+   },
+   {
+    "t": "Switch to a larger model.",
+    "ok": false,
+    "why": "Fixes neither stated problem.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Count the problems; the right option fixes all.",
+    "数清问题，正确选项全部解决。"
+   ],
+   [
+    "Act: One that addresses both: live or refreshed retrieval and visible citations.",
+    "行动：同时解决两个问题。"
+   ]
+  ],
+  "takeaway": "Fix every problem the stem names.",
+  "takeawayZh": "解决题干点名的每个问题。"
+ },
+ {
+  "id": "D1.2-q10",
+  "scenario": "S4",
+  "tag": "D1 · Practice",
+  "stem": "A retail support assistant answers order status from an index refreshed nightly. Customers see yesterday's status.",
+  "evidence": [
+   "index refresh: nightly",
+   "question: live order state"
+  ],
+  "ask": "What is the fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Refresh the index hourly.",
+    "ok": false,
+    "why": "Still stale and still not live.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use a stronger embedding model.",
+    "ok": false,
+    "why": "Retrieval quality is not the problem.",
+    "mis": "M4"
+   },
+   {
+    "t": "Add a similarity threshold.",
+    "ok": false,
+    "why": "Does not supply live data.",
+    "mis": "M1"
+   },
+   {
+    "t": "Route live-state questions to the order-management API as a tool.",
+    "ok": true,
+    "why": "Live state belongs in a tool."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Live data comes from tools, not an index.",
+    "实时数据来自工具，而不是索引。"
+   ],
+   [
+    "Act: Route live-state questions to the order-management API as a tool.",
+    "行动：把实时问题路由给工具。"
+   ]
+  ],
+  "takeaway": "Change the architecture, not the index.",
+  "takeawayZh": "改架构，而不是改索引。"
+ },
+ {
+  "id": "D1.2-q11",
+  "scenario": "S9",
+  "tag": "D1 · Practice",
+  "stem": "A policy assistant combines retrieval, summarization and citation checking. Users report poor answers, but the team has one overall quality score.",
+  "evidence": [
+   "components: 3",
+   "eval: one overall score"
+  ],
+  "ask": "What is the best next step?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Raise the overall score target.",
+    "ok": false,
+    "why": "Does not locate the failure.",
+    "mis": "M3"
+   },
+   {
+    "t": "Build a separate eval set for each component to find which one fails.",
+    "ok": true,
+    "why": "Each component needs its own eval."
+   },
+   {
+    "t": "Replace the model.",
+    "ok": false,
+    "why": "Unlocated problem; costly guess.",
+    "mis": "M4"
+   },
+   {
+    "t": "Add more instructions.",
+    "ok": false,
+    "why": "Does not diagnose.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Evaluate components separately.",
+    "分别评测各组件。"
+   ],
+   [
+    "Act: Build a separate eval set for each component to find which one fails.",
+    "行动：给每个组件各自的评测集。"
+   ]
+  ],
+  "takeaway": "One score hides which part broke.",
+  "takeawayZh": "一个总分会掩盖哪里坏了。"
+ },
+ {
+  "id": "D1.3-q10",
+  "scenario": "S3",
+  "tag": "D1 · Practice",
+  "stem": "An invoice workflow handles five known document types, each with a fixed validation. Volume is high and the paths are enumerable.",
+  "evidence": [
+   "types: 5 known",
+   "paths: enumerable",
+   "volume: high"
+  ],
+  "ask": "Which pattern fits?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A fully autonomous agent.",
+    "ok": false,
+    "why": "Unneeded autonomy and cost.",
+    "mis": "M1"
+   },
+   {
+    "t": "A multi-agent system.",
+    "ok": false,
+    "why": "Overbuilt for known paths.",
+    "mis": "M1"
+   },
+   {
+    "t": "One prompt for every type.",
+    "ok": false,
+    "why": "Mixes validations.",
+    "mis": "M2"
+   },
+   {
+    "t": "A routing workflow: classify the type, then run that type's fixed chain.",
+    "ok": true,
+    "why": "Enumerable paths mean a workflow, not an agent."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Choose the lightest pattern that fits.",
+    "选能满足需求的最轻模式。"
+   ],
+   [
+    "Act: A routing workflow: classify the type, then run that type's fixed chain.",
+    "行动：路由工作流。"
+   ]
+  ],
+  "takeaway": "Enumerable paths mean workflow.",
+  "takeawayZh": "路径可枚举就用工作流。"
+ },
+ {
+  "id": "D1.3-q11",
+  "scenario": "S10",
+  "tag": "D1 · Practice",
+  "stem": "A question agent must investigate unknown obligations across many systems. The steps cannot be listed in advance and each answer changes the next query.",
+  "evidence": [
+   "steps: not enumerable",
+   "next step depends on result"
+  ],
+  "ask": "Which pattern fits?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A fixed prompt chain.",
+    "ok": false,
+    "why": "Cannot adapt to results.",
+    "mis": "M1"
+   },
+   {
+    "t": "An agent loop with tools, bounded by step and cost limits.",
+    "ok": true,
+    "why": "Open-ended paths justify an agent."
+   },
+   {
+    "t": "A single call.",
+    "ok": false,
+    "why": "Cannot investigate.",
+    "mis": "M1"
+   },
+   {
+    "t": "A routing table of known paths.",
+    "ok": false,
+    "why": "The paths are unknown.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Agent only when paths are not enumerable.",
+    "路径不可枚举时才用 agent。"
+   ],
+   [
+    "Act: An agent loop with tools, bounded by step and cost limits.",
+    "行动：带上限的 agent 循环。"
+   ]
+  ],
+  "takeaway": "Open-ended means agent, with limits.",
+  "takeawayZh": "开放式用 agent，并设上限。"
+ },
+ {
+  "id": "D1.4-q10",
+  "scenario": "S5",
+  "tag": "D1 · Practice",
+  "stem": "A contract-review fleet reports \"all 40 contracts reviewed\" but two subagents timed out silently.",
+  "evidence": [
+   "fleet: 40 contracts",
+   "two subagents timed out",
+   "summary says complete"
+  ],
+  "ask": "What control is missing?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A shared trace ID.",
+    "ok": false,
+    "why": "Helps debugging but does not stop the false total.",
+    "mis": "M3"
+   },
+   {
+    "t": "A bigger orchestrator model.",
+    "ok": false,
+    "why": "Not a model issue.",
+    "mis": "M4"
+   },
+   {
+    "t": "Rerun all 40 contracts.",
+    "ok": false,
+    "why": "Wasteful; retry only the missing units.",
+    "mis": "M1"
+   },
+   {
+    "t": "A coverage check that compares reviewed units with the assigned set and stops a false total.",
+    "ok": true,
+    "why": "Check coverage, not just completion."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Verify coverage before reporting.",
+    "汇报前先验证覆盖率。"
+   ],
+   [
+    "Act: A coverage check that compares reviewed units with the assigned set and stops a false total.",
+    "行动：加覆盖检查并只重试缺失单元。"
+   ]
+  ],
+  "takeaway": "A summary must not hide missing units.",
+  "takeawayZh": "摘要不能掩盖缺失的单元。"
+ },
+ {
+  "id": "D1.4-q11",
+  "scenario": "S5",
+  "tag": "D1 · Practice",
+  "stem": "An orchestrator delegates to six subagents. One returns malformed output that the final report quietly drops.",
+  "evidence": [
+   "subagent output malformed",
+   "dropped in the final report"
+  ],
+  "ask": "What should happen?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Hide it so the report looks clean.",
+    "ok": false,
+    "why": "Hides a failure.",
+    "mis": "M5"
+   },
+   {
+    "t": "Retry the whole run.",
+    "ok": false,
+    "why": "Wasteful.",
+    "mis": "M1"
+   },
+   {
+    "t": "Surface the failure at its source and retry that unit, with the failure visible in the report.",
+    "ok": true,
+    "why": "Fix where the failure happened."
+   },
+   {
+    "t": "Upgrade the model.",
+    "ok": false,
+    "why": "Not the cause.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Do not hide upstream failures.",
+    "不要隐藏上游失败。"
+   ],
+   [
+    "Act: Surface the failure at its source and retry that unit, with the failure visible in the report.",
+    "行动：在源头修复并显示失败。"
+   ]
+  ],
+  "takeaway": "Failures stay visible.",
+  "takeawayZh": "失败必须可见。"
+ },
+ {
+  "id": "D1.5-q10",
+  "scenario": "S2",
+  "tag": "D1 · Practice",
+  "stem": "A claims process has four steps: read the claim, check a coverage rule, compute eligibility, and approve payment above $10,000.",
+  "evidence": [
+   "rule check: deterministic",
+   "payment above threshold: high stakes"
+  ],
+  "ask": "Which assignment is best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Claude does all four with a confirmation prompt.",
+    "ok": false,
+    "why": "Puts a deterministic rule and a payment on a model.",
+    "mis": "M1"
+   },
+   {
+    "t": "Put the threshold in the system prompt.",
+    "ok": false,
+    "why": "Prompt is guidance, not enforcement.",
+    "mis": "M2"
+   },
+   {
+    "t": "Claude reads and explains, a rules engine decides eligibility, and a human approves payments above the threshold.",
+    "ok": true,
+    "why": "Give each step to what suits it."
+   },
+   {
+    "t": "A human does all four.",
+    "ok": false,
+    "why": "Wastes what Claude does well.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Match each step to Claude, a system or a human.",
+    "把每一步分给合适的执行者。"
+   ],
+   [
+    "Act: Claude reads and explains, a rules engine decides eligibility, and a human approves payments above the threshold.",
+    "行动：Claude 阅读，规则引擎判断，人批准付款。"
+   ]
+  ],
+  "takeaway": "Rules in code, payments to humans.",
+  "takeawayZh": "规则放代码，付款交给人。"
+ },
+ {
+  "id": "D1.5-q11",
+  "scenario": "S1",
+  "tag": "D1 · Practice",
+  "stem": "A team asks Claude to decide benefit eligibility because it reads rules well. A rules engine already decides eligibility correctly.",
+  "evidence": [
+   "rules engine exists and works"
+  ],
+  "ask": "What is the better design?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Let Claude decide.",
+    "ok": false,
+    "why": "Replaces a working deterministic system.",
+    "mis": "M1"
+   },
+   {
+    "t": "Keep the rules engine as the decider and use Claude to explain the result in plain language.",
+    "ok": true,
+    "why": "Do not replace a system that already works."
+   },
+   {
+    "t": "Run both and average.",
+    "ok": false,
+    "why": "Meaningless for a yes or no rule.",
+    "mis": "M3"
+   },
+   {
+    "t": "Remove the rules engine.",
+    "ok": false,
+    "why": "Loses a working control.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Ask where Claude is better than what works.",
+    "问 Claude 是否比现有可用系统更合适。"
+   ],
+   [
+    "Act: Keep the rules engine as the decider and use Claude to explain the result in plain language.",
+    "行动：系统决定，Claude 解释。"
+   ]
+  ],
+  "takeaway": "Keep what works; add what helps.",
+  "takeawayZh": "保留有效的，添加有帮助的。"
+ },
+ {
+  "id": "D1.6-q10",
+  "scenario": "S8",
+  "tag": "D1 · Practice",
+  "stem": "A pilot of 500 document classifications cost $0.02 on average. Production will be 2 million requests with a long tail of large documents.",
+  "evidence": [
+   "pilot average: $0.02",
+   "production: 2 million",
+   "tail: large documents"
+  ],
+  "ask": "How should cost be estimated?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Multiply 2 million by $0.02.",
+    "ok": false,
+    "why": "Ignores the tail.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use the median only.",
+    "ok": false,
+    "why": "Drops costly outliers.",
+    "mis": "M1"
+   },
+   {
+    "t": "Model cost from the token distribution at production volume, including the tail.",
+    "ok": true,
+    "why": "Use the distribution, not the pilot average."
+   },
+   {
+    "t": "Wait for production data.",
+    "ok": false,
+    "why": "Estimate before approving the build.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Model cost at production volume.",
+    "按生产规模为成本建模。"
+   ],
+   [
+    "Act: Model cost from the token distribution at production volume, including the tail.",
+    "行动：按 token 分布估算含长尾。"
+   ]
+  ],
+  "takeaway": "Averages hide the tail.",
+  "takeawayZh": "平均值会掩盖长尾。"
+ },
+ {
+  "id": "D1.6-q11",
+  "scenario": "S6",
+  "tag": "D1 · Practice",
+  "stem": "A sponsor wants an ROI figure. The baseline hours were estimated by a vendor, and the process owner has real timesheets.",
+  "evidence": [
+   "baseline: vendor estimate",
+   "owner has timesheets"
+  ],
+  "ask": "What should the baseline be?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The vendor estimate.",
+    "ok": false,
+    "why": "Not the owner's data.",
+    "mis": "M3"
+   },
+   {
+    "t": "An industry average.",
+    "ok": false,
+    "why": "Not this process.",
+    "mis": "M3"
+   },
+   {
+    "t": "The pilot cost.",
+    "ok": false,
+    "why": "Not a baseline of work.",
+    "mis": "M1"
+   },
+   {
+    "t": "The baseline measured from the process owner's real data.",
+    "ok": true,
+    "why": "Measure the baseline from the owner."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "ROI needs a measured baseline.",
+    "ROI 需要实测基线。"
+   ],
+   [
+    "Act: The baseline measured from the process owner's real data.",
+    "行动：用负责人的真实数据。"
+   ]
+  ],
+  "takeaway": "Measure, do not guess, the baseline.",
+  "takeawayZh": "基线要实测，不要猜。"
+ }
+]

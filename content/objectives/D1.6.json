@@ -71,24 +71,32 @@
    "trap": "Multiply 2 million requests by the pilot average of $0.02.",
    "move": "Model cost from the token distribution at production volume.",
    "why": "Average is almost always the trap in cost stems.",
-   "mis": "M10"
+   "mis": "M10",
+   "trapZh": "用试点平均值 0.02 美元乘以两百万次请求。",
+   "moveZh": "按生产量下的 token 分布来建成本模型。"
   },
   {
    "trap": "Use the median request cost to exclude outliers.",
    "move": "Include the tail.",
    "why": "The tail is where the cost surprises are.",
-   "mis": "M10"
+   "mis": "M10",
+   "trapZh": "为排除异常值而用中位数请求成本。",
+   "moveZh": "把长尾算进来。"
   },
   {
    "trap": "Defer the estimate until production data exists.",
    "move": "Estimate before approving the build.",
    "why": "Over-budget findings are cheapest before code.",
-   "mis": "M6"
+   "mis": "M6",
+   "trapZh": "等有生产数据再估算。",
+   "moveZh": "批准构建之前就先估算。"
   },
   {
    "trap": "Use an estimated baseline for ROI.",
    "move": "Measure the baseline from the owner's real data.",
-   "why": "An estimated baseline invalidates payback."
+   "why": "An estimated baseline invalidates payback.",
+   "trapZh": "用估计出来的基线算 ROI。",
+   "moveZh": "用负责人的真实数据测量基线。"
   }
  ],
  "cues": [

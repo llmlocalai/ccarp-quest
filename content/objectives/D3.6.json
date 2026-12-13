@@ -70,24 +70,32 @@
    "trap": "Refresh the index every 15 minutes.",
    "move": "Call the order-management API.",
    "why": "The architecture is wrong, not the refresh rate.",
-   "mis": "M9"
+   "mis": "M9",
+   "trapZh": "每 15 分钟刷新一次索引。",
+   "moveZh": "调用订单管理 API。"
   },
   {
    "trap": "Switch to a stronger embedding model.",
    "move": "Route live state to a tool.",
    "why": "Similar is not the same as true.",
-   "mis": "M9"
+   "mis": "M9",
+   "trapZh": "换更强的嵌入模型。",
+   "moveZh": "把实时状态路由给工具。"
   },
   {
    "trap": "Add a decline threshold on similarity.",
    "move": "Route correctly.",
    "why": "It hides the symptom.",
-   "mis": "M9"
+   "mis": "M9",
+   "trapZh": "加相似度拒答阈值。",
+   "moveZh": "把路由做对。"
   },
   {
    "trap": "Give each question one label.",
    "move": "Use multi-label routing.",
-   "why": "A question needing both gets half answered."
+   "why": "A question needing both gets half answered.",
+   "trapZh": "每个问题只给一个标签。",
+   "moveZh": "使用多标签路由。"
   }
  ],
  "cues": [

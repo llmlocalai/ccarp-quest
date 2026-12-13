@@ -70,24 +70,32 @@
    "trap": "Add an instruction about which tool to prefer.",
    "move": "Reduce what is loaded.",
    "why": "The confusing entries remain.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "加一句关于优先使用哪个工具的指令。",
+   "moveZh": "减少加载的内容。"
   },
   {
    "trap": "Enable caching and call mis-selection solved.",
    "move": "Reduce the tool set.",
    "why": "Caching fixes cost, not selection.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "启用缓存就当作工具选错的问题解决了。",
+   "moveZh": "缩小工具集。"
   },
   {
    "trap": "Move to a model with a bigger window.",
    "move": "Load less.",
    "why": "The window is a ceiling, not a target.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "换成窗口更大的模型。",
+   "moveZh": "少加载一些。"
   },
   {
    "trap": "Go progressive without logging what was loaded.",
    "move": "Log loaded context per step.",
-   "why": "Step-N inputs become hard to reconstruct."
+   "why": "Step-N inputs become hard to reconstruct.",
+   "trapZh": "改成渐进式却不记录加载了什么。",
+   "moveZh": "按步骤记录加载的上下文。"
   }
  ],
  "cues": [

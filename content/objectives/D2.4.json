@@ -71,24 +71,32 @@
    "trap": "Enable caching on the 400-page library and call it fixed.",
    "move": "Retrieve the relevant sections with their section paths.",
    "why": "Caching lowers cost but not wrong citations.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "对 400 页文档库启用缓存就当作修好了。",
+   "moveZh": "检索相关章节，并带上章节路径。"
   },
   {
    "trap": "Move to a larger context window.",
    "move": "Reduce what is loaded.",
    "why": "The window is a ceiling, not a target.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "换更大的上下文窗口。",
+   "moveZh": "减少加载的内容。"
   },
   {
    "trap": "Add an instruction to cite only the most relevant section.",
    "move": "Fix the structure of what the model sees.",
    "why": "Instruction adds tokens and leaves the confusing entries.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "加一句\"只引用最相关的章节\"。",
+   "moveZh": "修正模型所见内容的结构。"
   },
   {
    "trap": "Estimate tokens from character counts.",
    "move": "Use the usage field and the token-count API.",
-   "why": "Ratios are unreliable."
+   "why": "Ratios are unreliable.",
+   "trapZh": "按字符数估算 token。",
+   "moveZh": "使用 usage 字段和 token 计数 API。"
   }
  ],
  "cues": [

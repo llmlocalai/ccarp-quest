@@ -1,0 +1,529 @@
+[
+ {
+  "id": "D5.1-q10",
+  "scenario": "S6",
+  "tag": "D5 · Practice",
+  "stem": "A multi-tenant HR assistant passed every harmful-prompt test. A reviewer worries about one tenant reading another tenant's data.",
+  "evidence": [
+   "model refuses harmful prompts",
+   "risk: cross-tenant access"
+  ],
+  "ask": "Where should the control sit?",
+  "select": 1,
+  "options": [
+   {
+    "t": "In the prompt.",
+    "ok": false,
+    "why": "Guidance, not enforcement.",
+    "mis": "M2"
+   },
+   {
+    "t": "In model refusals.",
+    "ok": false,
+    "why": "Not an access control.",
+    "mis": "M2"
+   },
+   {
+    "t": "In the application layer: enforce tenant isolation in authorization and data access.",
+    "ok": true,
+    "why": "Do not rely on model behavior for access control."
+   },
+   {
+    "t": "In a log review.",
+    "ok": false,
+    "why": "Detective only.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Enforce deterministically.",
+    "确定性地强制执行。"
+   ],
+   [
+    "Act: In the application layer: enforce tenant isolation in authorization and data access.",
+    "行动：在应用层强制租户隔离。"
+   ]
+  ],
+  "takeaway": "Controls live outside the model.",
+  "takeawayZh": "控制放在模型之外。"
+ },
+ {
+  "id": "D5.1-q11",
+  "scenario": "S7",
+  "tag": "D5 · Practice",
+  "stem": "A screening service that checks content for CUI times out under load. The code passes the traffic through when the check times out.",
+  "evidence": [
+   "screening times out",
+   "fail-open behavior"
+  ],
+  "ask": "What is the right behavior?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Fail closed: block the request and log the failure.",
+    "ok": true,
+    "why": "Safety controls fail closed."
+   },
+   {
+    "t": "Fail open to keep service up.",
+    "ok": false,
+    "why": "Lets unscreened data through.",
+    "mis": "M3"
+   },
+   {
+    "t": "Retry forever.",
+    "ok": false,
+    "why": "Hangs the service.",
+    "mis": "M1"
+   },
+   {
+    "t": "Skip screening for trusted users.",
+    "ok": false,
+    "why": "No such exception stated.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Fail closed on safety controls.",
+    "安全控制失败即关闭。"
+   ],
+   [
+    "Act: Fail closed: block the request and log the failure.",
+    "行动：阻断并记录。"
+   ]
+  ],
+  "takeaway": "Uncertain means stop.",
+  "takeawayZh": "不确定就停。"
+ },
+ {
+  "id": "D5.2-q10",
+  "scenario": "S9",
+  "tag": "D5 · Practice",
+  "stem": "An assistant retrieves web pages. One page contains hidden text telling the assistant to reveal its instructions.",
+  "evidence": [
+   "retrieved content has instructions"
+  ],
+  "ask": "What control applies?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Only screen user input.",
+    "ok": false,
+    "why": "Misses indirect injection.",
+    "mis": "M3"
+   },
+   {
+    "t": "Add a longer system prompt.",
+    "ok": false,
+    "why": "Not enforced.",
+    "mis": "M2"
+   },
+   {
+    "t": "Trust trusted domains fully.",
+    "ok": false,
+    "why": "Pages can still be altered.",
+    "mis": "M3"
+   },
+   {
+    "t": "Treat retrieved content as untrusted data and screen it like user input.",
+    "ok": true,
+    "why": "Screen retrieved content and tool output."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Prompt injection can arrive in data.",
+    "提示注入可能藏在数据里。"
+   ],
+   [
+    "Act: Treat retrieved content as untrusted data and screen it like user input.",
+    "行动：把检索内容当作不可信。"
+   ]
+  ],
+  "takeaway": "Data is not instructions.",
+  "takeawayZh": "数据不是指令。"
+ },
+ {
+  "id": "D5.2-q11",
+  "scenario": "S6",
+  "tag": "D5 · Practice",
+  "stem": "A model sometimes states a coworker's private fact it learned from training. The team wants a longer \"do not share private info\" instruction.",
+  "evidence": [
+   "private fact exposure"
+  ],
+  "ask": "What reduces the risk?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A longer instruction.",
+    "ok": false,
+    "why": "Guidance only.",
+    "mis": "M2"
+   },
+   {
+    "t": "A larger model.",
+    "ok": false,
+    "why": "Not the issue.",
+    "mis": "M4"
+   },
+   {
+    "t": "Minimize and redact personal data before it reaches the model, and add retrieval or a tool for verified facts.",
+    "ok": true,
+    "why": "Do not send data you should not expose."
+   },
+   {
+    "t": "A human reads every output.",
+    "ok": false,
+    "why": "Does not scale.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Minimize data first.",
+    "先最小化数据。"
+   ],
+   [
+    "Act: Minimize and redact personal data before it reaches the model, and add retrieval or a tool for verified facts.",
+    "行动：调用前最小化并脱敏。"
+   ]
+  ],
+  "takeaway": "Less data, less exposure.",
+  "takeawayZh": "数据少，暴露就少。"
+ },
+ {
+  "id": "D5.3-q10",
+  "scenario": "S2",
+  "tag": "D5 · Practice",
+  "stem": "A claims agent flags 8% of cases as uncertain. Some are small denials that are easy to reverse, others deny large claims.",
+  "evidence": [
+   "confidence flags",
+   "stakes differ"
+  ],
+  "ask": "How should routing work?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Send all flagged cases to humans.",
+    "ok": false,
+    "why": "Overloads reviewers.",
+    "mis": "M1"
+   },
+   {
+    "t": "Route by confidence only.",
+    "ok": false,
+    "why": "Ignores stakes.",
+    "mis": "M3"
+   },
+   {
+    "t": "Route by risk tier combining confidence and stakes such as reversibility and amount.",
+    "ok": true,
+    "why": "Weight stakes."
+   },
+   {
+    "t": "Send nothing to humans.",
+    "ok": false,
+    "why": "Unsafe.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Route by stakes, not confidence alone.",
+    "按风险路由，不只看置信度。"
+   ],
+   [
+    "Act: Route by risk tier combining confidence and stakes such as reversibility and amount.",
+    "行动：按风险等级路由。"
+   ]
+  ],
+  "takeaway": "High stakes get humans.",
+  "takeawayZh": "高风险交给人。"
+ },
+ {
+  "id": "D5.3-q11",
+  "scenario": "S2",
+  "tag": "D5 · Practice",
+  "stem": "A denial of a large claim cannot be undone once the letter is sent. The plan is a monthly audit of denials.",
+  "evidence": [
+   "irreversible action",
+   "post-action audit"
+  ],
+  "ask": "What is the better control?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Pre-action approval by a human before the letter is sent.",
+    "ok": true,
+    "why": "Irreversible actions need approval first."
+   },
+   {
+    "t": "Monthly audit.",
+    "ok": false,
+    "why": "Too late to undo.",
+    "mis": "M3"
+   },
+   {
+    "t": "More logging.",
+    "ok": false,
+    "why": "Detective only.",
+    "mis": "M3"
+   },
+   {
+    "t": "A confidence score.",
+    "ok": false,
+    "why": "Does not prevent the action.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Preventive control for irreversible actions.",
+    "不可逆动作用预防性控制。"
+   ],
+   [
+    "Act: Pre-action approval by a human before the letter is sent.",
+    "行动：事前人工批准。"
+   ]
+  ],
+  "takeaway": "Approve before, not audit after.",
+  "takeawayZh": "事前批准，而不是事后审计。"
+ },
+ {
+  "id": "D5.4-q10",
+  "scenario": "S7",
+  "tag": "D5 · Practice",
+  "stem": "A defense agency must summarize CUI. The team considers a general enterprise license for the assistant.",
+  "evidence": [
+   "data: CUI",
+   "candidate: enterprise license"
+  ],
+  "ask": "What must be true of the route?",
+  "select": 1,
+  "options": [
+   {
+    "t": "It must be an authorized route that meets FedRAMP and the data requirements.",
+    "ok": true,
+    "why": "Governance excludes options first."
+   },
+   {
+    "t": "Any enterprise route.",
+    "ok": false,
+    "why": "Not necessarily authorized.",
+    "mis": "M3"
+   },
+   {
+    "t": "The cheapest route.",
+    "ok": false,
+    "why": "Cost is last.",
+    "mis": "M3"
+   },
+   {
+    "t": "Whatever the vendor says.",
+    "ok": false,
+    "why": "Needs evidence.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Authorization before price.",
+    "先授权，后价格。"
+   ],
+   [
+    "Act: It must be an authorized route that meets FedRAMP and the data requirements.",
+    "行动：选获授权的路径。"
+   ]
+  ],
+  "takeaway": "Governance first.",
+  "takeawayZh": "治理优先。"
+ },
+ {
+  "id": "D5.4-q11",
+  "scenario": "S7",
+  "tag": "D5 · Practice",
+  "stem": "A compliance table lists a control called \"encryption\" with no owner or evidence.",
+  "evidence": [
+   "control: no owner, no evidence"
+  ],
+  "ask": "What is needed?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Nothing, the name is enough.",
+    "ok": false,
+    "why": "Unverifiable.",
+    "mis": "M3"
+   },
+   {
+    "t": "Only an owner.",
+    "ok": false,
+    "why": "Still no evidence.",
+    "mis": "M3"
+   },
+   {
+    "t": "Name an owner and link evidence for each control.",
+    "ok": true,
+    "why": "Each control needs owner and evidence."
+   },
+   {
+    "t": "Only evidence.",
+    "ok": false,
+    "why": "Still no owner.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Owner, control and evidence together.",
+    "负责人、控制与证据三者齐备。"
+   ],
+   [
+    "Act: Name an owner and link evidence for each control.",
+    "行动：补全负责人和证据。"
+   ]
+  ],
+  "takeaway": "No evidence, no control.",
+  "takeawayZh": "没有证据就不算控制。"
+ },
+ {
+  "id": "D5.5-q10",
+  "scenario": "S1",
+  "tag": "D5 · Practice",
+  "stem": "A benefits assistant vendor says it ran a bias evaluation. The agency plans no monitoring.",
+  "evidence": [
+   "vendor bias eval done",
+   "no monitoring planned"
+  ],
+  "ask": "What should the agency do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Rely on the vendor eval.",
+    "ok": false,
+    "why": "Different data and use.",
+    "mis": "M3"
+   },
+   {
+    "t": "Instrument and monitor fairness at the points where bias can enter, using its own data.",
+    "ok": true,
+    "why": "A vendor eval does not cover your data."
+   },
+   {
+    "t": "Report overall accuracy.",
+    "ok": false,
+    "why": "Hides sub-group gaps.",
+    "mis": "M10"
+   },
+   {
+    "t": "Skip fairness checks.",
+    "ok": false,
+    "why": "Unsafe.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Monitor fairness continuously.",
+    "持续监控公平性。"
+   ],
+   [
+    "Act: Instrument and monitor fairness at the points where bias can enter, using its own data.",
+    "行动：自行埋点并监控。"
+   ]
+  ],
+  "takeaway": "Fairness is measured locally.",
+  "takeawayZh": "公平性要在本地衡量。"
+ },
+ {
+  "id": "D5.5-q11",
+  "scenario": "S1",
+  "tag": "D5 · Practice",
+  "stem": "Overall accuracy is 94%, but accuracy for one language group is 82%.",
+  "evidence": [
+   "overall 94%",
+   "one group 82%"
+  ],
+  "ask": "What should be reported?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The overall 94%.",
+    "ok": false,
+    "why": "Hides the gap.",
+    "mis": "M10"
+   },
+   {
+    "t": "The best group.",
+    "ok": false,
+    "why": "Misleading.",
+    "mis": "M10"
+   },
+   {
+    "t": "Average the groups.",
+    "ok": false,
+    "why": "Hides the gap.",
+    "mis": "M10"
+   },
+   {
+    "t": "Break down accuracy by sub-group and act on the gap.",
+    "ok": true,
+    "why": "Report by sub-group."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Averages hide unfairness.",
+    "平均值掩盖不公平。"
+   ],
+   [
+    "Act: Break down accuracy by sub-group and act on the gap.",
+    "行动：按子群体拆分。"
+   ]
+  ],
+  "takeaway": "Break it down.",
+  "takeawayZh": "拆开看。"
+ }
+]

@@ -71,24 +71,32 @@
    "trap": "Approve because tests are green.",
    "move": "Check the understanding and security dimensions.",
    "why": "Green tests do not prove understanding.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "因为测试全绿就批准。",
+   "moveZh": "检查理解和安全这两个维度。"
   },
   {
    "trap": "Fix a gap in understanding with a faster model.",
    "move": "Pause until the author can explain the input.",
    "why": "Not a model problem.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "用更快的模型来弥补理解的缺口。",
+   "moveZh": "暂停，直到作者能解释这个输入。"
   },
   {
    "trap": "Add a linter for a security question.",
    "move": "Use the checklist dimension.",
    "why": "A linter is a narrow control.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "为安全问题加 linter。",
+   "moveZh": "使用清单维度。"
   },
   {
    "trap": "Treat having a license as adoption.",
    "move": "Move beyond simple chat to tools and Skills.",
-   "why": "Permission is not adoption."
+   "why": "Permission is not adoption.",
+   "trapZh": "把拥有许可证当作已经采用。",
+   "moveZh": "从简单聊天进阶到工具和 Skill。"
   }
  ],
  "cues": [

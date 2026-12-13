@@ -1,0 +1,319 @@
+[
+ {
+  "id": "D7.1-q10",
+  "scenario": "S6",
+  "tag": "D7 · Practice",
+  "stem": "A company-wide Skill must be rolled out to a user group with the ability to pin and roll back versions.",
+  "evidence": [
+   "user group",
+   "versioning and rollback needed"
+  ],
+  "ask": "Which method fits?",
+  "select": 1,
+  "options": [
+   {
+    "t": "An org-provisioned Skill.",
+    "ok": false,
+    "why": "No version pin, weakest rollback.",
+    "mis": "M5"
+   },
+   {
+    "t": "A plugin assigned to the user group with version-controlled updates.",
+    "ok": true,
+    "why": "Versioning needs a plugin."
+   },
+   {
+    "t": "An API Skill.",
+    "ok": false,
+    "why": "For program callers.",
+    "mis": "M1"
+   },
+   {
+    "t": "Email the file.",
+    "ok": false,
+    "why": "No control.",
+    "mis": "M5"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Decision order for Skills.",
+    "Skill 分发的决策顺序。"
+   ],
+   [
+    "Act: A plugin assigned to the user group with version-controlled updates.",
+    "行动：用 plugin。"
+   ]
+  ],
+  "takeaway": "Rollback decides.",
+  "takeawayZh": "回滚需求决定。"
+ },
+ {
+  "id": "D7.1-q11",
+  "scenario": "S6",
+  "tag": "D7 · Practice",
+  "stem": "Leadership wants all 300 engineers on Claude Code Monday. There are no model rules or caps.",
+  "evidence": [
+   "rollout: everyone at once",
+   "no cost policy"
+  ],
+  "ask": "What is better?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Enable all at once.",
+    "ok": false,
+    "why": "Confusion and cost.",
+    "mis": "M4"
+   },
+   {
+    "t": "Let each choose any model.",
+    "ok": false,
+    "why": "Multiplies cost.",
+    "mis": "M5"
+   },
+   {
+    "t": "Champion per department first, then waves, with the cost policy set before the first bill.",
+    "ok": true,
+    "why": "Govern before scaling."
+   },
+   {
+    "t": "Wait six months.",
+    "ok": false,
+    "why": "Delays value.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Champions and cost policy.",
+    "champion 与成本策略。"
+   ],
+   [
+    "Act: Champion per department first, then waves, with the cost policy set before the first bill.",
+    "行动：champion 加分批加成本策略。"
+   ]
+  ],
+  "takeaway": "Waves beat big bang.",
+  "takeawayZh": "分批优于一次性。"
+ },
+ {
+  "id": "D7.2-q10",
+  "scenario": "S5",
+  "tag": "D7 · Practice",
+  "stem": "A change generated with Claude passes tests and review. The author cannot explain how it handles an empty input.",
+  "evidence": [
+   "tests green",
+   "author cannot explain"
+  ],
+  "ask": "What should happen?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Merge it.",
+    "ok": false,
+    "why": "Green is not understanding.",
+    "mis": "M3"
+   },
+   {
+    "t": "Add a linter.",
+    "ok": false,
+    "why": "Not the missing control.",
+    "mis": "M1"
+   },
+   {
+    "t": "Pause the merge until the author can explain it and add a test.",
+    "ok": true,
+    "why": "Understanding is a checklist dimension."
+   },
+   {
+    "t": "Use a faster model.",
+    "ok": false,
+    "why": "Not a model issue.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Four dimensions before merge.",
+    "合并前四个维度。"
+   ],
+   [
+    "Act: Pause the merge until the author can explain it and add a test.",
+    "行动：暂停合并并补测试。"
+   ]
+  ],
+  "takeaway": "Understanding gates the merge.",
+  "takeawayZh": "理解决定能否合并。"
+ },
+ {
+  "id": "D7.2-q11",
+  "scenario": "S6",
+  "tag": "D7 · Practice",
+  "stem": "A code review tool flags a possible injection. The reviewer rejects the PR without checking.",
+  "evidence": [
+   "AI flag treated as verdict"
+  ],
+  "ask": "What is the right use?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Treat the flag as input and verify it before deciding.",
+    "ok": true,
+    "why": "The human decides."
+   },
+   {
+    "t": "Trust the flag as final.",
+    "ok": false,
+    "why": "It is input.",
+    "mis": "M1"
+   },
+   {
+    "t": "Ignore all flags.",
+    "ok": false,
+    "why": "Loses useful input.",
+    "mis": "M1"
+   },
+   {
+    "t": "Auto-merge without flags.",
+    "ok": false,
+    "why": "Absence is not proof.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "AI flags are input.",
+    "AI 标记是输入。"
+   ],
+   [
+    "Act: Treat the flag as input and verify it before deciding.",
+    "行动：核实后再决定。"
+   ]
+  ],
+  "takeaway": "Verify before you decide.",
+  "takeawayZh": "先核实再决定。"
+ },
+ {
+  "id": "D7.3-q10",
+  "scenario": "S4",
+  "tag": "D7 · Practice",
+  "stem": "Latency p95 doubled while average stayed stable after a template edit that also dropped the cache-hit rate.",
+  "evidence": [
+   "p95 doubled",
+   "cache hits dropped"
+  ],
+  "ask": "What should be done first?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Raise the model tier.",
+    "ok": false,
+    "why": "Not diagnosed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Trace tokens and the slowest link, and check whether the template broke the stable prefix.",
+    "ok": true,
+    "why": "Runbook: latency spike."
+   },
+   {
+    "t": "Look at the average.",
+    "ok": false,
+    "why": "Hides the tail.",
+    "mis": "M10"
+   },
+   {
+    "t": "Disable caching.",
+    "ok": false,
+    "why": "Raises cost.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Trace the slowest link.",
+    "追踪最慢环节。"
+   ],
+   [
+    "Act: Trace tokens and the slowest link, and check whether the template broke the stable prefix.",
+    "行动：追踪并检查前缀。"
+   ]
+  ],
+  "takeaway": "Debug the tail.",
+  "takeawayZh": "调试长尾。"
+ },
+ {
+  "id": "D7.3-q11",
+  "scenario": "S6",
+  "tag": "D7 · Practice",
+  "stem": "A tool agent fails intermittently with 429 responses from one tool.",
+  "evidence": [
+   "intermittent 429",
+   "one tool"
+  ],
+  "ask": "What is the first action?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Check that tool's rate limits and authorization and trace one failed call.",
+    "ok": true,
+    "why": "Runbook: tool failure."
+   },
+   {
+    "t": "Retry the whole agent loop.",
+    "ok": false,
+    "why": "Repeats work.",
+    "mis": "M1"
+   },
+   {
+    "t": "Switch the model.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "Disable the tool.",
+    "ok": false,
+    "why": "Loses capability.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Check auth and limits.",
+    "查授权和限流。"
+   ],
+   [
+    "Act: Check that tool's rate limits and authorization and trace one failed call.",
+    "行动：查限流并追踪一次调用。"
+   ]
+  ],
+  "takeaway": "Trace one call end to end.",
+  "takeawayZh": "端到端追踪一次调用。"
+ }
+]

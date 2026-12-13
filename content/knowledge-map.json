@@ -45,27 +45,27 @@
         "t": [
          [
           "Start building an agent because the request says anything.",
-          "",
+          "只因为请求里写了\"任何东西\"就开始构建 agent。",
           "Fix the scope first: data, question shapes, failure cost.",
-          ""
+          "先确定范围：数据、问题形态、失败代价。"
          ],
          [
           "Pick the technology first, then look for a problem for it.",
-          "",
+          "先选技术，再为它找问题。",
           "Start from the failure mode you are defending against.",
-          ""
+          "从你要防范的失败模式出发。"
          ],
          [
           "Propose the architecture while the sponsor is engaged.",
-          "",
+          "在发起人积极参与时就提出架构。",
           "Keep asking the right discovery bucket.",
-          ""
+          "继续问对发现阶段的问题。"
          ],
          [
           "Fix one thing the stem names and ignore the other.",
-          "",
+          "只修题干点名的一件事，忽略另一件。",
           "Count the problems in the stem; the right option fixes all of them.",
-          ""
+          "数清题干里的问题数量，正确选项会把它们都解决。"
          ]
         ],
         "c": [
@@ -140,27 +140,27 @@
         "t": [
          [
           "Refresh the index every 15 minutes to fix stale order status.",
-          "",
+          "每 15 分钟刷新一次索引来修复过期的订单状态。",
           "Call the order-management API for live state.",
-          ""
+          "调用订单管理 API 获取实时状态。"
          ],
          [
           "Switch to a stronger embedding model.",
-          "",
+          "换成更强的嵌入模型。",
           "Change the architecture, not the index.",
-          ""
+          "改变架构，而不是改索引。"
          ],
          [
           "Add a similarity threshold that declines low-score answers.",
-          "",
+          "加相似度阈值，拒答低分结果。",
           "Route live questions to a tool.",
-          ""
+          "把实时问题路由给工具。"
          ],
          [
           "Judge a combined system on one overall score.",
-          "",
+          "用一个总分评判组合系统。",
           "Give each component its own eval set.",
-          ""
+          "给每个组件各自的评测集。"
          ]
         ],
         "c": [
@@ -234,27 +234,27 @@
         "t": [
          [
           "Choose an agent because the task feels open-ended.",
-          "",
+          "因为任务感觉开放，就选 agent。",
           "Check whether the real paths are enumerable.",
-          ""
+          "检查真实路径是否可以枚举。"
          ],
          [
           "Pick a multi-agent system with a shared trace ID.",
-          "",
+          "选带共享追踪 ID 的多 agent 系统。",
           "Pick a routing workflow.",
-          ""
+          "选路由工作流。"
          ],
          [
           "Use one augmented call to do extraction and validation of every type.",
-          "",
+          "用一次增强调用同时做所有类型的抽取和校验。",
           "Route by type, then run a fixed chain.",
-          ""
+          "先按类型路由，再跑固定链路。"
          ],
          [
           "Assume agents are always more expensive.",
-          "",
+          "认为 agent 一定更贵。",
           "Look at accumulated context and call count.",
-          ""
+          "看累积的上下文和调用次数。"
          ]
         ],
         "c": [
@@ -333,27 +333,27 @@
         "t": [
          [
           "Add a shared trace ID and call it covered.",
-          "",
+          "加一个共享追踪 ID 就算覆盖了。",
           "Add a coverage check that stops a false total.",
-          ""
+          "加覆盖检查，阻止虚假的总数。"
          ],
          [
           "Retry the entire run when any subagent fails.",
-          "",
+          "任何子 agent 失败就重跑整个任务。",
           "Retry only the missing units.",
-          ""
+          "只重试缺失的单元。"
          ],
          [
           "Upgrade the orchestrator to the largest model.",
-          "",
+          "把编排器升级到最大的模型。",
           "Fix the control, not the model size.",
-          ""
+          "修控制逻辑，而不是模型大小。"
          ],
          [
           "Hide upstream failures in the final summary.",
-          "",
+          "在最终摘要里隐藏上游失败。",
           "Fix where the failure happened.",
-          ""
+          "在失败发生的位置修复。"
          ]
         ],
         "c": [
@@ -428,27 +428,27 @@
         "t": [
          [
           "Assign all four steps to Claude with a confirmation prompt before payment.",
-          "",
+          "四个步骤全交给 Claude，付款前只加确认提示。",
           "Give the rule to the rules engine and the payment to a human.",
-          ""
+          "规则交给规则引擎，付款交给人。"
          ],
          [
           "Put the $10,000 threshold in the system prompt.",
-          "",
+          "把一万美元的阈值写进系统提示。",
           "Keep the threshold in code.",
-          ""
+          "阈值放在代码里。"
          ],
          [
           "Let Claude decide eligibility because it is good at reading rules.",
-          "",
+          "因为 Claude 擅长读规则，就让它决定资格。",
           "Have the system decide and Claude narrate.",
-          ""
+          "让系统决定，Claude 负责叙述。"
          ],
          [
           "Ask only where Claude can help.",
-          "",
+          "只问 Claude 能帮上忙的地方。",
           "Ask where Claude is more suitable than a system that already works.",
-          ""
+          "问 Claude 是否比已经运转良好的系统更合适。"
          ]
         ],
         "c": [
@@ -523,27 +523,27 @@
         "t": [
          [
           "Multiply 2 million requests by the pilot average of $0.02.",
-          "",
+          "用试点平均值 0.02 美元乘以两百万次请求。",
           "Model cost from the token distribution at production volume.",
-          ""
+          "按生产量下的 token 分布来建成本模型。"
          ],
          [
           "Use the median request cost to exclude outliers.",
-          "",
+          "为排除异常值而用中位数请求成本。",
           "Include the tail.",
-          ""
+          "把长尾算进来。"
          ],
          [
           "Defer the estimate until production data exists.",
-          "",
+          "等有生产数据再估算。",
           "Estimate before approving the build.",
-          ""
+          "批准构建之前就先估算。"
          ],
          [
           "Use an estimated baseline for ROI.",
-          "",
+          "用估计出来的基线算 ROI。",
           "Measure the baseline from the owner's real data.",
-          ""
+          "用负责人的真实数据测量基线。"
          ]
         ],
         "c": [
@@ -625,27 +625,27 @@
         "t": [
          [
           "Use the smallest tier because 94% is close enough.",
-          "",
+          "因为 94% 差不多够了，就用最小档。",
           "Compare to the 95% requirement; use the tier that clears it.",
-          ""
+          "对照 95% 的要求，用能达标的那一档。"
          ],
          [
           "Use the largest tier to add a safety margin.",
-          "",
+          "用最大档来增加安全余量。",
           "Use the lightest tier that passes eval.",
-          ""
+          "用能通过评测的最轻一档。"
          ],
          [
           "Add chain-of-thought to the small tier without re-running the eval.",
-          "",
+          "给小档加思维链，却不重跑评测。",
           "Re-run the eval after any prompt or model change.",
-          ""
+          "任何 prompt 或模型改动后都要重跑评测。"
          ],
          [
           "Swap models in one change for all traffic.",
-          "",
+          "一次改动就把所有流量换模型。",
           "Migrate by segment behind thresholds set in advance.",
-          ""
+          "按分段迁移，并提前设好阈值。"
          ]
         ],
         "c": [
@@ -720,27 +720,27 @@
         "t": [
          [
           "Email every unit the corrected prompt.",
-          "",
+          "把修正后的提示用邮件发给每个单位。",
           "Put the guardrail in a versioned structure with an output check.",
-          ""
+          "把护栏放进有版本的结构，并加输出检查。"
          ],
          [
           "Add the never-promise-refund rule to each unit's CLAUDE.md.",
-          "",
+          "把\"绝不承诺退款\"写进每个单位的 CLAUDE.md。",
           "Enforce it in the output contract and a deterministic check.",
-          ""
+          "在输出契约和确定性检查里强制执行。"
          ],
          [
           "Store the prompt in a shared spreadsheet.",
-          "",
+          "把提示存在共享电子表格里。",
           "Package it so it can be versioned and rolled back.",
-          ""
+          "打包成可版本化、可回滚的形式。"
          ],
          [
           "Write a vague rule like be careful with refunds.",
-          "",
+          "写\"退款要小心\"这样含糊的规则。",
           "Specify the must-not and the check.",
-          ""
+          "写明禁止事项和对应的检查。"
          ]
         ],
         "c": [
@@ -815,27 +815,27 @@
         "t": [
          [
           "Add few-shot examples to a task with categories already listed.",
-          "",
+          "在类别已经列出的任务里加少样本示例。",
           "Use zero-shot and measure.",
-          ""
+          "用零样本并测量。"
          ],
          [
           "Add chain-of-thought to a simple classification.",
-          "",
+          "给简单分类加思维链。",
           "Reserve it for interacting conditions.",
-          ""
+          "留给条件相互作用的情形。"
          ],
          [
           "Use unbalanced few-shot examples.",
-          "",
+          "使用不平衡的少样本示例。",
           "Balance the examples and maintain them.",
-          ""
+          "让示例平衡并持续维护。"
          ],
          [
           "Copy eval cases into the prompt as examples.",
-          "",
+          "把评测用例复制进 prompt 当示例。",
           "Keep the eval set separate.",
-          ""
+          "评测集要单独保存。"
          ]
         ],
         "c": [
@@ -910,27 +910,27 @@
         "t": [
          [
           "Enable caching on the 400-page library and call it fixed.",
-          "",
+          "对 400 页文档库启用缓存就当作修好了。",
           "Retrieve the relevant sections with their section paths.",
-          ""
+          "检索相关章节，并带上章节路径。"
          ],
          [
           "Move to a larger context window.",
-          "",
+          "换更大的上下文窗口。",
           "Reduce what is loaded.",
-          ""
+          "减少加载的内容。"
          ],
          [
           "Add an instruction to cite only the most relevant section.",
-          "",
+          "加一句\"只引用最相关的章节\"。",
           "Fix the structure of what the model sees.",
-          ""
+          "修正模型所见内容的结构。"
          ],
          [
           "Estimate tokens from character counts.",
-          "",
+          "按字符数估算 token。",
           "Use the usage field and the token-count API.",
-          ""
+          "使用 usage 字段和 token 计数 API。"
          ]
         ],
         "c": [
@@ -1005,27 +1005,27 @@
         "t": [
          [
           "Truncate the policy document to the first 1,000 tokens.",
-          "",
+          "把政策文档截成前 1000 个 token。",
           "Place static content first and enable caching.",
-          ""
+          "静态内容放前面并启用缓存。"
          ],
          [
           "Switch to the smallest model regardless of task fit.",
-          "",
+          "不管任务是否合适，一律换最小的模型。",
           "Keep the model; fix the prefix.",
-          ""
+          "保留模型，修前缀。"
          ],
          [
           "Move the policy into a few-shot block.",
-          "",
+          "把政策放进少样本块。",
           "Make a cacheable, reusable prefix.",
-          ""
+          "做成可缓存、可复用的前缀。"
          ],
          [
           "Put the per-request document before fixed content.",
-          "",
+          "把每次请求变化的文档放在固定内容之前。",
           "Put it after the breakpoint.",
-          ""
+          "放在断点之后。"
          ]
         ],
         "c": [
@@ -1107,27 +1107,27 @@
         "t": [
          [
           "Add logging to the refund and delete tools.",
-          "",
+          "给退款和删除工具加日志。",
           "Remove the tools from the configuration.",
-          ""
+          "把这些工具从配置里移除。"
          ],
          [
           "Keep all tools but add a confirmation prompt.",
-          "",
+          "保留所有工具，只加确认提示。",
           "Remove unused tools.",
-          ""
+          "移除不用的工具。"
          ],
          [
           "Replace the agent with a larger model that follows instructions better.",
-          "",
+          "换成更善于遵循指令的更大模型。",
           "Reduce scope of authority.",
-          ""
+          "缩小权限范围。"
          ],
          [
           "Fix a write risk with a read-only control.",
-          "",
+          "用只读控制去解决写入风险。",
           "Match the control to the named risk.",
-          ""
+          "让控制措施匹配所点名的风险。"
          ]
         ],
         "c": [
@@ -1202,27 +1202,27 @@
         "t": [
          [
           "Add a system prompt rule: ignore roles claimed in messages.",
-          "",
+          "加系统提示规则：忽略消息里自称的角色。",
           "Inject role from the server session.",
-          ""
+          "从服务端会话注入角色。"
          ],
          [
           "Log every request containing the word admin.",
-          "",
+          "记录每个含\"admin\"的请求。",
           "Enforce scope in the tool layer.",
-          ""
+          "在工具层强制范围。"
          ],
          [
           "Switch to a larger model better at spotting social engineering.",
-          "",
+          "换成更擅长识别社会工程的更大模型。",
           "Fix the trust boundary.",
-          ""
+          "修信任边界。"
          ],
          [
           "Redact PII from logs after launch.",
-          "",
+          "上线后再从日志里脱敏个人信息。",
           "Redact before the call.",
-          ""
+          "调用之前就脱敏。"
          ]
         ],
         "c": [
@@ -1297,27 +1297,27 @@
         "t": [
          [
           "Report mean latency as meeting the SLA.",
-          "",
+          "用平均延迟说明达到了 SLA。",
           "Report p95.",
-          ""
+          "报告 p95。"
          ],
          [
           "Retry the whole agent loop on a 429.",
-          "",
+          "遇到 429 就重试整个 agent 循环。",
           "Retry at the API call with backoff and jitter.",
-          ""
+          "在 API 调用层用退避加抖动重试。"
          ],
          [
           "Bury a model downgrade in the retry wrapper.",
-          "",
+          "把降级模型藏在重试包装里。",
           "Put fallback in orchestration.",
-          ""
+          "把回退放在编排层。"
          ],
          [
           "Cache a prefix that includes live state.",
-          "",
+          "缓存含有实时状态的前缀。",
           "Keep live state outside the cached prefix.",
-          ""
+          "让实时状态留在缓存前缀之外。"
          ]
         ],
         "c": [
@@ -1392,27 +1392,27 @@
         "t": [
          [
           "Trust a green dashboard as proof of quality.",
-          "",
+          "把绿色仪表盘当作质量的证明。",
           "Score sampled outputs by segment.",
-          ""
+          "按分段对抽样输出打分。"
          ],
          [
           "Raise the model tier when quality declines slowly.",
-          "",
+          "质量缓慢下降就提高模型档位。",
           "Check model, prompt and retrieval drift first.",
-          ""
+          "先查模型、prompt 和检索漂移。"
          ],
          [
           "Disable caching to simplify troubleshooting.",
-          "",
+          "为方便排查而关闭缓存。",
           "Trace the slowest link and check cache hits.",
-          ""
+          "追踪最慢环节并检查缓存命中。"
          ],
          [
           "Look only at overall averages.",
-          "",
+          "只看整体平均值。",
           "Split by request and segment.",
-          ""
+          "按请求和分段拆开看。"
          ]
         ],
         "c": [
@@ -1487,27 +1487,27 @@
         "t": [
          [
           "Use dense-only search for part numbers and TAS codes.",
-          "",
+          "对零件号和 TAS 代码只用稠密检索。",
           "Add sparse or hybrid indexing.",
-          ""
+          "加稀疏或混合索引。"
          ],
          [
           "Use fixed-size chunks on a numbered policy manual.",
-          "",
+          "对有编号的政策手册用固定大小分块。",
           "Use hierarchical chunks with section paths.",
-          ""
+          "用带章节路径的层级分块。"
          ],
          [
           "Skip the trade-off statement.",
-          "",
+          "省略权衡说明。",
           "State quality, latency and maintenance cost.",
-          ""
+          "说明质量、延迟和维护成本。"
          ],
          [
           "Assume retrieval stays correct after launch.",
-          "",
+          "认为上线后检索会一直正确。",
           "Measure with a labeled set.",
-          ""
+          "用标注集持续测量。"
          ]
         ],
         "c": [
@@ -1582,27 +1582,27 @@
         "t": [
          [
           "Refresh the index every 15 minutes.",
-          "",
+          "每 15 分钟刷新一次索引。",
           "Call the order-management API.",
-          ""
+          "调用订单管理 API。"
          ],
          [
           "Switch to a stronger embedding model.",
-          "",
+          "换更强的嵌入模型。",
           "Route live state to a tool.",
-          ""
+          "把实时状态路由给工具。"
          ],
          [
           "Add a decline threshold on similarity.",
-          "",
+          "加相似度拒答阈值。",
           "Route correctly.",
-          ""
+          "把路由做对。"
          ],
          [
           "Give each question one label.",
-          "",
+          "每个问题只给一个标签。",
           "Use multi-label routing.",
-          ""
+          "使用多标签路由。"
          ]
         ],
         "c": [
@@ -1677,27 +1677,27 @@
         "t": [
          [
           "Build a custom integration per client.",
-          "",
+          "为每个客户端各做一套自定义集成。",
           "Expose the shared service once through MCP.",
-          ""
+          "把共享服务通过 MCP 暴露一次。"
          ],
          [
           "Add MCP for a single internal app.",
-          "",
+          "为单个内部应用加 MCP。",
           "Use a direct tool call.",
-          ""
+          "用直接的工具调用。"
          ],
          [
           "Wrap a summarization batch in agent-to-agent delegation.",
-          "",
+          "用 agent 间委派包装一个摘要批处理。",
           "Call the API or Batches API directly.",
-          ""
+          "直接调用 API 或 Batches API。"
          ],
          [
           "Paste the HR policy into every client prompt.",
-          "",
+          "把 HR 政策粘贴进每个客户端的 prompt。",
           "Use one governed connection.",
-          ""
+          "使用一个受治理的连接。"
          ]
         ],
         "c": [
@@ -1772,27 +1772,27 @@
         "t": [
          [
           "Add an instruction about which tool to prefer.",
-          "",
+          "加一句关于优先使用哪个工具的指令。",
           "Reduce what is loaded.",
-          ""
+          "减少加载的内容。"
          ],
          [
           "Enable caching and call mis-selection solved.",
-          "",
+          "启用缓存就当作工具选错的问题解决了。",
           "Reduce the tool set.",
-          ""
+          "缩小工具集。"
          ],
          [
           "Move to a model with a bigger window.",
-          "",
+          "换成窗口更大的模型。",
           "Load less.",
-          ""
+          "少加载一些。"
          ],
          [
           "Go progressive without logging what was loaded.",
-          "",
+          "改成渐进式却不记录加载了什么。",
           "Log loaded context per step.",
-          ""
+          "按步骤记录加载的上下文。"
          ]
         ],
         "c": [
@@ -1874,27 +1874,27 @@
         "t": [
          [
           "Set the pass bar to match what the prototype scored.",
-          "",
+          "把通过线定在原型得到的分数上。",
           "Derive it from the business requirement.",
-          ""
+          "从业务需求推导通过线。"
          ],
          [
           "Report one overall average.",
-          "",
+          "只报告一个总体平均值。",
           "Report per category and per segment.",
-          ""
+          "按类别和分段分别报告。"
          ],
          [
           "Write the evals after the build is done.",
-          "",
+          "等构建完成后才写评测。",
           "Write them first.",
-          ""
+          "先写评测。"
          ],
          [
           "Skip multi-turn conversations in the suite.",
-          "",
+          "评测套件里跳过多轮对话。",
           "Score whole conversations.",
-          ""
+          "给整段对话打分。"
          ]
         ],
         "c": [
@@ -1969,27 +1969,27 @@
         "t": [
          [
           "Use an LLM judge for no claim was auto-denied.",
-          "",
+          "用 LLM 评判\"没有理赔被自动拒绝\"。",
           "Write a code check on the action log.",
-          ""
+          "对操作日志写代码检查。"
          ],
          [
           "Judge with the same model that wrote the answer.",
-          "",
+          "让写答案的同一个模型来评判。",
           "Use a different model for the judge.",
-          ""
+          "评判用另一个模型。"
          ],
          [
           "Trust an uncalibrated judge.",
-          "",
+          "相信没有校准的评判器。",
           "Calibrate against human labels first.",
-          ""
+          "先对照人工标注校准。"
          ],
          [
           "Keep the old golden set after a prompt rewrite.",
-          "",
+          "重写 prompt 后仍沿用旧的金标准集。",
           "Update it with the prompt.",
-          ""
+          "随 prompt 一起更新。"
          ]
         ],
         "c": [
@@ -2064,27 +2064,27 @@
         "t": [
          [
           "Ship because overall accuracy rose 91% to 93%.",
-          "",
+          "因为总体准确率从 91% 升到 93% 就上线。",
           "Check the registered segment guardrail first.",
-          ""
+          "先检查已登记的分段护栏。"
          ],
          [
           "Pick the primary metric after seeing results.",
-          "",
+          "看到结果后再选主要指标。",
           "Fix it before the run.",
-          ""
+          "运行前就定好。"
          ],
          [
           "Declare a win from a few dozen sessions per arm.",
-          "",
+          "每组只有几十个会话就宣布获胜。",
           "Size the test for the effect and power.",
-          ""
+          "按效应量和检验功效确定样本量。"
          ],
          [
           "Run a live A/B on a regulated high-risk change.",
-          "",
+          "对受监管的高风险改动直接跑线上 A/B。",
           "Use shadow testing against gold answers.",
-          ""
+          "对照金标准答案做影子测试。"
          ]
         ],
         "c": [
@@ -2159,27 +2159,27 @@
         "t": [
          [
           "Raise the model tier for a hallucination.",
-          "",
+          "出现幻觉就提高模型档位。",
           "Ground with retrieval, tools and verification.",
-          ""
+          "用检索、工具和验证来落地依据。"
          ],
          [
           "Add more instructions for a hallucination.",
-          "",
+          "出现幻觉就加更多指令。",
           "Add grounding structure.",
-          ""
+          "加入依据结构。"
          ],
          [
           "Roll back when nothing was deployed.",
-          "",
+          "没有部署任何东西却回滚。",
           "Check what did change, such as the index.",
-          ""
+          "检查真正变了什么，比如索引。"
          ],
          [
           "Trust a pipeline with no exception path.",
-          "",
+          "相信没有例外路径的流水线。",
           "Add confidence scores and human routing.",
-          ""
+          "加置信度评分和人工路由。"
          ]
         ],
         "c": [
@@ -2254,27 +2254,27 @@
         "t": [
          [
           "Multiply average tokens by volume.",
-          "",
+          "用平均 token 乘以量。",
           "Model the token distribution.",
-          ""
+          "为 token 分布建模。"
          ],
          [
           "Cut cost by dropping the eval gate.",
-          "",
+          "通过去掉评测关卡来降成本。",
           "Cut cost behind the gate.",
-          ""
+          "在关卡之后降成本。"
          ],
          [
           "Estimate volume from sampled logs.",
-          "",
+          "用抽样日志估算量。",
           "Get it from the business owner.",
-          ""
+          "向业务负责人获取。"
          ],
          [
           "Price synchronous work when async is allowed.",
-          "",
+          "允许异步时仍按同步工作定价。",
           "Price the Batch API discount.",
-          ""
+          "计入 Batch API 折扣。"
          ]
         ],
         "c": [
@@ -2349,27 +2349,27 @@
         "t": [
          [
           "Watch only uptime and error rate.",
-          "",
+          "只盯运行时间和错误率。",
           "Add sampled quality scoring by segment.",
-          ""
+          "加按分段的抽样质量打分。"
          ],
          [
           "Add logging where a gate is possible.",
-          "",
+          "在可以设关卡的地方只加日志。",
           "Prefer the preventive control, log as well.",
-          ""
+          "优先预防性控制，同时也记日志。"
          ],
          [
           "Never convert findings into tests.",
-          "",
+          "从不把发现转成测试。",
           "Feed rejected outputs back into eval.",
-          ""
+          "把被拒绝的输出回灌进评测。"
          ],
          [
           "Keep full logs forever.",
-          "",
+          "永久保留完整日志。",
           "Minimize and limit retention.",
-          ""
+          "最小化并限制保留期。"
          ]
         ],
         "c": [
@@ -2451,27 +2451,27 @@
         "t": [
          [
           "Claude refused every harmful test, so it will block cross-tenant access.",
-          "",
+          "Claude 拒绝了所有有害测试，所以它能阻止跨租户访问。",
           "Enforce tenant isolation in the application layer.",
-          ""
+          "在应用层强制租户隔离。"
          ],
          [
           "Put the never-allowed rule in a Skill or prompt.",
-          "",
+          "把\"绝不允许\"的规则放进 Skill 或 prompt。",
           "Use a hook or authorization.",
-          ""
+          "用 hook 或授权。"
          ],
          [
           "Add trace IDs when a gate is available.",
-          "",
+          "能设关卡时却加追踪 ID。",
           "Prevent first; log as well.",
-          ""
+          "先预防，同时也记日志。"
          ],
          [
           "Let the screening service pass traffic on timeout.",
-          "",
+          "筛查服务超时就放行流量。",
           "Fail closed and log.",
-          ""
+          "失败即关闭并记录。"
          ]
         ],
         "c": [
@@ -2546,27 +2546,27 @@
         "t": [
          [
           "Screen only user input.",
-          "",
+          "只筛查用户输入。",
           "Also screen retrieved content and tool output.",
-          ""
+          "也筛查检索内容和工具输出。"
          ],
          [
           "Send a private-fact error to a human reviewer.",
-          "",
+          "把私有事实错误送给人工审核。",
           "Add retrieval or a tool.",
-          ""
+          "加检索或工具。"
          ],
          [
           "Add a longer instruction for data exposure.",
-          "",
+          "为数据暴露加更长的指令。",
           "Minimize and redact before the call.",
-          ""
+          "调用前先最小化并脱敏。"
          ],
          [
           "Treat a repeated wrong answer as randomness.",
-          "",
+          "把重复出现的错误答案当成随机现象。",
           "Fix the root cause.",
-          ""
+          "修复根因。"
          ]
         ],
         "c": [
@@ -2641,27 +2641,27 @@
         "t": [
          [
           "Route by model confidence alone.",
-          "",
+          "只按模型置信度路由。",
           "Weight stakes: reversibility and cost.",
-          ""
+          "按风险权衡：可逆性和代价。"
          ],
          [
           "Send every output to a human.",
-          "",
+          "把每个输出都交给人。",
           "Route by risk tier.",
-          ""
+          "按风险等级路由。"
          ],
          [
           "Show reviewers only the output.",
-          "",
+          "只给审核员看输出。",
           "Show input, output and flag reason.",
-          ""
+          "展示输入、输出和标记原因。"
          ],
          [
           "Use post-action audit for an irreversible denial.",
-          "",
+          "对不可逆的拒绝只做事后审计。",
           "Use pre-action approval.",
-          ""
+          "用事前批准。"
          ]
         ],
         "c": [
@@ -2736,27 +2736,27 @@
         "t": [
          [
           "Rely on a Claude Enterprise license for CUI.",
-          "",
+          "靠 Claude Enterprise 许可证处理 CUI。",
           "Use an authorized FedRAMP route.",
-          ""
+          "使用获授权的 FedRAMP 路径。"
          ],
          [
           "Name a control with no owner or evidence.",
-          "",
+          "列出一个没有负责人或证据的控制项。",
           "Fill all three.",
-          ""
+          "三项都要填全。"
          ],
          [
           "Accept a default region on a cloud route.",
-          "",
+          "接受云路径的默认区域。",
           "Set the region explicitly.",
-          ""
+          "明确设置区域。"
          ],
          [
           "Choose the route for lowest cost first.",
-          "",
+          "先按最低成本选路径。",
           "Let governance exclude options first.",
-          ""
+          "先让治理排除选项。"
          ]
         ],
         "c": [
@@ -2831,27 +2831,27 @@
         "t": [
          [
           "The vendor ran a bias evaluation, so it is handled.",
-          "",
+          "供应商做过偏见评估，所以已经处理了。",
           "Instrument and monitor the four injection points.",
-          ""
+          "在四个注入点做埋点和监控。"
          ],
          [
           "Frame the prompt as flag suspicious applications.",
-          "",
+          "把 prompt 写成\"标记可疑申请\"。",
           "Use neutral framing and test its effect.",
-          ""
+          "用中性表述并测试其影响。"
          ],
          [
           "Report overall accuracy only.",
-          "",
+          "只报告总体准确率。",
           "Break down by sub-group.",
-          ""
+          "按子群体拆分。"
          ],
          [
           "Store outputs without inputs.",
-          "",
+          "只存输出不存输入。",
           "Log the whole path for replay.",
-          ""
+          "记录整条路径以便重放。"
          ]
         ],
         "c": [
@@ -2933,27 +2933,27 @@
         "t": [
          [
           "Propose a design mid-call once the sponsor agrees.",
-          "",
+          "发起人同意后就在通话中提出设计。",
           "Keep asking until all four categories are covered.",
-          ""
+          "继续问，直到四类都覆盖。"
          ],
          [
           "Record a casual remark as a confirmed requirement.",
-          "",
+          "把随口的一句话记成已确认的需求。",
           "Label it an assumption to confirm.",
-          ""
+          "标成待确认的假设。"
          ],
          [
           "Skip the must-not-do bucket.",
-          "",
+          "跳过\"不得做什么\"这一类。",
           "Ask for prohibited actions and human-only cases.",
-          ""
+          "询问被禁止的动作和只能由人处理的情形。"
          ],
          [
           "Accept \"fast and simple\" as written.",
-          "",
+          "照字面接受\"又快又简单\"。",
           "Translate into p95 and handoff rules.",
-          ""
+          "转换成 p95 和移交规则。"
          ]
         ],
         "c": [
@@ -3028,27 +3028,27 @@
         "t": [
          [
           "Answer only with the per-call cost.",
-          "",
+          "只回答单次调用的成本。",
           "Convert to monthly cost at production scale.",
-          ""
+          "换算成生产规模下的月成本。"
          ],
          [
           "Omit the cost of reversing.",
-          "",
+          "省略撤回方案的成本。",
           "State it in the readout.",
-          ""
+          "写进汇报。"
          ],
          [
           "Hide limitations to win approval.",
-          "",
+          "为获批而隐藏局限。",
           "State them honestly.",
-          ""
+          "如实说明。"
          ],
          [
           "Cut logging for latency without a compliance note.",
-          "",
+          "为降延迟砍日志却不写合规说明。",
           "State the compliance effect.",
-          ""
+          "说明对合规的影响。"
          ]
         ],
         "c": [
@@ -3123,27 +3123,27 @@
         "t": [
          [
           "Rely on an error-rate alert for a slow quality decline.",
-          "",
+          "用错误率告警应对缓慢的质量下降。",
           "Set a trend trigger with an owner.",
-          ""
+          "设置带负责人的趋势触发条件。"
          ],
          [
           "Use error rate to judge a prompt change.",
-          "",
+          "用错误率来判断 prompt 改动。",
           "Use eval checks in the pre-release gate.",
-          ""
+          "在发布前关卡里用评测检查。"
          ],
          [
           "Pick SLA thresholds by feel.",
-          "",
+          "凭感觉定 SLA 阈值。",
           "Trace each to its source.",
-          ""
+          "每个阈值都能追溯到来源。"
          ],
          [
           "Wait for metrics to turn red in a regulated deployment.",
-          "",
+          "在受监管的部署里等指标变红再动。",
           "Schedule calendar-triggered audits.",
-          ""
+          "安排按日历触发的审计。"
          ]
         ],
         "c": [
@@ -3218,27 +3218,27 @@
         "t": [
          [
           "Hand over only a detailed diagram.",
-          "",
+          "只交一张详细的图。",
           "Add the decision log with rejected options.",
-          ""
+          "加上含被否决选项的决策日志。"
          ],
          [
           "File the decision log as compliance evidence.",
-          "",
+          "把决策日志当作合规证据归档。",
           "Classify it as handoff and intent.",
-          ""
+          "归类为移交和意图记录。"
          ],
          [
           "Document assumptions as facts.",
-          "",
+          "把假设写成事实。",
           "Label them with owners.",
-          ""
+          "标明假设并指定负责人。"
          ],
          [
           "Accept a verbal assurance as evidence.",
-          "",
+          "把口头保证当证据。",
           "Link written evidence.",
-          ""
+          "链接书面证据。"
          ]
         ],
         "c": [
@@ -3313,27 +3313,27 @@
         "t": [
          [
           "Fill the outcome doc with call volume and latency.",
-          "",
+          "用调用量和延迟填写成果文档。",
           "Use before and after business metrics.",
-          ""
+          "用前后对比的业务指标。"
          ],
          [
           "Select the reuse-potential field.",
-          "",
+          "选\"复用潜力\"字段。",
           "Use before, after, control, owner.",
-          ""
+          "用前、后、对照、负责人。"
          ],
          [
           "Publish a conclusion on early data.",
-          "",
+          "用早期数据发布结论。",
           "Name an owner and schedule a milestone.",
-          ""
+          "指定负责人并安排里程碑。"
          ],
          [
           "Pick the primary route for latency.",
-          "",
+          "为了延迟而选主路径。",
           "Governance decides primary.",
-          ""
+          "由治理决定主路径。"
          ]
         ],
         "c": [
@@ -3415,27 +3415,27 @@
         "t": [
          [
           "Push a shared Skill as a flat package.",
-          "",
+          "把共享 Skill 作为扁平包推出去。",
           "Use a versioned plugin with rollback.",
-          ""
+          "用有版本、可回滚的插件。"
          ],
          [
           "Decide by audience size alone.",
-          "",
+          "只按受众规模决定。",
           "Ask whether versioning and rollback are needed.",
-          ""
+          "问是否需要版本和回滚。"
          ],
          [
           "Use centrally managed settings as Skill distribution.",
-          "",
+          "把集中管理的设置当作 Skill 分发。",
           "Treat it as a separate settings channel.",
-          ""
+          "把它看作独立的设置通道。"
          ],
          [
           "Turn everyone on at once.",
-          "",
+          "一次性给所有人开启。",
           "Champion first, then waves.",
-          ""
+          "先 champion，再分批。"
          ]
         ],
         "c": [
@@ -3510,27 +3510,27 @@
         "t": [
          [
           "Approve because tests are green.",
-          "",
+          "因为测试全绿就批准。",
           "Check the understanding and security dimensions.",
-          ""
+          "检查理解和安全这两个维度。"
          ],
          [
           "Fix a gap in understanding with a faster model.",
-          "",
+          "用更快的模型来弥补理解的缺口。",
           "Pause until the author can explain the input.",
-          ""
+          "暂停，直到作者能解释这个输入。"
          ],
          [
           "Add a linter for a security question.",
-          "",
+          "为安全问题加 linter。",
           "Use the checklist dimension.",
-          ""
+          "使用清单维度。"
          ],
          [
           "Treat having a license as adoption.",
-          "",
+          "把拥有许可证当作已经采用。",
           "Move beyond simple chat to tools and Skills.",
-          ""
+          "从简单聊天进阶到工具和 Skill。"
          ]
         ],
         "c": [
@@ -3605,27 +3605,27 @@
         "t": [
          [
           "Raise the model tier for a quiet quality decline.",
-          "",
+          "安静的质量下降就提高模型档位。",
           "Rerun the eval and check drift.",
-          ""
+          "重跑评测并检查漂移。"
          ],
          [
           "Disable caching to debug cost.",
-          "",
+          "为排查成本而关闭缓存。",
           "Check cache-hit rate first.",
-          ""
+          "先查缓存命中率。"
          ],
          [
           "Roll back an unchanged system.",
-          "",
+          "回滚一个没有变化的系统。",
           "Read the givens as eliminations.",
-          ""
+          "把已知条件当作排除项来读。"
          ],
          [
           "Fix every incident personally.",
-          "",
+          "亲自修每一个事件。",
           "Leave a runbook and escalation path.",
-          ""
+          "留下运行手册和升级路径。"
          ]
         ],
         "c": [

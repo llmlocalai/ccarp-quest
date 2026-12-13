@@ -71,25 +71,33 @@
    "trap": "Assign all four steps to Claude with a confirmation prompt before payment.",
    "move": "Give the rule to the rules engine and the payment to a human.",
    "why": "A confirmation prompt is a weak control for unrecoverable money.",
-   "mis": "M7"
+   "mis": "M7",
+   "trapZh": "四个步骤全交给 Claude，付款前只加确认提示。",
+   "moveZh": "规则交给规则引擎，付款交给人。"
   },
   {
    "trap": "Put the $10,000 threshold in the system prompt.",
    "move": "Keep the threshold in code.",
    "why": "It works in a demo and fails quietly on messy input.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "把一万美元的阈值写进系统提示。",
+   "moveZh": "阈值放在代码里。"
   },
   {
    "trap": "Let Claude decide eligibility because it is good at reading rules.",
    "move": "Have the system decide and Claude narrate.",
    "why": "Claude can attempt every step; that is never the test.",
-   "mis": "M7"
+   "mis": "M7",
+   "trapZh": "因为 Claude 擅长读规则，就让它决定资格。",
+   "moveZh": "让系统决定，Claude 负责叙述。"
   },
   {
    "trap": "Ask only where Claude can help.",
    "move": "Ask where Claude is more suitable than a system that already works.",
    "why": "The test is suitability, not possibility.",
-   "mis": "M7"
+   "mis": "M7",
+   "trapZh": "只问 Claude 能帮上忙的地方。",
+   "moveZh": "问 Claude 是否比已经运转良好的系统更合适。"
   }
  ],
  "cues": [

@@ -71,25 +71,33 @@
    "trap": "Build a custom integration per client.",
    "move": "Expose the shared service once through MCP.",
    "why": "Three integrations to maintain.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "为每个客户端各做一套自定义集成。",
+   "moveZh": "把共享服务通过 MCP 暴露一次。"
   },
   {
    "trap": "Add MCP for a single internal app.",
    "move": "Use a direct tool call.",
    "why": "An extra hop and a server to secure for no payoff.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "为单个内部应用加 MCP。",
+   "moveZh": "用直接的工具调用。"
   },
   {
    "trap": "Wrap a summarization batch in agent-to-agent delegation.",
    "move": "Call the API or Batches API directly.",
    "why": "No peer agent is needed.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "用 agent 间委派包装一个摘要批处理。",
+   "moveZh": "直接调用 API 或 Batches API。"
   },
   {
    "trap": "Paste the HR policy into every client prompt.",
    "move": "Use one governed connection.",
    "why": "It duplicates and drifts.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "把 HR 政策粘贴进每个客户端的 prompt。",
+   "moveZh": "使用一个受治理的连接。"
   }
  ],
  "cues": [

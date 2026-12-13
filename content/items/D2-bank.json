@@ -1,0 +1,531 @@
+[
+ {
+  "id": "D2.1-q10",
+  "scenario": "S8",
+  "tag": "D2 · Practice",
+  "stem": "A classifier on the smallest tier scores 94% on the eval. The requirement is 95%. The next tier scores 97%.",
+  "evidence": [
+   "small tier: 94%",
+   "requirement: 95%",
+   "next tier: 97%"
+  ],
+  "ask": "Which tier do you choose?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The smallest tier, 94% is close.",
+    "ok": false,
+    "why": "Below the requirement.",
+    "mis": "M4"
+   },
+   {
+    "t": "The largest tier for margin.",
+    "ok": false,
+    "why": "Pays for unneeded capability.",
+    "mis": "M4"
+   },
+   {
+    "t": "The smallest tier with chain-of-thought, not re-evaluated.",
+    "ok": false,
+    "why": "Every change needs a new eval.",
+    "mis": "M3"
+   },
+   {
+    "t": "The next tier, since it is the lightest that clears 95%.",
+    "ok": true,
+    "why": "Pick the lightest tier that passes eval."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Smallest tier that clears the bar.",
+    "选能达标的最小档位。"
+   ],
+   [
+    "Act: The next tier, since it is the lightest that clears 95%.",
+    "行动：选能达到 95% 的最轻档位。"
+   ]
+  ],
+  "takeaway": "The bar decides the tier.",
+  "takeawayZh": "由门槛决定档位。"
+ },
+ {
+  "id": "D2.1-q11",
+  "scenario": "S8",
+  "tag": "D2 · Practice",
+  "stem": "A team wants to move all classification traffic to a cheaper model in one release.",
+  "evidence": [
+   "traffic: all",
+   "change: one release"
+  ],
+  "ask": "What is the safer migration?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Switch all traffic at once.",
+    "ok": false,
+    "why": "No safe rollback.",
+    "mis": "M4"
+   },
+   {
+    "t": "Migrate by segment behind pre-set thresholds, with rollback ready.",
+    "ok": true,
+    "why": "Migrate in segments."
+   },
+   {
+    "t": "Switch and watch the average.",
+    "ok": false,
+    "why": "Averages hide segment drops.",
+    "mis": "M1"
+   },
+   {
+    "t": "Skip evals since the model is newer.",
+    "ok": false,
+    "why": "New models still need evals.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Migrate by segment with thresholds.",
+    "按分段迁移并设阈值。"
+   ],
+   [
+    "Act: Migrate by segment behind pre-set thresholds, with rollback ready.",
+    "行动：分段迁移。"
+   ]
+  ],
+  "takeaway": "Gradual, measured, reversible.",
+  "takeawayZh": "渐进、可测、可回退。"
+ },
+ {
+  "id": "D2.2-q10",
+  "scenario": "S2",
+  "tag": "D2 · Practice",
+  "stem": "Units across a claims agency each keep their own copy of a prompt. A rule against promising refunds was added in one copy only.",
+  "evidence": [
+   "copies: many",
+   "rule: in one copy"
+  ],
+  "ask": "What fixes it?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Email everyone the corrected text.",
+    "ok": false,
+    "why": "Copies still drift.",
+    "mis": "M2"
+   },
+   {
+    "t": "Add the rule to each CLAUDE.md.",
+    "ok": false,
+    "why": "CLAUDE.md is guidance, not enforced.",
+    "mis": "M2"
+   },
+   {
+    "t": "Write be careful with refunds.",
+    "ok": false,
+    "why": "Vague and unenforced.",
+    "mis": "M2"
+   },
+   {
+    "t": "Keep one versioned prompt structure with an output check that enforces the rule.",
+    "ok": true,
+    "why": "Version it and enforce with a check."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Version prompts and enforce with checks.",
+    "给提示加版本并用检查强制。"
+   ],
+   [
+    "Act: Keep one versioned prompt structure with an output check that enforces the rule.",
+    "行动：版本化结构加输出检查。"
+   ]
+  ],
+  "takeaway": "Guidance drifts; checks hold.",
+  "takeawayZh": "指导会漂移，检查才可靠。"
+ },
+ {
+  "id": "D2.2-q11",
+  "scenario": "S6",
+  "tag": "D2 · Practice",
+  "stem": "An HR assistant must never reveal salary data. The rule lives only in the system prompt.",
+  "evidence": [
+   "rule in system prompt only"
+  ],
+  "ask": "What is missing?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A longer system prompt.",
+    "ok": false,
+    "why": "Still not enforced.",
+    "mis": "M2"
+   },
+   {
+    "t": "A larger model.",
+    "ok": false,
+    "why": "Does not enforce.",
+    "mis": "M4"
+   },
+   {
+    "t": "A friendlier tone instruction.",
+    "ok": false,
+    "why": "Irrelevant.",
+    "mis": "M2"
+   },
+   {
+    "t": "An enforced control such as an output check or access control, because the prompt is guidance.",
+    "ok": true,
+    "why": "The system prompt is not enforcement."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Enforce outside the prompt.",
+    "在提示之外强制执行。"
+   ],
+   [
+    "Act: An enforced control such as an output check or access control, because the prompt is guidance.",
+    "行动：加输出检查或访问控制。"
+   ]
+  ],
+  "takeaway": "Prompts guide; controls enforce.",
+  "takeawayZh": "提示是指导，控制才强制。"
+ },
+ {
+  "id": "D2.3-q10",
+  "scenario": "S3",
+  "tag": "D2 · Practice",
+  "stem": "An invoice task already lists categories clearly and a zero-shot prompt scores 96% against a 95% bar.",
+  "evidence": [
+   "zero-shot: 96%",
+   "bar: 95%"
+  ],
+  "ask": "What should you do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Ship zero-shot and keep measuring; extra techniques are not needed.",
+    "ok": true,
+    "why": "Use the simplest technique that passes."
+   },
+   {
+    "t": "Add few-shot examples anyway.",
+    "ok": false,
+    "why": "Adds tokens and upkeep with no need.",
+    "mis": "M3"
+   },
+   {
+    "t": "Add chain-of-thought.",
+    "ok": false,
+    "why": "Unneeded for simple classification.",
+    "mis": "M3"
+   },
+   {
+    "t": "Move to a bigger model.",
+    "ok": false,
+    "why": "Already passing.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Measure before adding techniques.",
+    "先测量，再加技巧。"
+   ],
+   [
+    "Act: Ship zero-shot and keep measuring; extra techniques are not needed.",
+    "行动：保持零样本并持续测量。"
+   ]
+  ],
+  "takeaway": "Do not add what the eval does not need.",
+  "takeawayZh": "评测不需要的就别加。"
+ },
+ {
+  "id": "D2.3-q11",
+  "scenario": "S2",
+  "tag": "D2 · Practice",
+  "stem": "A prompt contains few-shot examples copied directly from the eval set. The eval score is 99%.",
+  "evidence": [
+   "examples copied from eval set"
+  ],
+  "ask": "What is wrong?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Nothing, 99% is great.",
+    "ok": false,
+    "why": "The score is inflated.",
+    "mis": "M3"
+   },
+   {
+    "t": "The eval is contaminated; keep the eval set separate from prompt examples.",
+    "ok": true,
+    "why": "Separate eval cases from examples."
+   },
+   {
+    "t": "Add more copies.",
+    "ok": false,
+    "why": "Worsens contamination.",
+    "mis": "M3"
+   },
+   {
+    "t": "Lower the bar.",
+    "ok": false,
+    "why": "Does not fix the leak.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Keep eval data out of the prompt.",
+    "评测数据不能放进提示。"
+   ],
+   [
+    "Act: The eval is contaminated; keep the eval set separate from prompt examples.",
+    "行动：分离评测集与示例。"
+   ]
+  ],
+  "takeaway": "A contaminated eval proves nothing.",
+  "takeawayZh": "被污染的评测什么也证明不了。"
+ },
+ {
+  "id": "D2.4-q10",
+  "scenario": "S9",
+  "tag": "D2 · Practice",
+  "stem": "An assistant loads a 400-page library into every request. Answers miss details and cost is high.",
+  "evidence": [
+   "context: 400 pages",
+   "cost: high",
+   "answers miss details"
+  ],
+  "ask": "What helps most?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A larger context window.",
+    "ok": false,
+    "why": "Loads even more.",
+    "mis": "M4"
+   },
+   {
+    "t": "Retrieve only the relevant sections, with their section paths.",
+    "ok": true,
+    "why": "Reduce what is loaded."
+   },
+   {
+    "t": "Caching the whole library.",
+    "ok": false,
+    "why": "Cheaper but still noisy.",
+    "mis": "M1"
+   },
+   {
+    "t": "An instruction to cite the best section.",
+    "ok": false,
+    "why": "Does not change what the model sees.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Choose what goes in the window.",
+    "选择放进窗口的内容。"
+   ],
+   [
+    "Act: Retrieve only the relevant sections, with their section paths.",
+    "行动：只检索相关章节。"
+   ]
+  ],
+  "takeaway": "Less, better context beats more.",
+  "takeawayZh": "更少更好的上下文胜过更多。"
+ },
+ {
+  "id": "D2.4-q11",
+  "scenario": "S8",
+  "tag": "D2 · Practice",
+  "stem": "A team estimates token cost from character counts and is surprised by the bill.",
+  "evidence": [
+   "estimate: characters"
+  ],
+  "ask": "What should they use?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Words divided by two.",
+    "ok": false,
+    "why": "A guess.",
+    "mis": "M1"
+   },
+   {
+    "t": "The usage field and the token-count API.",
+    "ok": true,
+    "why": "Measure tokens, do not estimate from characters."
+   },
+   {
+    "t": "The bill from last month.",
+    "ok": false,
+    "why": "Not per request.",
+    "mis": "M1"
+   },
+   {
+    "t": "Character counts with a margin.",
+    "ok": false,
+    "why": "Still a guess.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Count tokens with the API.",
+    "用 API 统计 token。"
+   ],
+   [
+    "Act: The usage field and the token-count API.",
+    "行动：使用 usage 字段和计数 API。"
+   ]
+  ],
+  "takeaway": "Measure, then budget.",
+  "takeawayZh": "先测量，再预算。"
+ },
+ {
+  "id": "D2.5-q10",
+  "scenario": "S6",
+  "tag": "D2 · Practice",
+  "stem": "A policy prompt of 6,000 tokens is repeated on every request and cost is rising. The policy rarely changes.",
+  "evidence": [
+   "static prefix: 6,000 tokens",
+   "changes: rare"
+  ],
+  "ask": "What is the best fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Truncate the policy.",
+    "ok": false,
+    "why": "Loses content.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use the smallest model.",
+    "ok": false,
+    "why": "Quality risk and does not use the stable prefix.",
+    "mis": "M4"
+   },
+   {
+    "t": "Move the policy into few-shot examples.",
+    "ok": false,
+    "why": "Does not reduce cost.",
+    "mis": "M2"
+   },
+   {
+    "t": "Place the static policy first and enable prompt caching.",
+    "ok": true,
+    "why": "Cache the stable prefix."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Stable content first, then cache.",
+    "稳定内容放前，然后缓存。"
+   ],
+   [
+    "Act: Place the static policy first and enable prompt caching.",
+    "行动：静态内容在前并启用缓存。"
+   ]
+  ],
+  "takeaway": "A stable prefix is cacheable.",
+  "takeawayZh": "稳定前缀可缓存。"
+ },
+ {
+  "id": "D2.5-q11",
+  "scenario": "S6",
+  "tag": "D2 · Practice",
+  "stem": "A template puts the current timestamp at the top of the prompt. Cache-hit rate is near zero.",
+  "evidence": [
+   "timestamp at top",
+   "cache hits: ~0"
+  ],
+  "ask": "What is the cause and fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The model is too small.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "Caching is unsupported.",
+    "ok": false,
+    "why": "It works with a stable prefix.",
+    "mis": "M1"
+   },
+   {
+    "t": "The policy is too long.",
+    "ok": false,
+    "why": "Length is not why hits fail.",
+    "mis": "M1"
+   },
+   {
+    "t": "The variable text breaks the stable prefix; move it after the cached breakpoint.",
+    "ok": true,
+    "why": "Variable text goes after the breakpoint."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Keep the prefix stable.",
+    "保持前缀稳定。"
+   ],
+   [
+    "Act: The variable text breaks the stable prefix; move it after the cached breakpoint.",
+    "行动：把变量内容放到断点之后。"
+   ]
+  ],
+  "takeaway": "Put what changes last.",
+  "takeawayZh": "变化的内容放最后。"
+ }
+]

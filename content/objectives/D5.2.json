@@ -71,24 +71,32 @@
    "trap": "Screen only user input.",
    "move": "Also screen retrieved content and tool output.",
    "why": "Indirect injection is invisible to user-input screening.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "只筛查用户输入。",
+   "moveZh": "也筛查检索内容和工具输出。"
   },
   {
    "trap": "Send a private-fact error to a human reviewer.",
    "move": "Add retrieval or a tool.",
    "why": "HITL only catches it.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "把私有事实错误送给人工审核。",
+   "moveZh": "加检索或工具。"
   },
   {
    "trap": "Add a longer instruction for data exposure.",
    "move": "Minimize and redact before the call.",
    "why": "Context is not a governance boundary.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "为数据暴露加更长的指令。",
+   "moveZh": "调用前先最小化并脱敏。"
   },
   {
    "trap": "Treat a repeated wrong answer as randomness.",
    "move": "Fix the root cause.",
-   "why": "The same wrong answer every run is not non-determinism."
+   "why": "The same wrong answer every run is not non-determinism.",
+   "trapZh": "把重复出现的错误答案当成随机现象。",
+   "moveZh": "修复根因。"
   }
  ],
  "cues": [

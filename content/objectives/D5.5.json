@@ -71,23 +71,31 @@
    "trap": "The vendor ran a bias evaluation, so it is handled.",
    "move": "Instrument and monitor the four injection points.",
    "why": "The vendor never saw your corpus and routing.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "供应商做过偏见评估，所以已经处理了。",
+   "moveZh": "在四个注入点做埋点和监控。"
   },
   {
    "trap": "Frame the prompt as flag suspicious applications.",
    "move": "Use neutral framing and test its effect.",
-   "why": "It nudges toward denial."
+   "why": "It nudges toward denial.",
+   "trapZh": "把 prompt 写成\"标记可疑申请\"。",
+   "moveZh": "用中性表述并测试其影响。"
   },
   {
    "trap": "Report overall accuracy only.",
    "move": "Break down by sub-group.",
    "why": "Overall hides group gaps.",
-   "mis": "M11"
+   "mis": "M11",
+   "trapZh": "只报告总体准确率。",
+   "moveZh": "按子群体拆分。"
   },
   {
    "trap": "Store outputs without inputs.",
    "move": "Log the whole path for replay.",
-   "why": "A decision cannot be reconstructed."
+   "why": "A decision cannot be reconstructed.",
+   "trapZh": "只存输出不存输入。",
+   "moveZh": "记录整条路径以便重放。"
   }
  ],
  "cues": [

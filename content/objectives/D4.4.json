@@ -70,24 +70,32 @@
    "trap": "Raise the model tier for a hallucination.",
    "move": "Ground with retrieval, tools and verification.",
    "why": "More capability does not ground claims.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "出现幻觉就提高模型档位。",
+   "moveZh": "用检索、工具和验证来落地依据。"
   },
   {
    "trap": "Add more instructions for a hallucination.",
    "move": "Add grounding structure.",
    "why": "More instruction does not fix it.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "出现幻觉就加更多指令。",
+   "moveZh": "加入依据结构。"
   },
   {
    "trap": "Roll back when nothing was deployed.",
    "move": "Check what did change, such as the index.",
    "why": "The givens eliminate rollback.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "没有部署任何东西却回滚。",
+   "moveZh": "检查真正变了什么，比如索引。"
   },
   {
    "trap": "Trust a pipeline with no exception path.",
    "move": "Add confidence scores and human routing.",
-   "why": "Edge-case failure equals clean success."
+   "why": "Edge-case failure equals clean success.",
+   "trapZh": "相信没有例外路径的流水线。",
+   "moveZh": "加置信度评分和人工路由。"
   }
  ],
  "cues": [

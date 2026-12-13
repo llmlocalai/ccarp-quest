@@ -71,24 +71,32 @@
    "trap": "Ship because overall accuracy rose 91% to 93%.",
    "move": "Check the registered segment guardrail first.",
    "why": "A key segment fell 85% to 70%.",
-   "mis": "M11"
+   "mis": "M11",
+   "trapZh": "因为总体准确率从 91% 升到 93% 就上线。",
+   "moveZh": "先检查已登记的分段护栏。"
   },
   {
    "trap": "Pick the primary metric after seeing results.",
    "move": "Fix it before the run.",
-   "why": "It is outcome-shopping."
+   "why": "It is outcome-shopping.",
+   "trapZh": "看到结果后再选主要指标。",
+   "moveZh": "运行前就定好。"
   },
   {
    "trap": "Declare a win from a few dozen sessions per arm.",
    "move": "Size the test for the effect and power.",
    "why": "That is noise.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "每组只有几十个会话就宣布获胜。",
+   "moveZh": "按效应量和检验功效确定样本量。"
   },
   {
    "trap": "Run a live A/B on a regulated high-risk change.",
    "move": "Use shadow testing against gold answers.",
    "why": "A single bad output is unacceptable.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "对受监管的高风险改动直接跑线上 A/B。",
+   "moveZh": "对照金标准答案做影子测试。"
   }
  ],
  "cues": [

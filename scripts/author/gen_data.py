@@ -44,7 +44,7 @@ for d, lst in bydom.items():
         chains[leaf] = {'plain': [o['rules'][0]['en'], o['rules'][0]['zh']], 'chain': chain, 'analogy': list(ANA[d])}
         links = [[l, 'Related mission', '相关任务'] for l in o['links']]
         on['children'].append({'id': leaf, 'en': o['title'], 'zh': o['zh'], 's': o['hook'], 'sz': o['zh'],
-            'f': [[r['en'], 'g'] for r in o['rules']], 't': [[t['trap'], '', t['move'], ''] for t in o['traps']],
+            'f': [[r['en'], 'g'] for r in o['rules']], 't': [[t['trap'], t.get('trapZh',''), t['move'], t.get('moveZh','')] for t in o['traps']],
             'c': o['cues'], 'x': links, 'src': ['g', 'm']})
         dn['children'].append(on)
     tree['children'].append(dn)

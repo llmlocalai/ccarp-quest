@@ -71,24 +71,32 @@
    "trap": "Fill the outcome doc with call volume and latency.",
    "move": "Use before and after business metrics.",
    "why": "They prove it ran, not that it changed anything.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "用调用量和延迟填写成果文档。",
+   "moveZh": "用前后对比的业务指标。"
   },
   {
    "trap": "Select the reuse-potential field.",
    "move": "Use before, after, control, owner.",
-   "why": "Partner Track, always wrong."
+   "why": "Partner Track, always wrong.",
+   "trapZh": "选\"复用潜力\"字段。",
+   "moveZh": "用前、后、对照、负责人。"
   },
   {
    "trap": "Publish a conclusion on early data.",
    "move": "Name an owner and schedule a milestone.",
    "why": "Early data is often insufficient.",
-   "mis": "M6"
+   "mis": "M6",
+   "trapZh": "用早期数据发布结论。",
+   "moveZh": "指定负责人并安排里程碑。"
   },
   {
    "trap": "Pick the primary route for latency.",
    "move": "Governance decides primary.",
    "why": "Latency decides the secondary use.",
-   "mis": "M5"
+   "mis": "M5",
+   "trapZh": "为了延迟而选主路径。",
+   "moveZh": "由治理决定主路径。"
   }
  ],
  "cues": [

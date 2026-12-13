@@ -72,22 +72,30 @@
    "trap": "Push a shared Skill as a flat package.",
    "move": "Use a versioned plugin with rollback.",
    "why": "One bad edit reaches every team.",
-   "mis": "M5"
+   "mis": "M5",
+   "trapZh": "把共享 Skill 作为扁平包推出去。",
+   "moveZh": "用有版本、可回滚的插件。"
   },
   {
    "trap": "Decide by audience size alone.",
    "move": "Ask whether versioning and rollback are needed.",
-   "why": "Audience size does not decide step 3."
+   "why": "Audience size does not decide step 3.",
+   "trapZh": "只按受众规模决定。",
+   "moveZh": "问是否需要版本和回滚。"
   },
   {
    "trap": "Use centrally managed settings as Skill distribution.",
    "move": "Treat it as a separate settings channel.",
-   "why": "A common distractor."
+   "why": "A common distractor.",
+   "trapZh": "把集中管理的设置当作 Skill 分发。",
+   "moveZh": "把它看作独立的设置通道。"
   },
   {
    "trap": "Turn everyone on at once.",
    "move": "Champion first, then waves.",
-   "why": "It creates confusion and retreat."
+   "why": "It creates confusion and retreat.",
+   "trapZh": "一次性给所有人开启。",
+   "moveZh": "先 champion，再分批。"
   }
  ],
  "cues": [

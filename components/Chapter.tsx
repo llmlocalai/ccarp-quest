@@ -42,6 +42,7 @@ function Sec({ o, s, i }: { o: Objective; s: Section; i: number }) {
 }
 
 export default function Chapter({ o }: { o: Objective }) {
+  const zh = useGame((x) => x.zhSubs);
   return (
     <div>
       <div className="panel corners" style={{ marginBottom: 18 }}>
@@ -70,10 +71,12 @@ export default function Chapter({ o }: { o: Objective }) {
                 <div>
                   <div className="mono red" style={{ fontSize: 11.5 }}>TRAP {m ? `· 👾 ${m.name}` : ''}</div>
                   <div style={{ textDecoration: 'line-through', textDecorationColor: 'rgba(255,93,115,.7)', color: '#ffc2cb', marginTop: 4 }}><Rich text={t.trap} /></div>
+                  {zh && t.trapZh && <div className="zh" style={{ fontSize: 13.5 }}>{t.trapZh}</div>}
                 </div>
                 <div>
                   <div className="mono green" style={{ fontSize: 11.5 }}>CORRECT MOVE</div>
                   <div style={{ marginTop: 4, color: '#d2f8df' }}><Rich text={t.move} /></div>
+                  {zh && t.moveZh && <div className="zh" style={{ fontSize: 13.5 }}>{t.moveZh}</div>}
                 </div>
                 <div style={{ gridColumn: '1 / -1', fontSize: 14, color: 'var(--dim)' }}><b className="amber">Why:</b> <Rich text={t.why} /></div>
               </motion.div>

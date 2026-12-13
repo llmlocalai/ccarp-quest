@@ -71,23 +71,31 @@
    "trap": "Rely on an error-rate alert for a slow quality decline.",
    "move": "Set a trend trigger with an owner.",
    "why": "Slow drift never trips an error alert.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "用错误率告警应对缓慢的质量下降。",
+   "moveZh": "设置带负责人的趋势触发条件。"
   },
   {
    "trap": "Use error rate to judge a prompt change.",
    "move": "Use eval checks in the pre-release gate.",
-   "why": "Wrong metric."
+   "why": "Wrong metric.",
+   "trapZh": "用错误率来判断 prompt 改动。",
+   "moveZh": "在发布前关卡里用评测检查。"
   },
   {
    "trap": "Pick SLA thresholds by feel.",
    "move": "Trace each to its source.",
-   "why": "Untraceable thresholds are arbitrary."
+   "why": "Untraceable thresholds are arbitrary.",
+   "trapZh": "凭感觉定 SLA 阈值。",
+   "moveZh": "每个阈值都能追溯到来源。"
   },
   {
    "trap": "Wait for metrics to turn red in a regulated deployment.",
    "move": "Schedule calendar-triggered audits.",
    "why": "Triggers are predefined.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "在受监管的部署里等指标变红再动。",
+   "moveZh": "安排按日历触发的审计。"
   }
  ],
  "cues": [

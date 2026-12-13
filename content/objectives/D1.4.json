@@ -104,25 +104,33 @@
    "trap": "Add a shared trace ID and call it covered.",
    "move": "Add a coverage check that stops a false total.",
    "why": "A trace ID helps find the problem later; it does not stop it.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "加一个共享追踪 ID 就算覆盖了。",
+   "moveZh": "加覆盖检查，阻止虚假的总数。"
   },
   {
    "trap": "Retry the entire run when any subagent fails.",
    "move": "Retry only the missing units.",
    "why": "Whole-run retry multiplies cost and duplicates writes.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "任何子 agent 失败就重跑整个任务。",
+   "moveZh": "只重试缺失的单元。"
   },
   {
    "trap": "Upgrade the orchestrator to the largest model.",
    "move": "Fix the control, not the model size.",
    "why": "A bigger model does not know which units never returned.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "把编排器升级到最大的模型。",
+   "moveZh": "修控制逻辑，而不是模型大小。"
   },
   {
    "trap": "Hide upstream failures in the final summary.",
    "move": "Fix where the failure happened.",
    "why": "Papering over upstream hides the gap.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "在最终摘要里隐藏上游失败。",
+   "moveZh": "在失败发生的位置修复。"
   }
  ],
  "cues": [

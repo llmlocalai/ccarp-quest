@@ -71,24 +71,32 @@
    "trap": "Truncate the policy document to the first 1,000 tokens.",
    "move": "Place static content first and enable caching.",
    "why": "It loses required policy.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "把政策文档截成前 1000 个 token。",
+   "moveZh": "静态内容放前面并启用缓存。"
   },
   {
    "trap": "Switch to the smallest model regardless of task fit.",
    "move": "Keep the model; fix the prefix.",
    "why": "It risks quality blindly.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "不管任务是否合适，一律换最小的模型。",
+   "moveZh": "保留模型，修前缀。"
   },
   {
    "trap": "Move the policy into a few-shot block.",
    "move": "Make a cacheable, reusable prefix.",
    "why": "Few-shot does not create a cacheable prefix.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "把政策放进少样本块。",
+   "moveZh": "做成可缓存、可复用的前缀。"
   },
   {
    "trap": "Put the per-request document before fixed content.",
    "move": "Put it after the breakpoint.",
-   "why": "It breaks the prefix."
+   "why": "It breaks the prefix.",
+   "trapZh": "把每次请求变化的文档放在固定内容之前。",
+   "moveZh": "放在断点之后。"
   }
  ],
  "cues": [

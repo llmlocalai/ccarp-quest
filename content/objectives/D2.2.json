@@ -71,25 +71,33 @@
    "trap": "Email every unit the corrected prompt.",
    "move": "Put the guardrail in a versioned structure with an output check.",
    "why": "Copies drift again.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "把修正后的提示用邮件发给每个单位。",
+   "moveZh": "把护栏放进有版本的结构，并加输出检查。"
   },
   {
    "trap": "Add the never-promise-refund rule to each unit's CLAUDE.md.",
    "move": "Enforce it in the output contract and a deterministic check.",
    "why": "CLAUDE.md is guidance, not enforcement.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "把\"绝不承诺退款\"写进每个单位的 CLAUDE.md。",
+   "moveZh": "在输出契约和确定性检查里强制执行。"
   },
   {
    "trap": "Store the prompt in a shared spreadsheet.",
    "move": "Package it so it can be versioned and rolled back.",
    "why": "A spreadsheet is still copy and paste.",
-   "mis": "M5"
+   "mis": "M5",
+   "trapZh": "把提示存在共享电子表格里。",
+   "moveZh": "打包成可版本化、可回滚的形式。"
   },
   {
    "trap": "Write a vague rule like be careful with refunds.",
    "move": "Specify the must-not and the check.",
    "why": "It looks like a control and is not.",
-   "mis": "M2"
+   "mis": "M2",
+   "trapZh": "写\"退款要小心\"这样含糊的规则。",
+   "moveZh": "写明禁止事项和对应的检查。"
   }
  ],
  "cues": [

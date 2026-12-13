@@ -71,24 +71,32 @@
    "trap": "Choose an agent because the task feels open-ended.",
    "move": "Check whether the real paths are enumerable.",
    "why": "Agents create an audit gap when compliance needs a deterministic approval step.",
-   "mis": "M8"
+   "mis": "M8",
+   "trapZh": "因为任务感觉开放，就选 agent。",
+   "moveZh": "检查真实路径是否可以枚举。"
   },
   {
    "trap": "Pick a multi-agent system with a shared trace ID.",
    "move": "Pick a routing workflow.",
    "why": "A trace ID is detective, and multi-agent is heavier than needed.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "选带共享追踪 ID 的多 agent 系统。",
+   "moveZh": "选路由工作流。"
   },
   {
    "trap": "Use one augmented call to do extraction and validation of every type.",
    "move": "Route by type, then run a fixed chain.",
    "why": "It hides the approval steps auditors need.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "用一次增强调用同时做所有类型的抽取和校验。",
+   "moveZh": "先按类型路由，再跑固定链路。"
   },
   {
    "trap": "Assume agents are always more expensive.",
    "move": "Look at accumulated context and call count.",
-   "why": "Cost follows context and calls, not the pattern label."
+   "why": "Cost follows context and calls, not the pattern label.",
+   "trapZh": "认为 agent 一定更贵。",
+   "moveZh": "看累积的上下文和调用次数。"
   }
  ],
  "cues": [

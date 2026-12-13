@@ -1,0 +1,523 @@
+[
+ {
+  "id": "D6.1-q10",
+  "scenario": "S1",
+  "tag": "D6 · Practice",
+  "stem": "Early in a discovery call the sponsor agrees with the architect's idea. Only two of the four discovery categories have been covered.",
+  "evidence": [
+   "2 of 4 categories covered"
+  ],
+  "ask": "What should the architect do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Propose the design now.",
+    "ok": false,
+    "why": "Discovery is incomplete.",
+    "mis": "M3"
+   },
+   {
+    "t": "Keep asking until all four categories are covered before proposing a design.",
+    "ok": true,
+    "why": "Finish discovery first."
+   },
+   {
+    "t": "Record agreement as a requirement.",
+    "ok": false,
+    "why": "Not validated.",
+    "mis": "M3"
+   },
+   {
+    "t": "End the call.",
+    "ok": false,
+    "why": "Gap remains.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Cover every discovery bucket.",
+    "覆盖每个发现类别。"
+   ],
+   [
+    "Act: Keep asking until all four categories are covered before proposing a design.",
+    "行动：继续询问。"
+   ]
+  ],
+  "takeaway": "Do not design on partial discovery.",
+  "takeawayZh": "发现不完整不要设计。"
+ },
+ {
+  "id": "D6.1-q11",
+  "scenario": "S2",
+  "tag": "D6 · Practice",
+  "stem": "A sponsor says the assistant must be \"fast and simple\".",
+  "evidence": [
+   "vague requirement"
+  ],
+  "ask": "What should the architect do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Accept it as written.",
+    "ok": false,
+    "why": "Not testable.",
+    "mis": "M3"
+   },
+   {
+    "t": "Pick a number silently.",
+    "ok": false,
+    "why": "Not confirmed.",
+    "mis": "M3"
+   },
+   {
+    "t": "Ignore it.",
+    "ok": false,
+    "why": "Misses the need.",
+    "mis": "M1"
+   },
+   {
+    "t": "Translate it into measurable terms such as p95 latency and handoff rules and confirm them.",
+    "ok": true,
+    "why": "Make requirements measurable."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Turn vague words into metrics.",
+    "把含糊的词变成指标。"
+   ],
+   [
+    "Act: Translate it into measurable terms such as p95 latency and handoff rules and confirm them.",
+    "行动：转成 p95 和移交规则。"
+   ]
+  ],
+  "takeaway": "Measure what is asked.",
+  "takeawayZh": "量化所要求的。"
+ },
+ {
+  "id": "D6.2-q10",
+  "scenario": "S8",
+  "tag": "D6 · Practice",
+  "stem": "A sponsor asks what the solution will cost. The architect knows the per-call cost only.",
+  "evidence": [
+   "per-call cost known"
+  ],
+  "ask": "What should be presented?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Per-call cost only.",
+    "ok": false,
+    "why": "Does not show the total.",
+    "mis": "M1"
+   },
+   {
+    "t": "Omit the cost to reverse.",
+    "ok": false,
+    "why": "Hides a trade-off.",
+    "mis": "M5"
+   },
+   {
+    "t": "Monthly cost at production scale, with the reversal cost and limits stated.",
+    "ok": true,
+    "why": "Convert to scale and be honest."
+   },
+   {
+    "t": "Only the best case.",
+    "ok": false,
+    "why": "Hides limits.",
+    "mis": "M5"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Trade-offs include cost, limits and reversal.",
+    "权衡包括成本、局限和撤回。"
+   ],
+   [
+    "Act: Monthly cost at production scale, with the reversal cost and limits stated.",
+    "行动：给出月度成本与局限。"
+   ]
+  ],
+  "takeaway": "Be honest about trade-offs.",
+  "takeawayZh": "如实讲权衡。"
+ },
+ {
+  "id": "D6.2-q11",
+  "scenario": "S7",
+  "tag": "D6 · Practice",
+  "stem": "To cut latency, a team proposes removing audit logging from a CUI system. No compliance note is written.",
+  "evidence": [
+   "logging removal proposed"
+  ],
+  "ask": "What is required?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Remove it quietly.",
+    "ok": false,
+    "why": "Hidden compliance impact.",
+    "mis": "M5"
+   },
+   {
+    "t": "State the compliance effect and get the relevant approval before removing it.",
+    "ok": true,
+    "why": "Say what the trade-off affects."
+   },
+   {
+    "t": "Reduce logging only at night.",
+    "ok": false,
+    "why": "Still unexamined.",
+    "mis": "M3"
+   },
+   {
+    "t": "Add a faster model.",
+    "ok": false,
+    "why": "Does not address logging.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Declare compliance impact.",
+    "声明合规影响。"
+   ],
+   [
+    "Act: State the compliance effect and get the relevant approval before removing it.",
+    "行动：说明合规影响并取得批准。"
+   ]
+  ],
+  "takeaway": "No silent trade-offs.",
+  "takeawayZh": "没有悄悄的权衡。"
+ },
+ {
+  "id": "D6.3-q10",
+  "scenario": "S9",
+  "tag": "D6 · Practice",
+  "stem": "Quality can decline slowly without any error. The team relies on an error-rate alert.",
+  "evidence": [
+   "slow decline",
+   "error alert only"
+  ],
+  "ask": "What should be set?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep the error alert.",
+    "ok": false,
+    "why": "Will not fire.",
+    "mis": "M3"
+   },
+   {
+    "t": "A weekly email.",
+    "ok": false,
+    "why": "No owner or threshold.",
+    "mis": "M3"
+   },
+   {
+    "t": "A trend trigger on quality metrics with a named owner.",
+    "ok": true,
+    "why": "Trend triggers need owners."
+   },
+   {
+    "t": "Wait for complaints.",
+    "ok": false,
+    "why": "Late.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Assign an owner to every trigger.",
+    "每个触发器都要有负责人。"
+   ],
+   [
+    "Act: A trend trigger on quality metrics with a named owner.",
+    "行动：设置趋势触发和负责人。"
+   ]
+  ],
+  "takeaway": "Alerts without owners do nothing.",
+  "takeawayZh": "没有负责人的告警等于没有。"
+ },
+ {
+  "id": "D6.3-q11",
+  "scenario": "S2",
+  "tag": "D6 · Practice",
+  "stem": "SLA thresholds were chosen by gut feel. An auditor asks where the 2-second target came from.",
+  "evidence": [
+   "thresholds from gut feel"
+  ],
+  "ask": "What should have been done?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep the numbers.",
+    "ok": false,
+    "why": "Unsupported.",
+    "mis": "M3"
+   },
+   {
+    "t": "Trace each threshold to a source such as a requirement or measured baseline.",
+    "ok": true,
+    "why": "Thresholds need sources."
+   },
+   {
+    "t": "Pick a rounder number.",
+    "ok": false,
+    "why": "Still unsupported.",
+    "mis": "M3"
+   },
+   {
+    "t": "Delete the SLA.",
+    "ok": false,
+    "why": "Loses accountability.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Source every threshold.",
+    "每个阈值都要有来源。"
+   ],
+   [
+    "Act: Trace each threshold to a source such as a requirement or measured baseline.",
+    "行动：追溯到来源。"
+   ]
+  ],
+  "takeaway": "A number needs a reason.",
+  "takeawayZh": "数字要有理由。"
+ },
+ {
+  "id": "D6.4-q10",
+  "scenario": "S5",
+  "tag": "D6 · Practice",
+  "stem": "Handover to operations consists of one architecture diagram. Operations asks why a vector database was rejected.",
+  "evidence": [
+   "handover: diagram only"
+  ],
+  "ask": "What is missing?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A longer diagram.",
+    "ok": false,
+    "why": "Still no reasons.",
+    "mis": "M3"
+   },
+   {
+    "t": "A verbal briefing.",
+    "ok": false,
+    "why": "Not durable.",
+    "mis": "M3"
+   },
+   {
+    "t": "Nothing.",
+    "ok": false,
+    "why": "Operations is blocked.",
+    "mis": "M1"
+   },
+   {
+    "t": "A decision log that records options considered and why they were rejected.",
+    "ok": true,
+    "why": "Document intent."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Handoff includes decisions.",
+    "移交包含决策。"
+   ],
+   [
+    "Act: A decision log that records options considered and why they were rejected.",
+    "行动：加决策日志。"
+   ]
+  ],
+  "takeaway": "Record the why.",
+  "takeawayZh": "记录原因。"
+ },
+ {
+  "id": "D6.4-q11",
+  "scenario": "S5",
+  "tag": "D6 · Practice",
+  "stem": "A document lists \"data is clean\" as a fact. No one verified it.",
+  "evidence": [
+   "assumption written as fact"
+  ],
+  "ask": "How should it be written?",
+  "select": 1,
+  "options": [
+   {
+    "t": "As an assumption with an owner and a plan to verify it.",
+    "ok": true,
+    "why": "Label assumptions."
+   },
+   {
+    "t": "Keep it as a fact.",
+    "ok": false,
+    "why": "Unverified.",
+    "mis": "M3"
+   },
+   {
+    "t": "Delete it.",
+    "ok": false,
+    "why": "Loses a risk.",
+    "mis": "M1"
+   },
+   {
+    "t": "Say it verbally.",
+    "ok": false,
+    "why": "Not recorded.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Assumptions get owners.",
+    "假设要有负责人。"
+   ],
+   [
+    "Act: As an assumption with an owner and a plan to verify it.",
+    "行动：标为假设并指定负责人。"
+   ]
+  ],
+  "takeaway": "Do not promote assumptions.",
+  "takeawayZh": "不要把假设升格为事实。"
+ },
+ {
+  "id": "D6.5-q10",
+  "scenario": "S4",
+  "tag": "D6 · Practice",
+  "stem": "An outcome document reports call volume and latency only. The sponsor asked whether support cost fell.",
+  "evidence": [
+   "metrics: volume, latency"
+  ],
+  "ask": "What should it contain?",
+  "select": 1,
+  "options": [
+   {
+    "t": "More latency charts.",
+    "ok": false,
+    "why": "Not the business result.",
+    "mis": "M3"
+   },
+   {
+    "t": "Call volume trends.",
+    "ok": false,
+    "why": "Activity, not outcome.",
+    "mis": "M3"
+   },
+   {
+    "t": "Before and after business metrics, with a control, owner and timeframe.",
+    "ok": true,
+    "why": "Report outcomes, not activity."
+   },
+   {
+    "t": "A reuse-potential score.",
+    "ok": false,
+    "why": "Not the question.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Outcome means business change.",
+    "成果指业务变化。"
+   ],
+   [
+    "Act: Before and after business metrics, with a control, owner and timeframe.",
+    "行动：前后对比的业务指标。"
+   ]
+  ],
+  "takeaway": "Measure what the sponsor asked.",
+  "takeawayZh": "衡量发起人问的事。"
+ },
+ {
+  "id": "D6.5-q11",
+  "scenario": "S4",
+  "tag": "D6 · Practice",
+  "stem": "A team wants to publish a success conclusion after two weeks of data.",
+  "evidence": [
+   "early data"
+  ],
+  "ask": "What should happen?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Name an owner and schedule a milestone review before concluding.",
+    "ok": true,
+    "why": "Do not conclude early."
+   },
+   {
+    "t": "Publish now.",
+    "ok": false,
+    "why": "Too early.",
+    "mis": "M3"
+   },
+   {
+    "t": "Delete the report.",
+    "ok": false,
+    "why": "Loses information.",
+    "mis": "M1"
+   },
+   {
+    "t": "Pick a favorable week.",
+    "ok": false,
+    "why": "Biased.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate the tested objective and the cue in the stem.",
+    "定位考点和题干里的线索。"
+   ],
+   [
+    "Conclusions need time and owners.",
+    "结论需要时间和负责人。"
+   ],
+   [
+    "Act: Name an owner and schedule a milestone review before concluding.",
+    "行动：指定负责人并安排里程碑。"
+   ]
+  ],
+  "takeaway": "Schedule the verdict.",
+  "takeawayZh": "安排好下结论的时间。"
+ }
+]

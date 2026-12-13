@@ -110,24 +110,32 @@
    "trap": "Use dense-only search for part numbers and TAS codes.",
    "move": "Add sparse or hybrid indexing.",
    "why": "Dense misses exact tokens.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "对零件号和 TAS 代码只用稠密检索。",
+   "moveZh": "加稀疏或混合索引。"
   },
   {
    "trap": "Use fixed-size chunks on a numbered policy manual.",
    "move": "Use hierarchical chunks with section paths.",
    "why": "Section context carries meaning.",
-   "mis": "M1"
+   "mis": "M1",
+   "trapZh": "对有编号的政策手册用固定大小分块。",
+   "moveZh": "用带章节路径的层级分块。"
   },
   {
    "trap": "Skip the trade-off statement.",
    "move": "State quality, latency and maintenance cost.",
-   "why": "The answer is incomplete without it."
+   "why": "The answer is incomplete without it.",
+   "trapZh": "省略权衡说明。",
+   "moveZh": "说明质量、延迟和维护成本。"
   },
   {
    "trap": "Assume retrieval stays correct after launch.",
    "move": "Measure with a labeled set.",
    "why": "It degrades quietly.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "认为上线后检索会一直正确。",
+   "moveZh": "用标注集持续测量。"
   }
  ],
  "cues": [

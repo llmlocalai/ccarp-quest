@@ -71,25 +71,33 @@
    "trap": "Trust a green dashboard as proof of quality.",
    "move": "Score sampled outputs by segment.",
    "why": "Failures are quiet.",
-   "mis": "M3"
+   "mis": "M3",
+   "trapZh": "把绿色仪表盘当作质量的证明。",
+   "moveZh": "按分段对抽样输出打分。"
   },
   {
    "trap": "Raise the model tier when quality declines slowly.",
    "move": "Check model, prompt and retrieval drift first.",
    "why": "The cause is not yet known.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "质量缓慢下降就提高模型档位。",
+   "moveZh": "先查模型、prompt 和检索漂移。"
   },
   {
    "trap": "Disable caching to simplify troubleshooting.",
    "move": "Trace the slowest link and check cache hits.",
    "why": "Disabling hides the cause.",
-   "mis": "M4"
+   "mis": "M4",
+   "trapZh": "为方便排查而关闭缓存。",
+   "moveZh": "追踪最慢环节并检查缓存命中。"
   },
   {
    "trap": "Look only at overall averages.",
    "move": "Split by request and segment.",
    "why": "Averages hide a few bad requests.",
-   "mis": "M10"
+   "mis": "M10",
+   "trapZh": "只看整体平均值。",
+   "moveZh": "按请求和分段拆开看。"
   }
  ],
  "cues": [
