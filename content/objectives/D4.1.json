@@ -1,0 +1,326 @@
+{
+ "id": "D4.1",
+ "domain": "D4",
+ "title": "Define Metrics and Acceptance Criteria",
+ "zh": "定义指标与验收标准",
+ "guide": "Define evaluation metrics and acceptance criteria for Claude-based solutions.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "A prototype scores 92% on a test the team wrote last week. Nobody can say whether 92% is good, because no one wrote the bar before the build. Write the eval suite before the production code.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Eval is the acceptance criteria",
+   "body": [
+    "Write the eval suite before production code. It forces measurable success criteria, exposes assumptions while changes are cheap, and gates every later change.",
+    "Define the task as a measurable behavior with test prompts and a pass bar. **Set thresholds from business requirements, not from whatever the prototype happened to score.**"
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "From requirement to criteria",
+   "body": [
+    "Write field names. Turn each failure mode into a dataset category. Add noisy and adversarial input. Read results by category, not just by the average: a higher average that hides an edge-case regression is not an improvement.",
+    "Map technical metrics to sponsor KPIs at design time: task success to first-contact resolution, latency to turnaround. Label outputs accept, revise or reject and feed the labels back into eval.",
+    "Multi-turn eval is its own category. The scoring unit is the whole conversation, judged against transcript-based golden sets."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S2 sets acceptance criteria before the build: no claim above the $10,000 threshold is auto-denied, extracted fields match the source, and each criterion has a threshold the business owner signed. These are written as field names and categories, not as a feeling."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Distractors set the bar after seeing prototype scores, rely on one overall average, or use a judge for something a code check can do. The right answer starts from the business requirement and names a threshold per category."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Write the eval suite before production code. It gates every later change.",
+   "zh": "先写评测集，再写生产代码，它是之后每次改动的关卡。"
+  },
+  {
+   "en": "Set thresholds from business requirements, not from the prototype score.",
+   "zh": "阈值来自业务要求，而不是原型碰巧得的分。"
+  },
+  {
+   "en": "Turn failure modes into dataset categories. Add noisy and adversarial input.",
+   "zh": "把失败模式变成数据集类别，加入噪声和对抗输入。"
+  },
+  {
+   "en": "Read by category, not only the average.",
+   "zh": "按类别看结果，不要只看平均值。"
+  },
+  {
+   "en": "Map technical metrics to sponsor KPIs at design time.",
+   "zh": "设计时就把技术指标映射到发起方 KPI。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Set the pass bar to match what the prototype scored.",
+   "move": "Derive it from the business requirement.",
+   "why": "The bar then carries no information.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Report one overall average.",
+   "move": "Report per category and per segment.",
+   "why": "An average hides an edge-case regression.",
+   "mis": "M11"
+  },
+  {
+   "trap": "Write the evals after the build is done.",
+   "move": "Write them first.",
+   "why": "Assumptions are cheapest to expose early.",
+   "mis": "M6"
+  },
+  {
+   "trap": "Skip multi-turn conversations in the suite.",
+   "move": "Score whole conversations.",
+   "why": "The unit of scoring is the conversation."
+  }
+ ],
+ "cues": [
+  "a threshold chosen after seeing scores",
+  "a single overall number",
+  "success criteria with no field names",
+  "a sponsor KPI to translate",
+  "a multi-turn assistant"
+ ],
+ "scene": {
+  "title": "Criteria before code",
+  "nodes": [
+   {
+    "id": "req",
+    "x": 114,
+    "y": 110,
+    "w": 200,
+    "label": "Business requirement",
+    "sub": "signed by the owner",
+    "kind": "user"
+   },
+   {
+    "id": "crit",
+    "x": 370,
+    "y": 110,
+    "w": 220,
+    "label": "Acceptance criteria",
+    "sub": "field names, thresholds",
+    "kind": "gate"
+   },
+   {
+    "id": "cat",
+    "x": 650,
+    "y": 110,
+    "w": 210,
+    "label": "Dataset categories",
+    "sub": "failure modes, noise",
+    "kind": "store"
+   },
+   {
+    "id": "proto",
+    "x": 114,
+    "y": 330,
+    "w": 200,
+    "label": "Prototype score",
+    "sub": "92% of what?",
+    "kind": "alert"
+   },
+   {
+    "id": "cats",
+    "x": 400,
+    "y": 330,
+    "w": 230,
+    "label": "Per-category results",
+    "sub": "not only the average",
+    "kind": "tool"
+   },
+   {
+    "id": "kpi",
+    "x": 700,
+    "y": 330,
+    "w": 220,
+    "label": "Sponsor KPI",
+    "sub": "task success = resolution",
+    "kind": "box"
+   },
+   {
+    "id": "build",
+    "x": 430,
+    "y": 480,
+    "w": 200,
+    "label": "Then build",
+    "sub": "gated by the suite",
+    "kind": "model"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "req",
+    "to": "crit"
+   },
+   {
+    "id": "e2",
+    "from": "crit",
+    "to": "cat"
+   },
+   {
+    "id": "e3",
+    "from": "proto",
+    "to": "crit",
+    "dashed": true
+   },
+   {
+    "id": "e4",
+    "from": "cat",
+    "to": "cats"
+   },
+   {
+    "id": "e5",
+    "from": "cats",
+    "to": "kpi"
+   },
+   {
+    "id": "e6",
+    "from": "crit",
+    "to": "build"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "proto"
+    ],
+    "bad": [
+     "proto"
+    ],
+    "caption": "A score with no bar"
+   },
+   {
+    "line": 2,
+    "show": [
+     "req",
+     "crit",
+     "e1"
+    ],
+    "ok": [
+     "crit"
+    ],
+    "caption": "Bar from the requirement"
+   },
+   {
+    "line": 3,
+    "show": [
+     "cat",
+     "e2"
+    ],
+    "hi": [
+     "cat"
+    ],
+    "caption": "Failure modes become categories"
+   },
+   {
+    "line": 4,
+    "show": [
+     "cats",
+     "e4"
+    ],
+    "hi": [
+     "cats"
+    ],
+    "caption": "Read by category"
+   },
+   {
+    "line": 5,
+    "show": [
+     "kpi",
+     "e5"
+    ],
+    "ok": [
+     "kpi"
+    ],
+    "caption": "Translate to KPI"
+   },
+   {
+    "line": 6,
+    "show": [
+     "build",
+     "e6"
+    ],
+    "ok": [
+     "build"
+    ],
+    "caption": "Suite gates the build"
+   }
+  ]
+ },
+ "narration": [
+  "A prototype scores ninety two percent on a test written last week.",
+  "Nobody can say whether that is good, because no one wrote the bar first.",
+  "Write the eval suite before production code. It gates every later change.",
+  "Set thresholds from the business requirement, not from what the prototype scored.",
+  "Write field names. Turn each failure mode into a dataset category.",
+  "Add noisy and adversarial input.",
+  "Read results by category. A higher average can hide an edge case that got worse.",
+  "Map technical metrics to sponsor KPIs. Task success becomes first-contact resolution.",
+  "Multi-turn assistants are scored on the whole conversation."
+ ],
+ "narrationZh": [
+  "原型在上周写的测试上得了 92%。",
+  "没人说得清这好不好，因为没人事先写过标准。",
+  "先写评测集再写生产代码，它是之后每次改动的关卡。",
+  "阈值来自业务要求，而不是原型的得分。",
+  "写出字段名，把每个失败模式变成数据集类别。",
+  "加入噪声和对抗输入。",
+  "按类别看结果，更高的平均值可能掩盖某个变差的边缘情况。",
+  "把技术指标映射到发起方 KPI，任务成功率对应首次解决率。",
+  "多轮助手要按整段对话来评分。"
+ ],
+ "cards": [
+  {
+   "q": "Why write evals before code?",
+   "a": "They force measurable criteria, expose assumptions while changes are cheap, and gate later changes.",
+   "zh": "强制可测量标准，早暴露假设，并作为改动关卡。"
+  },
+  {
+   "q": "Where do thresholds come from?",
+   "a": "Business requirements, not the prototype score.",
+   "zh": "业务要求。"
+  },
+  {
+   "q": "How do failure modes enter the suite?",
+   "a": "Each becomes a dataset category, with noisy and adversarial inputs added.",
+   "zh": "每个变成一个数据集类别。"
+  },
+  {
+   "q": "Why not just report the average?",
+   "a": "It can hide an edge-case regression; read by category.",
+   "zh": "会掩盖边缘回归。"
+  },
+  {
+   "q": "Multi-turn scoring unit?",
+   "a": "The whole conversation against transcript-based golden sets.",
+   "zh": "整段对话。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D4.2",
+  "D6.3",
+  "D1.6",
+  "D4.3"
+ ]
+}

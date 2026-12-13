@@ -1,0 +1,343 @@
+{
+ "id": "D5.2",
+ "domain": "D5",
+ "title": "Identify Risks, Limitations and Failure Modes",
+ "zh": "识别风险、局限与失败模式",
+ "guide": "Identify risks, limitations, and failure modes in Claude-based solutions.",
+ "level": "untested",
+ "minutes": 50,
+ "hook": "A RAG agent follows an instruction hidden in a retrieved web page. User-input screening never saw it. Screen retrieved content and tool output before it enters context.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Five risks and the four properties",
+   "body": [
+    "The risk categories: **direct prompt injection** (user input overrides instructions); **indirect prompt injection** (instructions hidden in retrieved documents or tool output; the primary attack path for RAG and agents, and invisible to user-input screening); **token-budget exhaustion** (padded input truncates work or spikes cost); **tool and action abuse**; and **data exposure** (sensitive fields enter context or logs regardless of model behavior).",
+    "The foundation is the **four model properties**. Next-token prediction means non-determinism: test it. The knowledge boundary means Claude states rare, private or recent facts confidently: retrieve it. Working memory is finite: choose what is loaded. Steerability is not correctness: verify it."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "A written risk assessment",
+   "body": [
+    "Walk the request path and the data path together. At every entry point (user input, retrieved content, tool output, model output, logs) ask what an attacker could do and which control stops it. **A plausible attack with no matching control is a finding.** Log per risk: category, affected component, likelihood and impact, mitigating control, owner and evidence. A security reviewer signs this document.",
+    "**Tiebreak: act on the root cause.** The same wrong answer every run is not non-determinism. A private fact the model cannot know is a knowledge boundary, so retrieval or a tool removes the risk and HITL only catches it.",
+    "Match the control to the risk: injection needs input and content screening with structure over instruction; tool abuse needs deterministic authorization and least privilege; budget exhaustion needs input limits and budgets; data exposure needs minimizing and redaction before the call."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S9 retrieves web pages for a research assistant. The assessment lists indirect injection as a finding for retrieved content with no matching control, and the fix is to screen retrieved text, strip active instructions, and keep any tool the page could trigger out of reach."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The trap is a control at the wrong point: screening only user input for an indirect-injection stem, HITL for a knowledge-boundary problem, or a longer instruction for a data exposure."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Indirect prompt injection comes from retrieved content and tool output. Screen it before it enters context.",
+   "zh": "间接提示注入来自检索内容和工具输出，进入上下文之前要筛查。"
+  },
+  {
+   "en": "A plausible attack with no matching control is a finding.",
+   "zh": "有可能的攻击却没有对应控制，就是一个发现项。"
+  },
+  {
+   "en": "Four properties: test non-determinism, retrieve past the knowledge boundary, choose within memory, verify confidence.",
+   "zh": "四个属性：测试不确定性，用检索越过知识边界，在内存里做选择，核查自信的输出。"
+  },
+  {
+   "en": "Act on the root cause. A private fact is a knowledge boundary, not non-determinism.",
+   "zh": "针对根本原因。私有事实是知识边界，不是非确定性。"
+  },
+  {
+   "en": "Log per risk: category, component, likelihood, impact, control, owner, evidence.",
+   "zh": "每个风险记录：类别、组件、可能性、影响、控制、负责人、证据。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Screen only user input.",
+   "move": "Also screen retrieved content and tool output.",
+   "why": "Indirect injection is invisible to user-input screening.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Send a private-fact error to a human reviewer.",
+   "move": "Add retrieval or a tool.",
+   "why": "HITL only catches it.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Add a longer instruction for data exposure.",
+   "move": "Minimize and redact before the call.",
+   "why": "Context is not a governance boundary.",
+   "mis": "M2"
+  },
+  {
+   "trap": "Treat a repeated wrong answer as randomness.",
+   "move": "Fix the root cause.",
+   "why": "The same wrong answer every run is not non-determinism."
+  }
+ ],
+ "cues": [
+  "a hidden instruction in a retrieved page",
+  "a private fact stated confidently",
+  "padded input",
+  "a risk with no control",
+  "a repeated wrong answer"
+ ],
+ "scene": {
+  "title": "Every entry point is a risk",
+  "nodes": [
+   {
+    "id": "ui",
+    "x": 99,
+    "y": 110,
+    "w": 170,
+    "label": "User input",
+    "sub": "direct injection",
+    "kind": "user"
+   },
+   {
+    "id": "rc",
+    "x": 109,
+    "y": 260,
+    "w": 190,
+    "label": "Retrieved content",
+    "sub": "indirect injection",
+    "kind": "alert"
+   },
+   {
+    "id": "to",
+    "x": 109,
+    "y": 410,
+    "w": 190,
+    "label": "Tool output",
+    "sub": "indirect injection",
+    "kind": "alert"
+   },
+   {
+    "id": "ctx",
+    "x": 400,
+    "y": 260,
+    "w": 170,
+    "label": "Context",
+    "sub": "",
+    "kind": "model"
+   },
+   {
+    "id": "scr",
+    "x": 400,
+    "y": 110,
+    "w": 240,
+    "label": "Screen before context",
+    "sub": "content and output",
+    "kind": "gate"
+   },
+   {
+    "id": "lg",
+    "x": 700,
+    "y": 410,
+    "w": 230,
+    "label": "Logs",
+    "sub": "data exposure",
+    "kind": "alert"
+   },
+   {
+    "id": "red",
+    "x": 700,
+    "y": 260,
+    "w": 230,
+    "label": "Redact before the call",
+    "sub": "",
+    "kind": "gate"
+   },
+   {
+    "id": "rep",
+    "x": 700,
+    "y": 110,
+    "w": 240,
+    "label": "Risk register",
+    "sub": "category, control, owner",
+    "kind": "store"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "ui",
+    "to": "scr"
+   },
+   {
+    "id": "e2",
+    "from": "rc",
+    "to": "scr"
+   },
+   {
+    "id": "e3",
+    "from": "to",
+    "to": "scr"
+   },
+   {
+    "id": "e4",
+    "from": "scr",
+    "to": "ctx"
+   },
+   {
+    "id": "e5",
+    "from": "red",
+    "to": "ctx"
+   },
+   {
+    "id": "e6",
+    "from": "lg",
+    "to": "red",
+    "dashed": true
+   },
+   {
+    "id": "e7",
+    "from": "scr",
+    "to": "rep"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "ui",
+     "e1",
+     "scr"
+    ],
+    "hi": [
+     "ui"
+    ],
+    "caption": "User input screened"
+   },
+   {
+    "line": 2,
+    "show": [
+     "rc",
+     "e2"
+    ],
+    "bad": [
+     "rc"
+    ],
+    "caption": "Hidden instruction"
+   },
+   {
+    "line": 3,
+    "show": [
+     "to",
+     "e3"
+    ],
+    "bad": [
+     "to"
+    ],
+    "caption": "Tool output too"
+   },
+   {
+    "line": 4,
+    "show": [
+     "ctx",
+     "e4"
+    ],
+    "ok": [
+     "scr"
+    ],
+    "caption": "Screen before context"
+   },
+   {
+    "line": 6,
+    "show": [
+     "lg",
+     "red",
+     "e5",
+     "e6"
+    ],
+    "hi": [
+     "red"
+    ],
+    "caption": "Redact before the call"
+   },
+   {
+    "line": 7,
+    "show": [
+     "rep",
+     "e7"
+    ],
+    "ok": [
+     "rep"
+    ],
+    "caption": "Write each finding down"
+   }
+  ]
+ },
+ "narration": [
+  "A RAG agent follows an instruction hidden in a retrieved web page.",
+  "User input screening never saw it. This is indirect prompt injection.",
+  "It is the primary attack path for RAG and agents. Screen retrieved content and tool output before they enter context.",
+  "Walk the request path and the data path. At each entry point ask what an attacker could do.",
+  "A plausible attack with no matching control is a finding.",
+  "Know the four properties. Unpredictable, test it. Does not know, retrieve it.",
+  "Cannot hold it all, choose it. Cannot tell it is wrong, check it.",
+  "Act on the root cause. A private fact is a knowledge boundary, so retrieve it. A human only catches it.",
+  "Record each risk with its component, control, owner, and evidence."
+ ],
+ "narrationZh": [
+  "RAG agent 执行了藏在检索网页里的指令。",
+  "用户输入筛查没看到它，这是间接提示注入。",
+  "它是 RAG 和 agent 的主要攻击路径，检索内容和工具输出在进入上下文前都要筛查。",
+  "沿请求路径和数据路径走一遍，在每个入口问攻击者能做什么。",
+  "有可能的攻击却没有对应控制，就是一个发现项。",
+  "记住四个属性。不可预测就测试，不知道就检索。",
+  "装不下就做选择，分不清对错就核查。",
+  "针对根本原因。私有事实是知识边界，要检索；人工只能事后发现。",
+  "每个风险都记录组件、控制、负责人和证据。"
+ ],
+ "cards": [
+  {
+   "q": "Why is indirect injection the main RAG and agent risk?",
+   "a": "Instructions hide in retrieved docs or tool output, invisible to user-input screening.",
+   "zh": "指令藏在检索内容或工具输出里。"
+  },
+  {
+   "q": "Five risk categories?",
+   "a": "Direct injection, indirect injection, token-budget exhaustion, tool and action abuse, data exposure.",
+   "zh": "五类风险。"
+  },
+  {
+   "q": "Four properties and responses?",
+   "a": "Test, retrieve, choose, verify.",
+   "zh": "测试、检索、选择、核查。"
+  },
+  {
+   "q": "What is a finding?",
+   "a": "A plausible attack with no matching control.",
+   "zh": "有攻击无控制。"
+  },
+  {
+   "q": "Tiebreak rule?",
+   "a": "Act on the root cause, not the symptom.",
+   "zh": "针对根本原因。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D5.1",
+  "D5.3",
+  "D3.2",
+  "D2.4"
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "id": "D1.3",
+ "domain": "D1",
+ "title": "Select the Architectural Pattern",
+ "zh": "选择架构模式",
+ "guide": "Select appropriate architectural patterns (workflow, agentic, augmented LLM).",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "An invoice system has five known document types, each with a fixed sequence. Auditors must point to every approval step. A team lead asks for an autonomous agent \"for flexibility.\" The pattern is not a taste question. Five deciding factors settle it, in order.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Who holds the control flow",
+   "body": [
+    "Three patterns, three owners of control flow. An **augmented LLM** is one call with your code around it, for a scoped, verifiable task. A **workflow** keeps control in your code through named steps, for work whose steps are known in advance and where error cost and observability matter. An **agent** puts the model in control, for work whose path genuinely cannot be enumerated and where errors are acceptable and recoverable.",
+    "Workflow sub-patterns are chaining, routing, parallelization and evaluator-optimizer. Combine freely, and start with the simplest."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "The five deciding factors, in order",
+   "body": [
+    "Apply **predictability, error cost, observability, latency budget, cost,** in that order. The first one that excludes a pattern wins. Known paths plus an audit requirement means workflow, whatever anyone says about flexibility.",
+    "A production agent needs a lean tool set, a per-turn budget, explicit permissions and stop conditions. Agents are not necessarily more expensive. Accumulated context and call count drive cost, not the pattern label.",
+    "Use the fewest primitives the requirement needs. Tools act, MCP connects, subagents isolate, hooks guarantee, Skills package a procedure. Each primitive added adds latency, tokens and a surface to observe and govern. Fix quality in this order: improve the prompt, add tools or retrieval, use a stronger pattern, and fine-tune last."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S3 has five known document types and a fixed sequence of extract, validate, flag. Auditors need each approval step. The answer is a routing workflow: classify the document type, run a fixed chain per type, and send exceptions to a human. S10 has three enumerable question shapes, so it is a routing workflow too."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The stem includes a signal pair such as known paths and audit. A distractor offers an agent for flexibility, a multi-agent system with a trace ID, or a single call that does everything. An unpinned model version with no re-validation gate is a governance gap in any pattern."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Pick by who should hold control flow: your code, or the model.",
+   "zh": "按控制流归谁来选：你的代码还是模型。"
+  },
+  {
+   "en": "Apply five factors in order: predictability, error cost, observability, latency, cost. The first exclusion wins.",
+   "zh": "按顺序用五个因素：可预测性、错误成本、可观测性、延迟、成本。第一个排除者胜出。"
+  },
+  {
+   "en": "Known paths plus an audit requirement means workflow.",
+   "zh": "路径已知加审计要求就是 workflow。"
+  },
+  {
+   "en": "Use the fewest primitives the requirement needs. Start with the simplest pattern.",
+   "zh": "用满足需求的最少原语，从最简单的模式开始。"
+  },
+  {
+   "en": "Fix quality in order: prompt, tools or retrieval, stronger pattern, fine-tuning last.",
+   "zh": "按顺序提升质量：prompt、工具或检索、更强模式，最后才微调。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Choose an agent because the task feels open-ended.",
+   "move": "Check whether the real paths are enumerable.",
+   "why": "Agents create an audit gap when compliance needs a deterministic approval step.",
+   "mis": "M8"
+  },
+  {
+   "trap": "Pick a multi-agent system with a shared trace ID.",
+   "move": "Pick a routing workflow.",
+   "why": "A trace ID is detective, and multi-agent is heavier than needed.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Use one augmented call to do extraction and validation of every type.",
+   "move": "Route by type, then run a fixed chain.",
+   "why": "It hides the approval steps auditors need.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Assume agents are always more expensive.",
+   "move": "Look at accumulated context and call count.",
+   "why": "Cost follows context and calls, not the pattern label."
+  }
+ ],
+ "cues": [
+  "known document types with a fixed sequence",
+  "auditors must point to each step",
+  "a lead asks for an agent for flexibility",
+  "enumerable question shapes",
+  "path cannot be listed in advance"
+ ],
+ "scene": {
+  "title": "Pick the lightest pattern that fits",
+  "nodes": [
+   {
+    "id": "req",
+    "x": 110,
+    "y": 90,
+    "w": 180,
+    "label": "Requirement",
+    "sub": "five types, fixed steps, audit",
+    "kind": "user"
+   },
+   {
+    "id": "f1",
+    "x": 360,
+    "y": 90,
+    "w": 190,
+    "label": "Predictability",
+    "sub": "paths known?",
+    "kind": "gate"
+   },
+   {
+    "id": "f2",
+    "x": 600,
+    "y": 90,
+    "w": 190,
+    "label": "Error cost, audit",
+    "sub": "approval steps visible?",
+    "kind": "gate"
+   },
+   {
+    "id": "f3",
+    "x": 840,
+    "y": 90,
+    "w": 190,
+    "label": "Latency, cost",
+    "sub": "within budget?",
+    "kind": "gate"
+   },
+   {
+    "id": "wf",
+    "x": 360,
+    "y": 290,
+    "w": 230,
+    "label": "Routing workflow",
+    "sub": "classify, fixed chain, exception to human",
+    "kind": "box"
+   },
+   {
+    "id": "ag",
+    "x": 660,
+    "y": 290,
+    "w": 200,
+    "label": "Autonomous agent",
+    "sub": "for flexibility",
+    "kind": "alert"
+   },
+   {
+    "id": "aug",
+    "x": 150,
+    "y": 290,
+    "w": 170,
+    "label": "One augmented call",
+    "sub": "hides approvals",
+    "kind": "alert"
+   },
+   {
+    "id": "ma",
+    "x": 880,
+    "y": 290,
+    "w": 130,
+    "label": "Multi-agent",
+    "sub": "heavier",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "req",
+    "to": "f1"
+   },
+   {
+    "id": "e2",
+    "from": "f1",
+    "to": "f2"
+   },
+   {
+    "id": "e3",
+    "from": "f2",
+    "to": "f3"
+   },
+   {
+    "id": "e4",
+    "from": "f2",
+    "to": "wf"
+   },
+   {
+    "id": "e5",
+    "from": "f1",
+    "to": "ag",
+    "dashed": true
+   },
+   {
+    "id": "e6",
+    "from": "f1",
+    "to": "aug",
+    "dashed": true
+   },
+   {
+    "id": "e7",
+    "from": "f3",
+    "to": "ma",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "req"
+    ],
+    "hi": [
+     "req"
+    ],
+    "caption": "Known paths and audit"
+   },
+   {
+    "line": 2,
+    "show": [
+     "f1",
+     "e1"
+    ],
+    "hi": [
+     "f1"
+    ],
+    "caption": "Factor 1: predictability"
+   },
+   {
+    "line": 3,
+    "show": [
+     "f2",
+     "e2"
+    ],
+    "hi": [
+     "f2"
+    ],
+    "caption": "Factor 2 to 3"
+   },
+   {
+    "line": 4,
+    "show": [
+     "f3",
+     "e3"
+    ],
+    "hi": [
+     "f3"
+    ],
+    "caption": "Latency and cost"
+   },
+   {
+    "line": 5,
+    "show": [
+     "ag",
+     "e5"
+    ],
+    "bad": [
+     "ag"
+    ],
+    "caption": "Agent excluded"
+   },
+   {
+    "line": 6,
+    "show": [
+     "aug",
+     "e6",
+     "ma",
+     "e7"
+    ],
+    "bad": [
+     "aug",
+     "ma"
+    ],
+    "caption": "Hidden steps or too heavy"
+   },
+   {
+    "line": 7,
+    "show": [
+     "wf",
+     "e4"
+    ],
+    "ok": [
+     "wf"
+    ],
+    "caption": "Routing workflow wins"
+   }
+  ]
+ },
+ "narration": [
+  "An invoice system handles five known document types.",
+  "Each follows a fixed sequence: extract fields, validate against the ERP, flag exceptions.",
+  "A team lead asks for an autonomous agent for flexibility.",
+  "Ask five questions in order: predictability, error cost, observability, latency, and cost.",
+  "The first factor that excludes a pattern wins.",
+  "The paths are known and auditors must point to each approval step. That excludes the agent.",
+  "Choose a routing workflow: classify the document type, run a fixed chain, and send exceptions to a human.",
+  "An agent is for work where the path cannot be listed and errors are recoverable.",
+  "Agents are not always more expensive. Context growth and call count drive cost.",
+  "Use the fewest primitives. Each one adds latency, tokens, and a surface to govern.",
+  "To improve quality, go in order: prompt, tools or retrieval, a stronger pattern, and fine-tuning last."
+ ],
+ "narrationZh": [
+  "发票系统处理五种已知文档类型。",
+  "每种都按固定顺序：抽取字段、对照 ERP 校验、标记异常。",
+  "团队负责人想要一个自主 agent 来换取灵活性。",
+  "按顺序问五个问题：可预测性、错误成本、可观测性、延迟和成本。",
+  "第一个排除某模式的因素胜出。",
+  "路径已知，审计员要指出每个审批步骤，这就排除了 agent。",
+  "选路由式 workflow：分类文档类型，运行固定链路，异常交给人。",
+  "agent 用于路径无法列举、错误可恢复的工作。",
+  "agent 不一定更贵，成本由上下文增长和调用次数决定。",
+  "用最少的原语，每多一个都增加延迟、token 和需要治理的面。",
+  "提升质量按顺序：prompt、工具或检索、更强模式，最后微调。"
+ ],
+ "cards": [
+  {
+   "q": "Who holds control flow in each pattern?",
+   "a": "Augmented LLM: your code around one call. Workflow: your code, named steps. Agent: the model.",
+   "zh": "增强 LLM：围绕一次调用的代码；workflow：你的代码；agent：模型。"
+  },
+  {
+   "q": "List the five deciding factors in order.",
+   "a": "Predictability, error cost, observability, latency budget, cost. The first exclusion wins.",
+   "zh": "可预测性、错误成本、可观测性、延迟预算、成本。"
+  },
+  {
+   "q": "Known paths plus audit means what?",
+   "a": "A workflow, regardless of talk of flexibility.",
+   "zh": "workflow，不管怎么谈灵活性。"
+  },
+  {
+   "q": "What must a production agent have?",
+   "a": "A lean tool set, a per-turn budget, explicit permissions, and stop conditions.",
+   "zh": "精简工具集、每轮预算、明确权限、停止条件。"
+  },
+  {
+   "q": "What is the order for improving quality?",
+   "a": "Prompt, then tools or retrieval, then a stronger pattern such as evaluator-optimizer, and fine-tuning last.",
+   "zh": "prompt、工具或检索、更强模式，最后微调。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D1.4",
+  "D1.2",
+  "D2.2",
+  "D3.7"
+ ]
+}

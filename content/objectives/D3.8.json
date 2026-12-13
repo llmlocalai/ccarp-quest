@@ -1,0 +1,329 @@
+{
+ "id": "D3.8",
+ "domain": "D3",
+ "title": "Evaluate Progressive Discovery vs. Monolithic Context",
+ "zh": "评估渐进式发现与整体上下文策略",
+ "guide": "Evaluate progressive discovery vs. monolithic context strategy.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "Ask first: what share of the loaded context is relevant to a typical request? If most of it is not, reduce what is loaded. Do not stack another instruction on top of the confusing entries.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "A logged weak spot",
+   "body": [
+    "This is a spot where candidates keep misreading the question. A stem describes an agent with 60 tool definitions or a 400-page library loaded on every call, with cost, latency and wrong picks all rising. The tempting answers add something: another instruction, caching, a bigger window. The right answer removes load."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "The decision",
+   "body": [
+    "First ask what share of the loaded context is relevant to a typical request. If most is not (for example 60 tools loaded and 3 to 5 used), **reduce what is loaded**: keep a small core set and discover the rest on demand. That lowers cost, latency and mis-selection together.",
+    "**Do not answer by stacking another instruction** on top of what is loaded. It adds tokens while the confusing entries stay in front of the model. **Caching lowers the cost of a repeated prefix and does not fix mis-selection.**",
+    "Monolithic wins only when the set is small and almost every call uses all of it, or when the reasoning needs everything visible at once and the prefix is stable and cacheable. Progressive weakens long-range coherence, is harder to cache, and is harder to reconstruct step-N inputs when debugging, so log what was loaded at each step."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S6, the platform team loads sixty tool definitions for an assistant that uses five. The architect keeps a core set and registers the rest for discovery. In S9, the 400-page library moves from loading everything to retrieving the relevant sections."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Count the problems in the stem. The right option fixes all of them. A distractor fixes one. Caching, a larger window and an extra instruction each fix at most one or none."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Ask: what share of loaded context is relevant to a typical request?",
+   "zh": "先问：加载的上下文里有多大比例与典型请求相关？"
+  },
+  {
+   "en": "If most is irrelevant, reduce what is loaded. Keep a core set and discover the rest on demand.",
+   "zh": "大部分无关就减少加载，保留核心集，其余按需发现。"
+  },
+  {
+   "en": "Do not stack another instruction on top. It adds tokens and leaves the confusing entries.",
+   "zh": "不要在上面再叠一条指令，那只是增加 token，混淆的条目还在。"
+  },
+  {
+   "en": "Caching lowers the cost of a repeated prefix; it does not fix mis-selection.",
+   "zh": "缓存降低重复前缀的成本，但修不好选错。"
+  },
+  {
+   "en": "Monolithic wins only when the set is small and almost every call uses all of it.",
+   "zh": "只有集合小且几乎每次都全部用到时，整体加载才占优。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Add an instruction about which tool to prefer.",
+   "move": "Reduce what is loaded.",
+   "why": "The confusing entries remain.",
+   "mis": "M2"
+  },
+  {
+   "trap": "Enable caching and call mis-selection solved.",
+   "move": "Reduce the tool set.",
+   "why": "Caching fixes cost, not selection.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Move to a model with a bigger window.",
+   "move": "Load less.",
+   "why": "The window is a ceiling, not a target.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Go progressive without logging what was loaded.",
+   "move": "Log loaded context per step.",
+   "why": "Step-N inputs become hard to reconstruct."
+  }
+ ],
+ "cues": [
+  "60 tools loaded, 3 to 5 used",
+  "the whole library loaded each call",
+  "cost and wrong picks rising together",
+  "a proposal to add another rule",
+  "long-range coherence worries"
+ ],
+ "scene": {
+  "title": "Load less, discover on demand",
+  "nodes": [
+   {
+    "id": "all",
+    "x": 124,
+    "y": 110,
+    "w": 220,
+    "label": "All 60 tools loaded",
+    "sub": "3 to 5 used",
+    "kind": "alert"
+   },
+   {
+    "id": "inst",
+    "x": 114,
+    "y": 300,
+    "w": 200,
+    "label": "Add an instruction",
+    "sub": "more tokens",
+    "kind": "alert"
+   },
+   {
+    "id": "cache",
+    "x": 400,
+    "y": 300,
+    "w": 200,
+    "label": "Cache the list",
+    "sub": "cheaper, still confusing",
+    "kind": "alert"
+   },
+   {
+    "id": "core",
+    "x": 440,
+    "y": 110,
+    "w": 200,
+    "label": "Core set",
+    "sub": "small, always loaded",
+    "kind": "tool"
+   },
+   {
+    "id": "disc",
+    "x": 700,
+    "y": 110,
+    "w": 210,
+    "label": "Discover on demand",
+    "sub": "the rest",
+    "kind": "store"
+   },
+   {
+    "id": "res",
+    "x": 700,
+    "y": 300,
+    "w": 270,
+    "label": "Lower cost, latency, mis-selection",
+    "sub": "together",
+    "kind": "gate"
+   },
+   {
+    "id": "log",
+    "x": 440,
+    "y": 470,
+    "w": 280,
+    "label": "Log what loaded each step",
+    "sub": "keeps debugging possible",
+    "kind": "box"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "all",
+    "to": "inst",
+    "dashed": true
+   },
+   {
+    "id": "e2",
+    "from": "all",
+    "to": "cache",
+    "dashed": true
+   },
+   {
+    "id": "e3",
+    "from": "all",
+    "to": "core"
+   },
+   {
+    "id": "e4",
+    "from": "core",
+    "to": "disc"
+   },
+   {
+    "id": "e5",
+    "from": "disc",
+    "to": "res"
+   },
+   {
+    "id": "e6",
+    "from": "res",
+    "to": "log"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "all"
+    ],
+    "bad": [
+     "all"
+    ],
+    "caption": "Most of it irrelevant"
+   },
+   {
+    "line": 3,
+    "show": [
+     "inst",
+     "e1"
+    ],
+    "bad": [
+     "inst"
+    ],
+    "caption": "Stacking adds tokens"
+   },
+   {
+    "line": 4,
+    "show": [
+     "cache",
+     "e2"
+    ],
+    "bad": [
+     "cache"
+    ],
+    "caption": "Cheaper, not fixed"
+   },
+   {
+    "line": 5,
+    "show": [
+     "core",
+     "e3"
+    ],
+    "ok": [
+     "core"
+    ],
+    "caption": "Keep a small core"
+   },
+   {
+    "line": 6,
+    "show": [
+     "disc",
+     "e4",
+     "res",
+     "e5"
+    ],
+    "ok": [
+     "res"
+    ],
+    "caption": "Discover the rest"
+   },
+   {
+    "line": 8,
+    "show": [
+     "log",
+     "e6"
+    ],
+    "hi": [
+     "log"
+    ],
+    "caption": "Log what loaded"
+   }
+  ]
+ },
+ "narration": [
+  "Sixty tool definitions are loaded on every call. The agent uses three to five.",
+  "Cost, latency, and wrong picks are all rising.",
+  "Ask first: what share of the loaded context is relevant to a typical request?",
+  "Most of it is not. So reduce what is loaded.",
+  "Do not stack another instruction on top. It adds tokens and leaves the confusing entries.",
+  "Caching makes a repeated prefix cheaper. It does not fix mis-selection.",
+  "Keep a small core set. Discover the rest on demand.",
+  "That lowers cost, latency, and mis-selection together.",
+  "Monolithic wins only when the set is small and almost every call uses all of it.",
+  "Progressive is harder to debug, so log what was loaded at each step."
+ ],
+ "narrationZh": [
+  "每次调用都加载六十个工具定义，agent 只用三到五个。",
+  "成本、延迟和选错工具都在上升。",
+  "先问：加载的上下文里有多大比例与典型请求相关？",
+  "大部分无关，所以要减少加载。",
+  "不要再叠一条指令，那只会增加 token，混淆条目还在。",
+  "缓存让重复前缀变便宜，但修不好选错工具。",
+  "保留小的核心集，其余按需发现。",
+  "这样成本、延迟和选错一起下降。",
+  "只有集合小且几乎每次都全部用到时，整体加载才占优。",
+  "渐进式更难调试，所以要记录每一步加载了什么。"
+ ],
+ "cards": [
+  {
+   "q": "First question for a context strategy?",
+   "a": "What share of the loaded context is relevant to a typical request?",
+   "zh": "加载内容里有多少与典型请求相关？"
+  },
+  {
+   "q": "Right move when most is irrelevant?",
+   "a": "Reduce what is loaded: keep a core set, discover the rest on demand.",
+   "zh": "减少加载。"
+  },
+  {
+   "q": "Why is a new instruction the wrong move?",
+   "a": "It adds tokens while the confusing entries stay in front of the model.",
+   "zh": "增加 token，混淆条目还在。"
+  },
+  {
+   "q": "What does caching not fix?",
+   "a": "Mis-selection. It only lowers the cost of a repeated prefix.",
+   "zh": "选错。"
+  },
+  {
+   "q": "When does monolithic win?",
+   "a": "A small set that almost every call uses entirely, with a stable cacheable prefix.",
+   "zh": "集合小且几乎每次全用。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D2.4",
+  "D3.1",
+  "D2.5",
+  "D4.5"
+ ]
+}

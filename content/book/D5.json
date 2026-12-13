@@ -1,0 +1,223 @@
+{
+ "id": "D5",
+ "order": 5,
+ "weight": 14,
+ "minutes": 4,
+ "title": "Chapter 5 · Governance, Safety & Risk Management",
+ "zh": "第5章 · 治理、安全与风险管理",
+ "intro": "Governance, Safety & Risk Management carries 14 percent of the exam. This chapter walks each mission in order.",
+ "introZh": "治理、安全与风险管理占考试的百分之14。本章按顺序讲每个任务。",
+ "paras": [
+  {
+   "h": true,
+   "en": "Chapter 5. Governance, Safety & Risk Management.",
+   "zh": "第5章。治理、安全与风险管理。"
+  },
+  {
+   "h": true,
+   "en": "D5.1. Implement Guardrails and Safety Controls.",
+   "zh": "D5.1。实施护栏与安全控制。",
+   "links": []
+  },
+  {
+   "en": "A team saw Claude refuse every harmful test prompt.",
+   "zh": "团队看到 Claude 拒绝了所有有害测试提示。"
+  },
+  {
+   "en": "They assume it will also block cross tenant access. It will not.",
+   "zh": "他们以为它也会阻止跨租户访问，其实不会。"
+  },
+  {
+   "en": "Anthropic trains against broad harm. Your domain policy and authorization are not in the training.",
+   "zh": "Anthropic 训练覆盖广泛有害内容，你的领域政策和授权不在训练里。"
+  },
+  {
+   "en": "Place three controls. Input screening asks if the request should reach the model.",
+   "zh": "放三个控制。输入筛查问：这个请求该不该到达模型。"
+  },
+  {
+   "en": "Output screening asks if the output can be returned.",
+   "zh": "输出筛查问：这个输出能不能返回。"
+  },
+  {
+   "en": "Tool authorization asks if this caller can do this action now. Make it deterministic.",
+   "zh": "工具授权问：这个调用者现在能不能做这个动作，要做成确定性的。"
+  },
+  {
+   "en": "Take scope from the server session, never from a parameter the model fills in.",
+   "zh": "范围取自服务端会话，不取自模型填写的参数。"
+  },
+  {
+   "en": "Fail closed. A guardrail that fails open is worse than none.",
+   "zh": "要 fail closed。静默放行的护栏比没有更糟。"
+  },
+  {
+   "en": "A Skill or a prompt cannot enforce a rule. A hook or authorization can.",
+   "zh": "Skill 或 prompt 无法强制规则，hook 或授权可以。"
+  },
+  {
+   "h": true,
+   "en": "D5.2. Identify Risks, Limitations and Failure Modes.",
+   "zh": "D5.2。识别风险、局限与失败模式。",
+   "links": []
+  },
+  {
+   "en": "A RAG agent follows an instruction hidden in a retrieved web page.",
+   "zh": "RAG agent 执行了藏在检索网页里的指令。"
+  },
+  {
+   "en": "User input screening never saw it. This is indirect prompt injection.",
+   "zh": "用户输入筛查没看到它，这是间接提示注入。"
+  },
+  {
+   "en": "It is the primary attack path for RAG and agents. Screen retrieved content and tool output before they enter context.",
+   "zh": "它是 RAG 和 agent 的主要攻击路径，检索内容和工具输出在进入上下文前都要筛查。"
+  },
+  {
+   "en": "Walk the request path and the data path. At each entry point ask what an attacker could do.",
+   "zh": "沿请求路径和数据路径走一遍，在每个入口问攻击者能做什么。"
+  },
+  {
+   "en": "A plausible attack with no matching control is a finding.",
+   "zh": "有可能的攻击却没有对应控制，就是一个发现项。"
+  },
+  {
+   "en": "Know the four properties. Unpredictable, test it. Does not know, retrieve it.",
+   "zh": "记住四个属性。不可预测就测试，不知道就检索。"
+  },
+  {
+   "en": "Cannot hold it all, choose it. Cannot tell it is wrong, check it.",
+   "zh": "装不下就做选择，分不清对错就核查。"
+  },
+  {
+   "en": "Act on the root cause. A private fact is a knowledge boundary, so retrieve it. A human only catches it.",
+   "zh": "针对根本原因。私有事实是知识边界，要检索；人工只能事后发现。"
+  },
+  {
+   "en": "Record each risk with its component, control, owner, and evidence.",
+   "zh": "每个风险都记录组件、控制、负责人和证据。"
+  },
+  {
+   "h": true,
+   "en": "D5.3. Route Human Review by Stakes.",
+   "zh": "D5.3。按风险高低路由人工审核。",
+   "links": []
+  },
+  {
+   "en": "A model is ninety seven percent confident about a denial that cannot be reversed.",
+   "zh": "模型对一个无法撤销的拒绝决定有 97% 的置信度。"
+  },
+  {
+   "en": "Confidence says how likely the output is wrong. It does not say how costly the error is.",
+   "zh": "置信度说的是输出出错的可能性，不是出错的代价。"
+  },
+  {
+   "en": "Reversibility and error cost set the risk tier. Confidence sets volume.",
+   "zh": "可逆性和错误代价决定风险级别，置信度只决定数量。"
+  },
+  {
+   "en": "Irreversible and high cost needs pre action approval, even at high confidence.",
+   "zh": "不可逆且高成本的，即使置信度高，也要事前批准。"
+  },
+  {
+   "en": "Reversible and low cost can use post action audit for throughput.",
+   "zh": "可逆且低成本的可以用事后审计来保证吞吐。"
+  },
+  {
+   "en": "Sampled review monitors the whole system without slowing the flow.",
+   "zh": "抽样审核在不拖慢流程的前提下监控整个系统。"
+  },
+  {
+   "en": "Show reviewers the input, the output, and the reason it was flagged.",
+   "zh": "给审核者看输入、输出和被标记的原因。"
+  },
+  {
+   "en": "Too much volume and missing context both turn review into rubber stamping.",
+   "zh": "量太大和缺上下文都会让审核变成走过场。"
+  },
+  {
+   "h": true,
+   "en": "D5.4. Ensure Compliance: Controls, Owners and Evidence.",
+   "zh": "D5.4。确保合规：控制、负责人与证据。",
+   "links": []
+  },
+  {
+   "en": "A team holds a Claude Enterprise license and says the CUI workload is covered.",
+   "zh": "团队持有 Claude Enterprise 许可，就说 CUI 工作负载已经合规。"
+  },
+  {
+   "en": "For FedRAMP, only authorized routes qualify. A license count is not an authorization.",
+   "zh": "对于 FedRAMP，只有已授权路线才算，许可数量不是授权。"
+  },
+  {
+   "en": "Compliance filters routes first. Cost and convenience only decide among what is left.",
+   "zh": "合规先过滤路线，成本和便利只在剩下的里面选。"
+  },
+  {
+   "en": "The route is a prerequisite, not proof.",
+   "zh": "路线是前提，不是证明。"
+  },
+  {
+   "en": "Every obligation needs a control, a named owner, and evidence that stays current.",
+   "zh": "每项义务都要有控制、指定负责人和持续更新的证据。"
+  },
+  {
+   "en": "Reviewers accept a signed agreement, a config screenshot, an authorization record, or a log query that returns a result.",
+   "zh": "审核者接受签署的协议、配置截图、授权记录或能返回结果的日志查询。"
+  },
+  {
+   "en": "A prompt line about handling data carefully is not evidence. A BAA plus an enabled configuration is.",
+   "zh": "一句小心处理数据的 prompt 不是证据，BAA 加已启用的配置才是。"
+  },
+  {
+   "en": "On cloud routes, set the region explicitly. A default or global endpoint breaks residency.",
+   "zh": "在云厂商路线上要明确设置区域，默认或全球端点会破坏数据驻留。"
+  },
+  {
+   "en": "Not used for training is not the same as not retained. Revalidate the register on a schedule.",
+   "zh": "不用于训练不等于不保留。定期重新验证登记表。"
+  },
+  {
+   "h": true,
+   "en": "D5.5. Apply Ethical AI Principles: Fairness and Transparency.",
+   "zh": "D5.5。运用 AI 伦理原则：公平与透明。",
+   "links": []
+  },
+  {
+   "en": "A vendor ran a bias evaluation, so the team says fairness is handled.",
+   "zh": "厂商做过偏见评测，所以团队说公平性已经处理好了。"
+  },
+  {
+   "en": "The vendor never saw your corpus, your prompt framing, your examples, or your routing.",
+   "zh": "厂商没见过你的语料、prompt 措辞、示例和路由。"
+  },
+  {
+   "en": "Those are four injection points, and you control each one.",
+   "zh": "这是四个注入点，每个都在你的控制之下。"
+  },
+  {
+   "en": "A prompt that says flag suspicious applications nudges toward denial.",
+   "zh": "一个写着\"标记可疑申请\"的 prompt 会把结果推向拒绝。"
+  },
+  {
+   "en": "Few-shot examples carry the same skew risk as the corpus.",
+   "zh": "少样本示例和语料一样有偏斜风险。"
+  },
+  {
+   "en": "Routing decides who gets a human and who is auto decided. Check it by group.",
+   "zh": "路由决定谁有人工审核、谁被自动决定，要按群体检查。"
+  },
+  {
+   "en": "Keep one decision log. The user needs a concrete reason, the regulator needs replay, the developer needs the trace.",
+   "zh": "保留一份决策日志。用户要具体原因，监管者要可重放，开发者要完整追踪。"
+  },
+  {
+   "en": "Break results down by sub-group. Overall accuracy can hide a gap.",
+   "zh": "按子群体拆分结果，总体准确率可能掩盖差距。"
+  },
+  {
+   "en": "The decision log is sensitive data. Minimize it, limit retention, and control access.",
+   "zh": "决策日志本身也是敏感数据：最小化、限制保留、控制访问。"
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "id": "D6.3",
+ "domain": "D6",
+ "title": "Build Feedback Loops and SLAs",
+ "zh": "建立反馈闭环与 SLA",
+ "guide": "Manage stakeholder feedback loops and SLAs.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "An eval score has declined for six weeks. No error-rate alert fired because errors did not change. Strong observability is not a feedback loop until someone owns the trigger.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "A decision layer on top of observability",
+   "body": [
+    "Deployments drift quietly. A feedback loop is a decision layer on top of observability: **signals, triage, decide, act, review.** Mistaking strong observability for a feedback loop is the trap. A slowly declining eval score never trips an error-rate alert, and with no trend trigger and no owner the problem surfaces months later. Set triggers for slow drift.",
+    "An SLA states **what is measured, what counts as breach, and what breach triggers.** Every threshold traces to a source: latency to the experience expectation from discovery, availability to business criticality, quality to eval acceptance criteria."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Triage and cadence",
+   "body": [
+    "Triage into four categories. **Noise:** nothing changed, or a one-time event with a known cause. **Internal monitoring:** something changed but within budget or explained. **Architect review:** a persistent trend that raises a design question, such as eval declining three weeks running. **Stakeholder review:** crosses a line the stakeholder owns, such as per-interaction cost over the agreed threshold, or a planned regulated checkpoint. Internal monitoring requires a real change; no change means noise.",
+    "Cost is the most commonly broken expectation. Production scale is often one to two orders of magnitude above the pilot, so give the sponsor a real-scale usage forecast and a cost-control plan (caching, tiering, budget alerts) before the first bill lands.",
+    "Regulated deployments need **calendar-triggered checkpoints** even when every metric is green, such as periodic output audits and scheduled residency confirmation. Escalation triggers are predefined (an agreed threshold or a date), not reactive. Error rate is the wrong metric for a prompt change; eval checks belong in the pre-release gate."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S2, the SLA sets a p95 from the discovery expectation, a quality bar from the eval criteria, and a quarterly output audit owned by compliance regardless of metrics. A three-week decline in eval score goes to architect review automatically."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "When a metric declined for weeks with no alert, the answer adds a trend trigger and an owner. Triage stems test whether a change is real: no change means noise, an unexplained persistent trend means architect review."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "A feedback loop is signals, triage, decide, act, review, built on observability.",
+   "zh": "反馈闭环是信号、分诊、决策、行动、复盘，建立在可观测性之上。"
+  },
+  {
+   "en": "An SLA states what is measured, what counts as breach, and what breach triggers.",
+   "zh": "SLA 要说明测什么、什么算违约、违约触发什么。"
+  },
+  {
+   "en": "Every threshold traces to a source: discovery, business criticality, eval criteria.",
+   "zh": "每个阈值都要有来源：调研、业务重要性、评测标准。"
+  },
+  {
+   "en": "Triage: noise, internal monitoring, architect review, stakeholder review. Internal monitoring needs a real change.",
+   "zh": "分诊：噪声、内部监控、架构师复核、干系人复核；内部监控需要真实变化。"
+  },
+  {
+   "en": "Regulated deployments need calendar-triggered checkpoints even when metrics are green.",
+   "zh": "受监管部署即使指标全绿也需要按日历触发的检查点。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Rely on an error-rate alert for a slow quality decline.",
+   "move": "Set a trend trigger with an owner.",
+   "why": "Slow drift never trips an error alert.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Use error rate to judge a prompt change.",
+   "move": "Use eval checks in the pre-release gate.",
+   "why": "Wrong metric."
+  },
+  {
+   "trap": "Pick SLA thresholds by feel.",
+   "move": "Trace each to its source.",
+   "why": "Untraceable thresholds are arbitrary."
+  },
+  {
+   "trap": "Wait for metrics to turn red in a regulated deployment.",
+   "move": "Schedule calendar-triggered audits.",
+   "why": "Triggers are predefined.",
+   "mis": "M3"
+  }
+ ],
+ "cues": [
+  "a metric declining for weeks with no alert",
+  "a one-off event with a known cause",
+  "cost over the agreed threshold",
+  "a regulated checkpoint",
+  "an SLA threshold with no source"
+ ],
+ "scene": {
+  "title": "Signals to review",
+  "nodes": [
+   {
+    "id": "sig",
+    "x": 100,
+    "y": 110,
+    "w": 160,
+    "label": "Signals",
+    "sub": "from observability",
+    "kind": "store"
+   },
+   {
+    "id": "tri",
+    "x": 330,
+    "y": 110,
+    "w": 170,
+    "label": "Triage",
+    "sub": "four categories",
+    "kind": "gate"
+   },
+   {
+    "id": "noi",
+    "x": 600,
+    "y": 30,
+    "w": 210,
+    "label": "Noise",
+    "sub": "no real change",
+    "kind": "box"
+   },
+   {
+    "id": "int",
+    "x": 600,
+    "y": 130,
+    "w": 220,
+    "label": "Internal monitoring",
+    "sub": "changed, in budget",
+    "kind": "box"
+   },
+   {
+    "id": "arc",
+    "x": 600,
+    "y": 230,
+    "w": 220,
+    "label": "Architect review",
+    "sub": "persistent trend",
+    "kind": "tool"
+   },
+   {
+    "id": "stk",
+    "x": 600,
+    "y": 330,
+    "w": 240,
+    "label": "Stakeholder review",
+    "sub": "crosses their line",
+    "kind": "user"
+   },
+   {
+    "id": "cal",
+    "x": 330,
+    "y": 330,
+    "w": 250,
+    "label": "Calendar checkpoint",
+    "sub": "regulated, even if green",
+    "kind": "gate"
+   },
+   {
+    "id": "own",
+    "x": 330,
+    "y": 470,
+    "w": 260,
+    "label": "Trend trigger and owner",
+    "sub": "slow drift",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "sig",
+    "to": "tri"
+   },
+   {
+    "id": "e2",
+    "from": "tri",
+    "to": "noi"
+   },
+   {
+    "id": "e3",
+    "from": "tri",
+    "to": "int"
+   },
+   {
+    "id": "e4",
+    "from": "tri",
+    "to": "arc"
+   },
+   {
+    "id": "e5",
+    "from": "tri",
+    "to": "stk"
+   },
+   {
+    "id": "e6",
+    "from": "cal",
+    "to": "stk"
+   },
+   {
+    "id": "e7",
+    "from": "own",
+    "to": "arc"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "sig",
+     "tri",
+     "e1"
+    ],
+    "hi": [
+     "sig"
+    ],
+    "caption": "Signals into triage"
+   },
+   {
+    "line": 3,
+    "show": [
+     "noi",
+     "e2",
+     "int",
+     "e3"
+    ],
+    "hi": [
+     "noi",
+     "int"
+    ],
+    "caption": "No change is noise"
+   },
+   {
+    "line": 4,
+    "show": [
+     "arc",
+     "e4",
+     "own",
+     "e7"
+    ],
+    "ok": [
+     "arc"
+    ],
+    "caption": "A trend needs a trigger"
+   },
+   {
+    "line": 5,
+    "show": [
+     "stk",
+     "e5"
+    ],
+    "ok": [
+     "stk"
+    ],
+    "caption": "Their line, their review"
+   },
+   {
+    "line": 6,
+    "show": [
+     "cal",
+     "e6"
+    ],
+    "ok": [
+     "cal"
+    ],
+    "caption": "Calendar, even when green"
+   }
+  ]
+ },
+ "narration": [
+  "An eval score has declined for six weeks. No alert fired.",
+  "Errors did not change, so an error rate alert stays quiet.",
+  "A feedback loop is a decision layer on top of observability: signals, triage, decide, act, review.",
+  "Triage into four categories. Noise means nothing really changed.",
+  "A persistent trend that raises a design question goes to architect review.",
+  "Something that crosses a line the stakeholder owns, such as the cost ceiling, goes to the stakeholder.",
+  "An SLA states what is measured, what is a breach, and what a breach triggers.",
+  "Regulated deployments add calendar checkpoints that run even when every metric is green."
+ ],
+ "narrationZh": [
+  "评测分数已经下降了六周，没有告警触发。",
+  "错误率没变，所以错误率告警不会响。",
+  "反馈闭环是建立在可观测性之上的决策层：信号、分诊、决策、行动、复盘。",
+  "分成四类。噪声表示没有真正的变化。",
+  "引出设计问题的持续趋势，交给架构师复核。",
+  "越过干系人拥有的底线，比如成本上限，就交给干系人。",
+  "SLA 说明测什么、什么算违约、违约触发什么。",
+  "受监管部署要加按日历运行的检查点，即使所有指标都是绿的。"
+ ],
+ "cards": [
+  {
+   "q": "What is a feedback loop?",
+   "a": "Signals, triage, decide, act, review, on top of observability.",
+   "zh": "信号、分诊、决策、行动、复盘。"
+  },
+  {
+   "q": "What does an SLA state?",
+   "a": "What is measured, what counts as breach, what breach triggers; each threshold traces to a source.",
+   "zh": "测什么、违约、触发什么。"
+  },
+  {
+   "q": "Four triage categories?",
+   "a": "Noise, internal monitoring, architect review, stakeholder review.",
+   "zh": "噪声、内部监控、架构师复核、干系人复核。"
+  },
+  {
+   "q": "Most commonly broken expectation?",
+   "a": "Cost; production scale is often one to two orders of magnitude above the pilot.",
+   "zh": "成本。"
+  },
+  {
+   "q": "Why calendar checkpoints?",
+   "a": "Regulated deployments need audits even when metrics are green; triggers are predefined.",
+   "zh": "受监管，指标绿也要审计。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D4.6",
+  "D6.4",
+  "D3.4",
+  "D5.4"
+ ]
+}

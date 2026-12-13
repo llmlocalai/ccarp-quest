@@ -1,0 +1,332 @@
+{
+ "id": "D3.6",
+ "domain": "D3",
+ "title": "Match Retrieval Strategy to Data Shape and Query Pattern",
+ "zh": "让检索策略匹配数据形态与查询模式",
+ "guide": "Apply retrieval strategies matched to data shape and query pattern.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "A retail assistant answers where is my order from a vector index refreshed every six hours. Status, inventory, balance or queue plus retrieval is a defect of architecture, not of the index.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Stable knowledge versus live state",
+   "body": [
+    "Stable knowledge goes to retrieval. Live state goes to a tool call to the system of record. **Using RAG instead of a tool call is the most common mistake.** Symptoms are stale chunks, answers that change on every reindex, and answers that contradict the database. A better embedding model, faster refresh or a tuned threshold will not fix it. **Similar is not the same as true.**"
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Route the query",
+   "body": [
+    "A router decides which path a query takes. It can be **keyword rules** (cheap, brittle), a **classifier step** (testable), or **agent-chosen** (flexible, hardest to audit). Misrouting happens in two ways: a query that sounds static but needs live data goes to RAG and returns a stale answer, and a query needing both gets a single label and is half answered.",
+    "The fix: **multi-label routing**, default to the database with a data-as-of note when uncertain, log the routing, and score routing accuracy separately in the eval set.",
+    "Match retrieval to the data shape too. Exact tokens go sparse, meaning goes dense, structured records go to a query or an API, and a numbered document goes hierarchical."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S4 sends where-is-my-order to the order-management API and policy questions to retrieval. A question like \"can I return this order?\" needs both: the order date from the API and the policy from retrieval, so the router assigns two labels."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Status, inventory, balance or queue plus retrieval equals a defect: fix the architecture, not the index. Multi-label routing and a data-as-of note are the signature fixes for routing errors."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Stable knowledge goes to retrieval. Live state goes to a tool call.",
+   "zh": "稳定知识走检索，实时状态走工具调用。"
+  },
+  {
+   "en": "Status, inventory, balance or queue with retrieval is an architecture defect. Do not tune the index.",
+   "zh": "状态、库存、余额、队列配检索是架构缺陷，不要去调索引。"
+  },
+  {
+   "en": "Use multi-label routing for questions that need both. Default to the database with a data-as-of note when unsure.",
+   "zh": "需要两者的问题用多标签路由，拿不准时默认查数据库并标注数据时间。"
+  },
+  {
+   "en": "Log routing and score routing accuracy separately in the eval set.",
+   "zh": "记录路由，并在评测集中单独给路由准确率打分。"
+  },
+  {
+   "en": "Match retrieval to data shape: exact tokens sparse, meaning dense, records query or API.",
+   "zh": "检索匹配数据形态：精确词用稀疏，语义用稠密，记录用查询或 API。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Refresh the index every 15 minutes.",
+   "move": "Call the order-management API.",
+   "why": "The architecture is wrong, not the refresh rate.",
+   "mis": "M9"
+  },
+  {
+   "trap": "Switch to a stronger embedding model.",
+   "move": "Route live state to a tool.",
+   "why": "Similar is not the same as true.",
+   "mis": "M9"
+  },
+  {
+   "trap": "Add a decline threshold on similarity.",
+   "move": "Route correctly.",
+   "why": "It hides the symptom.",
+   "mis": "M9"
+  },
+  {
+   "trap": "Give each question one label.",
+   "move": "Use multi-label routing.",
+   "why": "A question needing both gets half answered."
+  }
+ ],
+ "cues": [
+  "where is my order",
+  "inventory, balance or queue",
+  "stale chunks",
+  "a question that needs policy and live data",
+  "a router that is hard to audit"
+ ],
+ "scene": {
+  "title": "Route by data shape",
+  "nodes": [
+   {
+    "id": "q",
+    "x": 99,
+    "y": 110,
+    "w": 170,
+    "label": "Question",
+    "sub": "status or policy or both",
+    "kind": "user"
+   },
+   {
+    "id": "rt",
+    "x": 320,
+    "y": 110,
+    "w": 200,
+    "label": "Router",
+    "sub": "multi-label, logged",
+    "kind": "gate"
+   },
+   {
+    "id": "api",
+    "x": 600,
+    "y": 40,
+    "w": 220,
+    "label": "Order API tool",
+    "sub": "live state",
+    "kind": "tool"
+   },
+   {
+    "id": "rag",
+    "x": 600,
+    "y": 170,
+    "w": 220,
+    "label": "Policy retrieval",
+    "sub": "stable docs",
+    "kind": "store"
+   },
+   {
+    "id": "bad",
+    "x": 330,
+    "y": 330,
+    "w": 240,
+    "label": "Index of orders",
+    "sub": "stale, refreshed 6 h",
+    "kind": "alert"
+   },
+   {
+    "id": "comb",
+    "x": 850,
+    "y": 110,
+    "w": 170,
+    "label": "Combined answer",
+    "sub": "with data-as-of",
+    "kind": "box"
+   },
+   {
+    "id": "ev",
+    "x": 640,
+    "y": 330,
+    "w": 260,
+    "label": "Routing eval",
+    "sub": "scored separately",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "q",
+    "to": "rt"
+   },
+   {
+    "id": "e2",
+    "from": "rt",
+    "to": "api"
+   },
+   {
+    "id": "e3",
+    "from": "rt",
+    "to": "rag"
+   },
+   {
+    "id": "e4",
+    "from": "rt",
+    "to": "bad",
+    "dashed": true
+   },
+   {
+    "id": "e5",
+    "from": "api",
+    "to": "comb"
+   },
+   {
+    "id": "e6",
+    "from": "rag",
+    "to": "comb"
+   },
+   {
+    "id": "e7",
+    "from": "rt",
+    "to": "ev"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "q",
+     "rt",
+     "e1"
+    ],
+    "hi": [
+     "q"
+    ],
+    "caption": "Where is my order?"
+   },
+   {
+    "line": 1,
+    "show": [
+     "bad",
+     "e4"
+    ],
+    "bad": [
+     "bad"
+    ],
+    "caption": "Index serves stale dates"
+   },
+   {
+    "line": 3,
+    "show": [
+     "api",
+     "e2"
+    ],
+    "ok": [
+     "api"
+    ],
+    "caption": "Live state: a tool"
+   },
+   {
+    "line": 4,
+    "show": [
+     "rag",
+     "e3"
+    ],
+    "ok": [
+     "rag"
+    ],
+    "caption": "Policy: retrieval"
+   },
+   {
+    "line": 6,
+    "show": [
+     "comb",
+     "e5",
+     "e6"
+    ],
+    "ok": [
+     "comb"
+    ],
+    "caption": "Both labels, one answer"
+   },
+   {
+    "line": 7,
+    "show": [
+     "ev",
+     "e7"
+    ],
+    "hi": [
+     "ev"
+    ],
+    "caption": "Score the router"
+   }
+  ]
+ },
+ "narration": [
+  "A retail assistant answers where is my order from a vector index.",
+  "The index refreshes every six hours, and customers report wrong delivery dates.",
+  "Order status is live state. Retrieval is for stable knowledge.",
+  "Refresh faster, a stronger embedding model, or a threshold will not fix it. Similar is not the same as true.",
+  "Call the order-management API for status. Keep retrieval for policy.",
+  "A router picks the path. Rules are cheap but brittle. A classifier is testable. An agent is flexible and hardest to audit.",
+  "A question that needs both gets both labels. That is multi-label routing.",
+  "When unsure, default to the database and add a data-as-of note.",
+  "Log the routing and score routing accuracy separately."
+ ],
+ "narrationZh": [
+  "零售助手用向量索引回答\"我的订单在哪\"。",
+  "索引每六小时刷新一次，客户反映送达日期不对。",
+  "订单状态是实时状态，检索用于稳定知识。",
+  "刷新更快、更强的嵌入模型、阈值都修不好。相似不等于真实。",
+  "状态调用订单管理 API，政策问题仍用检索。",
+  "路由器选路径。规则便宜但脆，分类器可测试，agent 灵活但最难审计。",
+  "需要两者的问题打两个标签，这就是多标签路由。",
+  "拿不准时默认查数据库并加上数据时间说明。",
+  "记录路由，并单独给路由准确率打分。"
+ ],
+ "cards": [
+  {
+   "q": "Retrieval or tool call for order status?",
+   "a": "A tool call to the system of record. Retrieval is for stable knowledge.",
+   "zh": "工具调用，查记录系统。"
+  },
+  {
+   "q": "Symptoms of RAG used for live state?",
+   "a": "Stale chunks, answers that change on every reindex, contradictions with the database.",
+   "zh": "过期块、重建索引答案变、与数据库矛盾。"
+  },
+  {
+   "q": "Three router types?",
+   "a": "Keyword rules (cheap, brittle), classifier step (testable), agent-chosen (flexible, hardest to audit).",
+   "zh": "规则、分类器、agent 选择。"
+  },
+  {
+   "q": "Two misrouting failures?",
+   "a": "Static-sounding query that needs live data goes to RAG; a query needing both gets one label.",
+   "zh": "听起来静态实则需要实时；需要两者却只给一个标签。"
+  },
+  {
+   "q": "Fixes for misrouting?",
+   "a": "Multi-label routing, default to the database with a data-as-of note, log routing, score it separately.",
+   "zh": "多标签、默认数据库加时间说明、记录、单独打分。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D3.5",
+  "D1.2",
+  "D4.4",
+  "D3.7"
+ ]
+}

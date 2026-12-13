@@ -1,0 +1,1218 @@
+{
+ "D1.1.a": {
+  "plain": [
+   "Take the four decisions in order: decompose, pick a pattern, pick a reference architecture, then choose touchpoints.",
+   "按顺序做四个决策：工作分解、模式、参考架构、接入点。"
+  ],
+  "chain": [
+   [
+    "You see: sponsor request that says anything or everything, a first discovery call with time left, vague words like route, check, chatbot.",
+    "你看到的线索：sponsor request that says anything or everything 等。"
+   ],
+   [
+    "A sponsor says: \"Build us a chatbot that can answer anything about our obligations.\" That sentence is a wish, not a requirement. This mission teaches the four decisions that turn a wish into an architecture, and the order you must take them in.",
+    "把业务问题翻译成 Claude 方案"
+   ],
+   [
+    "If you let the word anything stand, you build an open-ended agent for a bounded problem.",
+    "如果放任\"任何\"这个词，你会为一个有边界的问题造一个开放式 agent。"
+   ],
+   [
+    "Take the four decisions in order: decompose, pick a pattern, pick a reference architecture, then choose touchpoints.",
+    "按顺序做四个决策：工作分解、模式、参考架构、接入点。"
+   ],
+   [
+    "Move: Fix the scope first: data, question shapes, failure cost.",
+    "正确做法：Fix the scope first: data, question shapes, failure cost."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: an architect sketches the floor plan and load paths before ordering any bricks. The cheapest design that carries the load wins.",
+   "示意：建筑师先画平面图和承重路径，再订砖。能承重的最简设计胜出。"
+  ]
+ },
+ "D1.2.a": {
+  "plain": [
+   "Match the data shape to the architecture: stable knowledge to retrieval, live state to a tool call.",
+   "数据形态匹配架构：稳定知识用检索，实时状态用工具调用。"
+  ],
+  "chain": [
+   [
+    "You see: order status, inventory, balance, queue, index refreshed every few hours, wrong dates or stale numbers.",
+    "你看到的线索：order status, inventory, balance, queue 等。"
+   ],
+   [
+    "A retail assistant answers where is my order from a vector index refreshed every six hours. Customers see wrong delivery dates. The model is fine. The architecture is wrong. This mission is about choosing the reference architecture and giving it a feedback loop.",
+    "设计端到端架构"
+   ],
+   [
+    "Retrieval is for a stable corpus. Order status is live state.",
+    "检索适合稳定语料，订单状态是实时状态。"
+   ],
+   [
+    "Match the data shape to the architecture: stable knowledge to retrieval, live state to a tool call.",
+    "数据形态匹配架构：稳定知识用检索，实时状态用工具调用。"
+   ],
+   [
+    "Move: Call the order-management API for live state.",
+    "正确做法：Call the order-management API for live state."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: an architect sketches the floor plan and load paths before ordering any bricks. The cheapest design that carries the load wins.",
+   "示意：建筑师先画平面图和承重路径，再订砖。能承重的最简设计胜出。"
+  ]
+ },
+ "D1.3.a": {
+  "plain": [
+   "Pick by who should hold control flow: your code, or the model.",
+   "按控制流归谁来选：你的代码还是模型。"
+  ],
+  "chain": [
+   [
+    "You see: known document types with a fixed sequence, auditors must point to each step, a lead asks for an agent for flexibility.",
+    "你看到的线索：known document types with a fixed sequence 等。"
+   ],
+   [
+    "An invoice system has five known document types, each with a fixed sequence. Auditors must point to every approval step. A team lead asks for an autonomous agent \"for flexibility.\" The pattern is not a taste question. Five deciding factors settle it, in order.",
+    "选择架构模式"
+   ],
+   [
+    "A team lead asks for an autonomous agent for flexibility.",
+    "团队负责人想要一个自主 agent 来换取灵活性。"
+   ],
+   [
+    "Pick by who should hold control flow: your code, or the model.",
+    "按控制流归谁来选：你的代码还是模型。"
+   ],
+   [
+    "Move: Check whether the real paths are enumerable.",
+    "正确做法：Check whether the real paths are enumerable."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: an architect sketches the floor plan and load paths before ordering any bricks. The cheapest design that carries the load wins.",
+   "示意：建筑师先画平面图和承重路径，再订砖。能承重的最简设计胜出。"
+  ]
+ },
+ "D1.4.a": {
+  "plain": [
+   "Add a coverage check at synthesis: returned units must equal dispatched units, and gaps are stated.",
+   "在汇总时做覆盖检查：返回单元数必须等于分发单元数，缺口要写明。"
+  ],
+  "chain": [
+   [
+    "You see: orchestrator and subagents, two subagents time out, report claims complete coverage.",
+    "你看到的线索：orchestrator and subagents 等。"
+   ],
+   [
+    "An orchestrator splits 800 vendor contracts across 20 subagents. Two time out. The final report says all 800 were reviewed and 12 are high risk. The most dangerous failure is a confident, complete-looking summary built on missing units.",
+    "设计多 agent 系统与编排"
+   ],
+   [
+    "The final report says all 800 contracts were reviewed, and 12 are high risk.",
+    "最终报告说 800 份全部审完，12 份高风险。"
+   ],
+   [
+    "Add a coverage check at synthesis: returned units must equal dispatched units, and gaps are stated.",
+    "在汇总时做覆盖检查：返回单元数必须等于分发单元数，缺口要写明。"
+   ],
+   [
+    "Move: Add a coverage check that stops a false total.",
+    "正确做法：Add a coverage check that stops a false total."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: an architect sketches the floor plan and load paths before ordering any bricks. The cheapest design that carries the load wins.",
+   "示意：建筑师先画平面图和承重路径，再订砖。能承重的最简设计胜出。"
+  ]
+ },
+ "D1.5.a": {
+  "plain": [
+   "For each step ask: rule or fact, stakes, or language?",
+   "对每一步问：是规则或事实、是高风险、还是语言工作？"
+  ],
+  "chain": [
+   [
+    "You see: a published threshold, eligibility or coverage rules, releasing payments.",
+    "你看到的线索：a published threshold 等。"
+   ],
+   [
+    "A claims assistant must read adjuster notes, test a $10,000 auto-approval threshold, draft a letter, and release payments above the threshold. Claude could attempt every step. That is never the test.",
+    "用分解解决复杂问题"
+   ],
+   [
+    "Ask three questions of each step. Is it a rule or a fact? Is it high stakes? Is it language?",
+    "对每一步问三个问题：是规则或事实吗？是高风险吗？是语言工作吗？"
+   ],
+   [
+    "For each step ask: rule or fact, stakes, or language?",
+    "对每一步问：是规则或事实、是高风险、还是语言工作？"
+   ],
+   [
+    "Move: Give the rule to the rules engine and the payment to a human.",
+    "正确做法：Give the rule to the rules engine and the payment to a human."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: an architect sketches the floor plan and load paths before ordering any bricks. The cheapest design that carries the load wins.",
+   "示意：建筑师先画平面图和承重路径，再订砖。能承重的最简设计胜出。"
+  ]
+ },
+ "D1.6.a": {
+  "plain": [
+   "Size from volume times the token distribution, not the average. A long tail can skew averages two to three times.",
+   "用调用量乘以 token 分布来估算，不用平均值。长尾可使平均值偏差两到三倍。"
+  ],
+  "chain": [
+   [
+    "You see: pilot average cost, production volume far larger than the pilot, long-tail input length.",
+    "你看到的线索：pilot average cost 等。"
+   ],
+   [
+    "A pilot of 300 requests cost $0.02 each. Production will see 2 million requests a month with a long tail of input length. The sponsor wants a monthly cost estimate before approving the build. Multiplying by the average is the trap.",
+    "让方案对齐业务价值支柱"
+   ],
+   [
+    "Multiplying two million by two cents is the trap. Average is almost always the trap.",
+    "把两百万乘以两美分就是陷阱。\"平均\"几乎总是陷阱。"
+   ],
+   [
+    "Size from volume times the token distribution, not the average. A long tail can skew averages two to three times.",
+    "用调用量乘以 token 分布来估算，不用平均值。长尾可使平均值偏差两到三倍。"
+   ],
+   [
+    "Move: Model cost from the token distribution at production volume.",
+    "正确做法：Model cost from the token distribution at production volume."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: an architect sketches the floor plan and load paths before ordering any bricks. The cheapest design that carries the load wins.",
+   "示意：建筑师先画平面图和承重路径，再订砖。能承重的最简设计胜出。"
+  ]
+ },
+ "D2.1.a": {
+  "plain": [
+   "Default to Sonnet. Move up only on eval evidence. Move down only when the loss is acceptable.",
+   "默认 Sonnet。有评测证据才升级，损失可接受才降级。"
+  ],
+  "chain": [
+   [
+    "You see: a tier choice with eval scores given, requirement stated as a percent, latency SLA met by both tiers.",
+    "你看到的线索：a tier choice with eval scores given 等。"
+   ],
+   [
+    "A classification step runs 50,000 times a day. The smallest tier scores 94%, the mid tier 96%, and the requirement is 95%. Not choosing a tier means you chose the most expensive one. The answer comes from the numbers, not from instinct.",
+    "选择合适的 Claude 模型"
+   ],
+   [
+    "The requirement is ninety five.",
+    "要求是 95%。"
+   ],
+   [
+    "Default to Sonnet. Move up only on eval evidence. Move down only when the loss is acceptable.",
+    "默认 Sonnet。有评测证据才升级，损失可接受才降级。"
+   ],
+   [
+    "Move: Compare to the 95% requirement; use the tier that clears it.",
+    "正确做法：Compare to the 95% requirement; use the tier that clears it."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a kitchen picks the smallest pan that cooks the dish, and writes the recipe card so any cook gets the same result.",
+   "示意：厨房选能做这道菜的最小锅，并写好菜谱卡，让任何厨师都做出同样的结果。"
+  ]
+ },
+ "D2.2.a": {
+  "plain": [
+   "A reusable system prompt has role and scope, must-do and must-not constraints, and an output contract.",
+   "可复用的系统提示词包含角色与范围、必须做与不能做、输出契约。"
+  ],
+  "chain": [
+   [
+    "You see: prompts copied across units, a guardrail written as prose, copies have drifted.",
+    "你看到的线索：prompts copied across units 等。"
+   ],
+   [
+    "Four business units copy a reply-drafting prompt. The copies drift, and one loses the rule \"never promise a refund.\" An underspecified guardrail is worse than none, because it looks like a control.",
+    "设计系统提示词、模板与护栏"
+   ],
+   [
+    "A reusable prompt needs role and scope, must-do and must-not constraints, and an output contract.",
+    "可复用 prompt 需要角色与范围、必须做和不能做的约束、输出契约。"
+   ],
+   [
+    "A reusable system prompt has role and scope, must-do and must-not constraints, and an output contract.",
+    "可复用的系统提示词包含角色与范围、必须做与不能做、输出契约。"
+   ],
+   [
+    "Move: Put the guardrail in a versioned structure with an output check.",
+    "正确做法：Put the guardrail in a versioned structure with an output check."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a kitchen picks the smallest pan that cooks the dish, and writes the recipe card so any cook gets the same result.",
+   "示意：厨房选能做这道菜的最小锅，并写好菜谱卡，让任何厨师都做出同样的结果。"
+  ]
+ },
+ "D2.3.a": {
+  "plain": [
+   "Try zero-shot first for a clear, scoped task.",
+   "清晰、范围明确的任务先试 zero-shot。"
+  ],
+  "chain": [
+   [
+    "You see: categories already listed, receipts in varying layouts, three interacting conditions.",
+    "你看到的线索：categories already listed 等。"
+   ],
+   [
+    "A liability call depends on three interacting conditions. A receipt parser sees ten layouts. A category list is already written. Three techniques, three signals, and every step up costs tokens and latency.",
+    "运用提示词工程技巧"
+   ],
+   [
+    "Few-shot fits when the format or judgment is easier to show than describe. Receipts in varying layouts is the signal.",
+    "格式或判断用展示比描述更容易时用 few-shot，信号是版式各异的收据。"
+   ],
+   [
+    "Try zero-shot first for a clear, scoped task.",
+    "清晰、范围明确的任务先试 zero-shot。"
+   ],
+   [
+    "Move: Use zero-shot and measure.",
+    "正确做法：Use zero-shot and measure."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a kitchen picks the smallest pan that cooks the dish, and writes the recipe card so any cook gets the same result.",
+   "示意：厨房选能做这道菜的最小锅，并写好菜谱卡，让任何厨师都做出同样的结果。"
+  ]
+ },
+ "D2.4.a": {
+  "plain": [
+   "The window is a ceiling, not a target. Budget for the largest realistic conversation plus margin.",
+   "窗口是上限，不是目标。按最大的真实对话加余量来预算。"
+  ],
+  "chain": [
+   [
+    "You see: hundreds of pages loaded every request, tools loaded but few used, cost grows with each turn.",
+    "你看到的线索：hundreds of pages loaded every request 等。"
+   ],
+   [
+    "A research assistant loads 400 pages into every request. Each question cites two or three sections. The window is a ceiling, not a target, and quality drops before the hard limit.",
+    "优化上下文窗口与 token 使用"
+   ],
+   [
+    "Costs are high, and answers sometimes cite the wrong section.",
+    "成本很高，答案有时引错了节。"
+   ],
+   [
+    "The window is a ceiling, not a target. Budget for the largest realistic conversation plus margin.",
+    "窗口是上限，不是目标。按最大的真实对话加余量来预算。"
+   ],
+   [
+    "Move: Retrieve the relevant sections with their section paths.",
+    "正确做法：Retrieve the relevant sections with their section paths."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a kitchen picks the smallest pan that cooks the dish, and writes the recipe card so any cook gets the same result.",
+   "示意：厨房选能做这道菜的最小锅，并写好菜谱卡，让任何厨师都做出同样的结果。"
+  ]
+ },
+ "D2.5.a": {
+  "plain": [
+   "Static first, dynamic last. Put per-request content after the cache breakpoint.",
+   "静态在前，动态在后。每次请求变化的内容放在缓存断点之后。"
+  ],
+  "chain": [
+   [
+    "You see: same large prompt on every request, latency and cost both mentioned, per-request document above fixed text.",
+    "你看到的线索：same large prompt on every request 等。"
+   ],
+   [
+    "An application sends the same 8,000-token system prompt and policy document on every request, followed by a short varying user message. Latency and cost are both concerns. The cache saves a prefix and hits only when everything before the breakpoint is identical.",
+    "实现提示词复用：缓存、模块化提示与 Skill"
+   ],
+   [
+    "Put the static prompt and policy first, then the dynamic content, and enable prompt caching.",
+    "把静态提示词和政策放前面，动态内容放后面，并开启提示缓存。"
+   ],
+   [
+    "Static first, dynamic last. Put per-request content after the cache breakpoint.",
+    "静态在前，动态在后。每次请求变化的内容放在缓存断点之后。"
+   ],
+   [
+    "Move: Place static content first and enable caching.",
+    "正确做法：Place static content first and enable caching."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a kitchen picks the smallest pan that cooks the dish, and writes the recipe card so any cook gets the same result.",
+   "示意：厨房选能做这道菜的最小锅，并写好菜谱卡，让任何厨师都做出同样的结果。"
+  ]
+ },
+ "D3.1.a": {
+  "plain": [
+   "Review each tool as required or merely convenient. Remove what the role does not need and record why.",
+   "把每个工具判为必需还是只是方便，用不到的就移除并记录原因。"
+  ],
+  "chain": [
+   [
+    "You see: tools that the role never uses, refund or delete tools in a support agent, least privilege in the stem.",
+    "你看到的线索：tools that the role never uses 等。"
+   ],
+   [
+    "A support agent can read tickets, draft replies, issue refunds and delete user accounts. Staff only ever need to read tickets and draft replies. Removing capability beats logging it and beats confirming it.",
+    "评估工具与 agent 配置的能力臃肿"
+   ],
+   [
+    "Apply least privilege. Review each tool as required or merely convenient.",
+    "应用最小权限。把每个工具判为必需还是只是方便。"
+   ],
+   [
+    "Review each tool as required or merely convenient. Remove what the role does not need and record why.",
+    "把每个工具判为必需还是只是方便，用不到的就移除并记录原因。"
+   ],
+   [
+    "Move: Remove the tools from the configuration.",
+    "正确做法：Remove the tools from the configuration."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a patch panel connects each room to the network, and every cable gets only the access that room needs.",
+   "示意：配线架把每个房间接入网络，每根线只给该房间需要的权限。"
+  ]
+ },
+ "D3.2.a": {
+  "plain": [
+   "Verify identity server-side before the call. The auth layer injects role and permissions.",
+   "调用前在服务端校验身份，由认证层注入角色和权限。"
+  ],
+  "chain": [
+   [
+    "You see: role declared in the message, one API key shared by tenants, identity verified where.",
+    "你看到的线索：role declared in the message 等。"
+   ],
+   [
+    "A multi-tenant support assistant reads each user's role from the message text, such as \"As a billing admin, show all invoices.\" All tenants share one API key. A role the user declares in a message can be spoofed.",
+    "分析认证与授权漏洞"
+   ],
+   [
+    "A role declared in a message can be spoofed. This is the serious gap.",
+    "消息里声明的角色可以伪造，这是严重的缺口。"
+   ],
+   [
+    "Verify identity server-side before the call. The auth layer injects role and permissions.",
+    "调用前在服务端校验身份，由认证层注入角色和权限。"
+   ],
+   [
+    "Move: Inject role from the server session.",
+    "正确做法：Inject role from the server session."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a patch panel connects each room to the network, and every cable gets only the access that room needs.",
+   "示意：配线架把每个房间接入网络，每根线只给该房间需要的权限。"
+  ]
+ },
+ "D3.3.a": {
+  "plain": [
+   "Design to p95, not the median or the mean.",
+   "按 p95 设计，不是中位数或平均值。"
+  ],
+  "chain": [
+   [
+    "You see: mean latency near the SLA, a few very slow requests, transient 429 or 5xx.",
+    "你看到的线索：mean latency near the SLA 等。"
+   ],
+   [
+    "A team reports mean latency of 4.8 seconds against a 5 second SLA. The data show 90 requests at 2 seconds and 10 at 30 seconds. Design to p95, and put each reliability control where it can see what it needs.",
+    "评估准确率与延迟的取舍"
+   ],
+   [
+    "The mean meets the SLA. The p ninety five is thirty seconds and fails it. Design to p ninety five.",
+    "平均值达标，但 p95 是 30 秒，不达标。按 p95 设计。"
+   ],
+   [
+    "Design to p95, not the median or the mean.",
+    "按 p95 设计，不是中位数或平均值。"
+   ],
+   [
+    "Move: Report p95.",
+    "正确做法：Report p95."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a patch panel connects each room to the network, and every cable gets only the access that room needs.",
+   "示意：配线架把每个房间接入网络，每根线只给该房间需要的权限。"
+  ]
+ },
+ "D3.4.a": {
+  "plain": [
+   "LLM failure is quiet. Green error rate, latency and uptime do not prove quality.",
+   "LLM 失败是悄悄发生的。错误率、延迟、可用性都绿不代表质量好。"
+  ],
+  "chain": [
+   [
+    "You see: dashboards green, quality falling, no code change but behavior changed, cost doubled with flat volume.",
+    "你看到的线索：dashboards green, quality falling 等。"
+   ],
+   [
+    "Error rate, latency and uptime stay green while quality erodes. LLM failure is quiet, not a crash. Monitor output quality directly, split by segment, and log four things on every call.",
+    "选择规模化可观测性与监控策略"
+   ],
+   [
+    "Log four things on every call. First, the request: model version, input tokens, prompt ID.",
+    "每次调用记录四类信息。第一，请求：模型版本、输入 token、prompt ID。"
+   ],
+   [
+    "LLM failure is quiet. Green error rate, latency and uptime do not prove quality.",
+    "LLM 失败是悄悄发生的。错误率、延迟、可用性都绿不代表质量好。"
+   ],
+   [
+    "Move: Score sampled outputs by segment.",
+    "正确做法：Score sampled outputs by segment."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a patch panel connects each room to the network, and every cable gets only the access that room needs.",
+   "示意：配线架把每个房间接入网络，每根线只给该房间需要的权限。"
+  ]
+ },
+ "D3.5.a": {
+  "plain": [
+   "Chunking follows the corpus structure. Indexing follows how queries are phrased.",
+   "分块看语料结构，索引看查询怎么问。"
+  ],
+  "chain": [
+   [
+    "You see: numbered-section documents, exact codes in queries, mixed paraphrase and exact queries.",
+    "你看到的线索：numbered-section documents 等。"
+   ],
+   [
+    "Chunking looks at the corpus. Indexing looks at how queries are phrased. They are two independent decisions, and the answer always states the three-way trade-off: quality, latency and maintenance cost.",
+    "设计 RAG 流水线：分块与索引"
+   ],
+   [
+    "Indexing looks at how queries are phrased.",
+    "索引看查询的措辞。"
+   ],
+   [
+    "Chunking follows the corpus structure. Indexing follows how queries are phrased.",
+    "分块看语料结构，索引看查询怎么问。"
+   ],
+   [
+    "Move: Add sparse or hybrid indexing.",
+    "正确做法：Add sparse or hybrid indexing."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a patch panel connects each room to the network, and every cable gets only the access that room needs.",
+   "示意：配线架把每个房间接入网络，每根线只给该房间需要的权限。"
+  ]
+ },
+ "D3.6.a": {
+  "plain": [
+   "Stable knowledge goes to retrieval. Live state goes to a tool call.",
+   "稳定知识走检索，实时状态走工具调用。"
+  ],
+  "chain": [
+   [
+    "You see: where is my order, inventory, balance or queue, stale chunks.",
+    "你看到的线索：where is my order 等。"
+   ],
+   [
+    "A retail assistant answers where is my order from a vector index refreshed every six hours. Status, inventory, balance or queue plus retrieval is a defect of architecture, not of the index.",
+    "让检索策略匹配数据形态与查询模式"
+   ],
+   [
+    "Order status is live state. Retrieval is for stable knowledge.",
+    "订单状态是实时状态，检索用于稳定知识。"
+   ],
+   [
+    "Stable knowledge goes to retrieval. Live state goes to a tool call.",
+    "稳定知识走检索，实时状态走工具调用。"
+   ],
+   [
+    "Move: Call the order-management API.",
+    "正确做法：Call the order-management API."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a patch panel connects each room to the network, and every cable gets only the access that room needs.",
+   "示意：配线架把每个房间接入网络，每根线只给该房间需要的权限。"
+  ]
+ },
+ "D3.7.a": {
+  "plain": [
+   "Tools shared across multiple clients: MCP. One client: a direct tool, not MCP.",
+   "工具要被多个客户端共享：用 MCP。只有一个客户端：直接工具。"
+  ],
+  "chain": [
+   [
+    "You see: several Claude clients need the same tool, a single internal app, a nightly batch job.",
+    "你看到的线索：several Claude clients need the same tool 等。"
+   ],
+   [
+    "An enterprise runs three Claude clients that all need the same read-only access to the HR policy service. Separately, a nightly batch job needs one summarization call per record. One protocol does not fit both.",
+    "评估连接协议：MCP、API/CLI、agent 间协作"
+   ],
+   [
+    "Tools shared across clients is the signal for MCP. Expose the service once.",
+    "工具被多个客户端共享就是 MCP 的信号，把服务暴露一次。"
+   ],
+   [
+    "Tools shared across multiple clients: MCP. One client: a direct tool, not MCP.",
+    "工具要被多个客户端共享：用 MCP。只有一个客户端：直接工具。"
+   ],
+   [
+    "Move: Expose the shared service once through MCP.",
+    "正确做法：Expose the shared service once through MCP."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a patch panel connects each room to the network, and every cable gets only the access that room needs.",
+   "示意：配线架把每个房间接入网络，每根线只给该房间需要的权限。"
+  ]
+ },
+ "D3.8.a": {
+  "plain": [
+   "Ask: what share of loaded context is relevant to a typical request?",
+   "先问：加载的上下文里有多大比例与典型请求相关？"
+  ],
+  "chain": [
+   [
+    "You see: 60 tools loaded, 3 to 5 used, the whole library loaded each call, cost and wrong picks rising together.",
+    "你看到的线索：60 tools loaded, 3 to 5 used 等。"
+   ],
+   [
+    "Ask first: what share of the loaded context is relevant to a typical request? If most of it is not, reduce what is loaded. Do not stack another instruction on top of the confusing entries.",
+    "评估渐进式发现与整体上下文策略"
+   ],
+   [
+    "Ask first: what share of the loaded context is relevant to a typical request?",
+    "先问：加载的上下文里有多大比例与典型请求相关？"
+   ],
+   [
+    "Ask: what share of loaded context is relevant to a typical request?",
+    "先问：加载的上下文里有多大比例与典型请求相关？"
+   ],
+   [
+    "Move: Reduce what is loaded.",
+    "正确做法：Reduce what is loaded."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a patch panel connects each room to the network, and every cable gets only the access that room needs.",
+   "示意：配线架把每个房间接入网络，每根线只给该房间需要的权限。"
+  ]
+ },
+ "D4.1.a": {
+  "plain": [
+   "Write the eval suite before production code. It gates every later change.",
+   "先写评测集，再写生产代码，它是之后每次改动的关卡。"
+  ],
+  "chain": [
+   [
+    "You see: a threshold chosen after seeing scores, a single overall number, success criteria with no field names.",
+    "你看到的线索：a threshold chosen after seeing scores 等。"
+   ],
+   [
+    "A prototype scores 92% on a test the team wrote last week. Nobody can say whether 92% is good, because no one wrote the bar before the build. Write the eval suite before the production code.",
+    "定义指标与验收标准"
+   ],
+   [
+    "Write the eval suite before production code. It gates every later change.",
+    "先写评测集再写生产代码，它是之后每次改动的关卡。"
+   ],
+   [
+    "Write the eval suite before production code. It gates every later change.",
+    "先写评测集，再写生产代码，它是之后每次改动的关卡。"
+   ],
+   [
+    "Move: Derive it from the business requirement.",
+    "正确做法：Derive it from the business requirement."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a test range measures every round the same way before a design goes into production.",
+   "示意：试验场在设计投产前，用同一把尺子衡量每一发。"
+  ]
+ },
+ "D4.2.a": {
+  "plain": [
+   "Ask: does this check need explanation? If not, use code, even for high-risk behavior.",
+   "问：这个检查需要解释吗？不需要就用代码，高风险也一样。"
+  ],
+  "chain": [
+   [
+    "You see: a deterministic high-risk rule, a judge from the same model, an uncalibrated judge.",
+    "你看到的线索：a deterministic high-risk rule 等。"
+   ],
+   [
+    "A team uses an LLM judge to grade \"no claim was auto-denied\" because the risk is high. The check is deterministic, so it is a code check. Wherever a deterministic check exists, use code.",
+    "构建评测数据集与框架"
+   ],
+   [
+    "Ask one question: does this check need explanation?",
+    "只问一个问题：这个检查需要解释吗？"
+   ],
+   [
+    "Ask: does this check need explanation? If not, use code, even for high-risk behavior.",
+    "问：这个检查需要解释吗？不需要就用代码，高风险也一样。"
+   ],
+   [
+    "Move: Write a code check on the action log.",
+    "正确做法：Write a code check on the action log."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a test range measures every round the same way before a design goes into production.",
+   "示意：试验场在设计投产前，用同一把尺子衡量每一发。"
+  ]
+ },
+ "D4.3.a": {
+  "plain": [
+   "Fix hypothesis, one primary metric, minimum effect and guardrails before the run.",
+   "运行前确定假设、单一主指标、最小效应和护栏指标。"
+  ],
+  "chain": [
+   [
+    "You see: overall up and a segment down, a few dozen sessions per arm, a metric chosen after the fact.",
+    "你看到的线索：overall up and a segment down 等。"
+   ],
+   [
+    "A variant lifts overall accuracy from 91% to 93%. A key segment drops from 85% to 70%. The overall number says ship. The segment guardrail says no.",
+    "设计 A/B 与影子实验"
+   ],
+   [
+    "Set the hypothesis, one primary metric, the minimum effect, and the guardrails before the run.",
+    "运行前定好假设、单一主指标、最小效应和护栏。"
+   ],
+   [
+    "Fix hypothesis, one primary metric, minimum effect and guardrails before the run.",
+    "运行前确定假设、单一主指标、最小效应和护栏指标。"
+   ],
+   [
+    "Move: Check the registered segment guardrail first.",
+    "正确做法：Check the registered segment guardrail first."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a test range measures every round the same way before a design goes into production.",
+   "示意：试验场在设计投产前，用同一把尺子衡量每一发。"
+  ]
+ },
+ "D4.4.a": {
+  "plain": [
+   "List what changed and what did not. The fix follows what changed.",
+   "列出变了什么、没变什么，修复跟着变了的走。"
+  ],
+  "chain": [
+   [
+    "You see: confident wrong answers after a refresh, no code change, model and latency unchanged.",
+    "你看到的线索：confident wrong answers after a refresh 等。"
+   ],
+   [
+    "After a document refresh the assistant gives confident wrong answers. Model version and latency did not change. List what changed and what did not, then fix what changed.",
+    "诊断性能问题"
+   ],
+   [
+    "List what changed and what did not. The fix follows what changed.",
+    "列出变了什么、没变什么，修复跟着变了的走。"
+   ],
+   [
+    "List what changed and what did not. The fix follows what changed.",
+    "列出变了什么、没变什么，修复跟着变了的走。"
+   ],
+   [
+    "Move: Ground with retrieval, tools and verification.",
+    "正确做法：Ground with retrieval, tools and verification."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a test range measures every round the same way before a design goes into production.",
+   "示意：试验场在设计投产前，用同一把尺子衡量每一发。"
+  ]
+ },
+ "D4.5.a": {
+  "plain": [
+   "Get volume from the business owner. Count follow-up calls.",
+   "调用量向业务负责人要，别从日志抽样；多轮对话的后续调用也要算。"
+  ],
+  "chain": [
+   [
+    "You see: an average-based estimate, a budget cap, async allowed in the SLA.",
+    "你看到的线索：an average-based estimate 等。"
+   ],
+   [
+    "A sizing spreadsheet multiplies average tokens by monthly volume. A long tail of big requests makes the real bill 2 to 3 times higher. Model the distribution, not the average.",
+    "优化 token 使用、延迟与成本"
+   ],
+   [
+    "Get volume from the business owner. Count follow-up calls in multi-turn conversations.",
+    "调用量向业务负责人要，多轮对话的后续调用也要算。"
+   ],
+   [
+    "Get volume from the business owner. Count follow-up calls.",
+    "调用量向业务负责人要，别从日志抽样；多轮对话的后续调用也要算。"
+   ],
+   [
+    "Move: Model the token distribution.",
+    "正确做法：Model the token distribution."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a test range measures every round the same way before a design goes into production.",
+   "示意：试验场在设计投产前，用同一把尺子衡量每一发。"
+  ]
+ },
+ "D4.6.a": {
+  "plain": [
+   "Log request, response, context and outcome on every call.",
+   "每次调用都记录请求、响应、上下文和结果。"
+  ],
+  "chain": [
+   [
+    "You see: dashboards green, complaints rising, cost spike alert, multi-agent trace missing.",
+    "你看到的线索：dashboards green, complaints rising 等。"
+   ],
+   [
+    "Dashboards are green for a quarter while quality erodes. The loop that fixes this feeds labels back into eval and tracks every change.",
+    "用日志与可观测性监控生产系统"
+   ],
+   [
+    "Sample production outputs and score them by segment.",
+    "抽样生产输出并按细分评分。"
+   ],
+   [
+    "Log request, response, context and outcome on every call.",
+    "每次调用都记录请求、响应、上下文和结果。"
+   ],
+   [
+    "Move: Add sampled quality scoring by segment.",
+    "正确做法：Add sampled quality scoring by segment."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a test range measures every round the same way before a design goes into production.",
+   "示意：试验场在设计投产前，用同一把尺子衡量每一发。"
+  ]
+ },
+ "D5.1.a": {
+  "plain": [
+   "Anthropic trains against broad harm. Your domain policy and authorization are your application layer.",
+   "Anthropic 的训练覆盖广泛有害内容，领域政策和授权属于你的应用层。"
+  ],
+  "chain": [
+   [
+    "You see: a never-allowed action, tenant isolation, a screening service that times out.",
+    "你看到的线索：a never-allowed action 等。"
+   ],
+   [
+    "Claude refused every harmful test prompt, so the team assumes it will also block cross-tenant access. It will not. A normal-looking in-domain request that violates a policy exists in none of the trained layers.",
+    "实施护栏与安全控制"
+   ],
+   [
+    "Anthropic trains against broad harm. Your domain policy and authorization are not in the training.",
+    "Anthropic 训练覆盖广泛有害内容，你的领域政策和授权不在训练里。"
+   ],
+   [
+    "Anthropic trains against broad harm. Your domain policy and authorization are your application layer.",
+    "Anthropic 的训练覆盖广泛有害内容，领域政策和授权属于你的应用层。"
+   ],
+   [
+    "Move: Enforce tenant isolation in the application layer.",
+    "正确做法：Enforce tenant isolation in the application layer."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a building has fire doors and a sprinkler system, so safety does not depend on anyone remembering a rule.",
+   "示意：建筑有防火门和喷淋系统，安全不依赖于某个人记得规则。"
+  ]
+ },
+ "D5.2.a": {
+  "plain": [
+   "Indirect prompt injection comes from retrieved content and tool output. Screen it before it enters context.",
+   "间接提示注入来自检索内容和工具输出，进入上下文之前要筛查。"
+  ],
+  "chain": [
+   [
+    "You see: a hidden instruction in a retrieved page, a private fact stated confidently, padded input.",
+    "你看到的线索：a hidden instruction in a retrieved page 等。"
+   ],
+   [
+    "A RAG agent follows an instruction hidden in a retrieved web page. User-input screening never saw it. Screen retrieved content and tool output before it enters context.",
+    "识别风险、局限与失败模式"
+   ],
+   [
+    "It is the primary attack path for RAG and agents. Screen retrieved content and tool output before they enter context.",
+    "它是 RAG 和 agent 的主要攻击路径，检索内容和工具输出在进入上下文前都要筛查。"
+   ],
+   [
+    "Indirect prompt injection comes from retrieved content and tool output. Screen it before it enters context.",
+    "间接提示注入来自检索内容和工具输出，进入上下文之前要筛查。"
+   ],
+   [
+    "Move: Also screen retrieved content and tool output.",
+    "正确做法：Also screen retrieved content and tool output."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a building has fire doors and a sprinkler system, so safety does not depend on anyone remembering a rule.",
+   "示意：建筑有防火门和喷淋系统，安全不依赖于某个人记得规则。"
+  ]
+ },
+ "D5.3.a": {
+  "plain": [
+   "Reversibility and error cost set the risk tier. Confidence sets volume, not risk.",
+   "可逆性和错误代价决定风险级别，置信度只决定数量。"
+  ],
+  "chain": [
+   [
+    "You see: high confidence but irreversible, a reviewer overwhelmed with volume, a reversible low-cost action.",
+    "你看到的线索：high confidence but irreversible 等。"
+   ],
+   [
+    "A model is 97% confident about a denial of benefits that cannot be reversed. Confidence says how likely it is wrong. It does not say how costly the error is.",
+    "按风险高低路由人工审核"
+   ],
+   [
+    "Reversibility and error cost set the risk tier. Confidence sets volume.",
+    "可逆性和错误代价决定风险级别，置信度只决定数量。"
+   ],
+   [
+    "Reversibility and error cost set the risk tier. Confidence sets volume, not risk.",
+    "可逆性和错误代价决定风险级别，置信度只决定数量。"
+   ],
+   [
+    "Move: Weight stakes: reversibility and cost.",
+    "正确做法：Weight stakes: reversibility and cost."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a building has fire doors and a sprinkler system, so safety does not depend on anyone remembering a rule.",
+   "示意：建筑有防火门和喷淋系统，安全不依赖于某个人记得规则。"
+  ]
+ },
+ "D5.4.a": {
+  "plain": [
+   "Compliance filters routes first. The route is a prerequisite, not proof.",
+   "合规先过滤路线。路线是前提，不是证明。"
+  ],
+  "chain": [
+   [
+    "You see: CUI or FedRAMP, EU residency, HIPAA PHI.",
+    "你看到的线索：CUI or FedRAMP 等。"
+   ],
+   [
+    "A team holds a Claude Enterprise license and says the CUI workload is covered. FedRAMP means only authorized routes qualify, and a license count is not an authorization.",
+    "确保合规：控制、负责人与证据"
+   ],
+   [
+    "Compliance filters routes first. Cost and convenience only decide among what is left.",
+    "合规先过滤路线，成本和便利只在剩下的里面选。"
+   ],
+   [
+    "Compliance filters routes first. The route is a prerequisite, not proof.",
+    "合规先过滤路线。路线是前提，不是证明。"
+   ],
+   [
+    "Move: Use an authorized FedRAMP route.",
+    "正确做法：Use an authorized FedRAMP route."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a building has fire doors and a sprinkler system, so safety does not depend on anyone remembering a rule.",
+   "示意：建筑有防火门和喷淋系统，安全不依赖于某个人记得规则。"
+  ]
+ },
+ "D5.5.a": {
+  "plain": [
+   "Four injection points: corpus, prompt framing, few-shot examples, downstream routing.",
+   "四个注入点：语料、prompt 措辞、示例、下游路由。"
+  ],
+  "chain": [
+   [
+    "You see: the vendor evaluated bias, prompt wording that implies suspicion, a single-region corpus.",
+    "你看到的线索：the vendor evaluated bias 等。"
+   ],
+   [
+    "The vendor ran a bias evaluation, so the team treats fairness as handled. The vendor never saw your corpus, framing, examples or routing, and those create skew you own.",
+    "运用 AI 伦理原则：公平与透明"
+   ],
+   [
+    "Those are four injection points, and you control each one.",
+    "这是四个注入点，每个都在你的控制之下。"
+   ],
+   [
+    "Four injection points: corpus, prompt framing, few-shot examples, downstream routing.",
+    "四个注入点：语料、prompt 措辞、示例、下游路由。"
+   ],
+   [
+    "Move: Instrument and monitor the four injection points.",
+    "正确做法：Instrument and monitor the four injection points."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a building has fire doors and a sprinkler system, so safety does not depend on anyone remembering a rule.",
+   "示意：建筑有防火门和喷淋系统，安全不依赖于某个人记得规则。"
+  ]
+ },
+ "D6.1.a": {
+  "plain": [
+   "Four question categories: must do, must not do, must cost, must prove.",
+   "四类问题：必须做、不能做、成本、必须证明。"
+  ],
+  "chain": [
+   [
+    "You see: a stakeholder who agrees too quickly, words like seamless or just a quick check, a regulated setting.",
+    "你看到的线索：a stakeholder who agrees too quickly 等。"
+   ],
+   [
+    "The architect proposes a design mid-call. The stakeholder agrees, the questions stop, and a hidden constraint surfaces weeks later. Do not propose a solution before all four question categories are asked.",
+    "把需求调研做成结构化的信息获取"
+   ],
+   [
+    "Discovery has three steps: listen, translate, and write each item down before moving on.",
+    "调研分三步：倾听、翻译、在继续之前把每一项写下来。"
+   ],
+   [
+    "Four question categories: must do, must not do, must cost, must prove.",
+    "四类问题：必须做、不能做、成本、必须证明。"
+   ],
+   [
+    "Move: Keep asking until all four categories are covered.",
+    "正确做法：Keep asking until all four categories are covered."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a project sponsor signs off on a plan, a schedule and a service level before work starts, and reviews it at every handover.",
+   "示意：项目发起人在开工前签认计划、进度和服务水平，并在每次交接时复核。"
+  ]
+ },
+ "D6.2.a": {
+  "plain": [
+   "Each trade-off states: what we get, what we give up, the cost of reversing, and compliance effect.",
+   "每个取舍都要说：得到什么、放弃什么、反悔的代价、对合规的影响。"
+  ],
+  "chain": [
+   [
+    "You see: a per-call number, logging cut for speed, a single route versus multi-platform.",
+    "你看到的线索：a per-call number 等。"
+   ],
+   [
+    "A readout answers the question asked: per-call cost. Nobody converted it to monthly cost at production scale, and nobody explained the cost of reversing the choice. A correct answer is not the same as an informed approval.",
+    "为知情决策说明取舍"
+   ],
+   [
+    "Nobody explained the cost of reversing the choice. A correct answer is not an informed approval.",
+    "也没有人解释反悔的代价。正确回答不等于知情批准。"
+   ],
+   [
+    "Each trade-off states: what we get, what we give up, the cost of reversing, and compliance effect.",
+    "每个取舍都要说：得到什么、放弃什么、反悔的代价、对合规的影响。"
+   ],
+   [
+    "Move: Convert to monthly cost at production scale.",
+    "正确做法：Convert to monthly cost at production scale."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a project sponsor signs off on a plan, a schedule and a service level before work starts, and reviews it at every handover.",
+   "示意：项目发起人在开工前签认计划、进度和服务水平，并在每次交接时复核。"
+  ]
+ },
+ "D6.3.a": {
+  "plain": [
+   "A feedback loop is signals, triage, decide, act, review, built on observability.",
+   "反馈闭环是信号、分诊、决策、行动、复盘，建立在可观测性之上。"
+  ],
+  "chain": [
+   [
+    "You see: a metric declining for weeks with no alert, a one-off event with a known cause, cost over the agreed threshold.",
+    "你看到的线索：a metric declining for weeks with no alert 等。"
+   ],
+   [
+    "An eval score has declined for six weeks. No error-rate alert fired because errors did not change. Strong observability is not a feedback loop until someone owns the trigger.",
+    "建立反馈闭环与 SLA"
+   ],
+   [
+    "A feedback loop is a decision layer on top of observability: signals, triage, decide, act, review.",
+    "反馈闭环是建立在可观测性之上的决策层：信号、分诊、决策、行动、复盘。"
+   ],
+   [
+    "A feedback loop is signals, triage, decide, act, review, built on observability.",
+    "反馈闭环是信号、分诊、决策、行动、复盘，建立在可观测性之上。"
+   ],
+   [
+    "Move: Set a trend trigger with an owner.",
+    "正确做法：Set a trend trigger with an owner."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a project sponsor signs off on a plan, a schedule and a service level before work starts, and reviews it at every handover.",
+   "示意：项目发起人在开工前签认计划、进度和服务水平，并在每次交接时复核。"
+  ]
+ },
+ "D6.4.a": {
+  "plain": [
+   "Completeness test: could a competent architect who was absent safely modify the system?",
+   "完整性测试：一位没参与的合格架构师读完能否安全地修改系统？"
+  ],
+  "chain": [
+   [
+    "You see: a diagram with no rationale, a successor changing a constraint, a compliance reviewer.",
+    "你看到的线索：a diagram with no rationale 等。"
+   ],
+   [
+    "A detailed architecture diagram shows what the system is. A successor changes the context strategy for performance and silently breaks a data-residency constraint, because the diagram never said why.",
+    "为交接与审计撰写文档"
+   ],
+   [
+    "Different readers need different things. A successor needs decisions and the rejected options.",
+    "不同读者需要不同内容。接手人需要决策和被否决的方案。"
+   ],
+   [
+    "Completeness test: could a competent architect who was absent safely modify the system?",
+    "完整性测试：一位没参与的合格架构师读完能否安全地修改系统？"
+   ],
+   [
+    "Move: Add the decision log with rejected options.",
+    "正确做法：Add the decision log with rejected options."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a project sponsor signs off on a plan, a schedule and a service level before work starts, and reviews it at every handover.",
+   "示意：项目发起人在开工前签认计划、进度和服务水平，并在每次交接时复核。"
+  ]
+ },
+ "D6.5.a": {
+  "plain": [
+   "Lifecycle: discovery, design, handoff, monitoring, iteration.",
+   "生命周期：调研、设计、交接、监控、迭代。"
+  ],
+  "chain": [
+   [
+    "You see: an outcome document, technical metrics offered as value, a reuse-potential option.",
+    "你看到的线索：an outcome document 等。"
+   ],
+   [
+    "The outcome document is written from call volume, latency and error rate. Those prove the system ran, not that it changed anything. A CFO needs before and after business metrics backed by an auditable control.",
+    "管理方案生命周期与成果文档"
+   ],
+   [
+    "Five fields are in scope. First, the use case and scope boundary.",
+    "五个字段在范围内。第一，用例与范围边界。"
+   ],
+   [
+    "Lifecycle: discovery, design, handoff, monitoring, iteration.",
+    "生命周期：调研、设计、交接、监控、迭代。"
+   ],
+   [
+    "Move: Use before and after business metrics.",
+    "正确做法：Use before and after business metrics."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a project sponsor signs off on a plan, a schedule and a service level before work starts, and reviews it at every handover.",
+   "示意：项目发起人在开工前签认计划、进度和服务水平，并在每次交接时复核。"
+  ]
+ },
+ "D7.1.a": {
+  "plain": [
+   "Environment is one shared baseline: CLAUDE.md, tools, MCP servers, permissions.",
+   "环境是一份共享基线：CLAUDE.md、工具、MCP 服务器、权限。"
+  ],
+  "chain": [
+   [
+    "You see: a Skill for the whole org, fast rollback required, a program calling a Skill.",
+    "你看到的线索：a Skill for the whole org 等。"
+   ],
+   [
+    "A shared Skill is pushed to every team as a flat package with no version and no rollback. One bad edit reaches everyone, and bad output continues while the team fixes it by hand. Any shared asset needs a version, an owner and a rollback path.",
+    "为团队配置 Claude 工具与环境"
+   ],
+   [
+    "Any shared asset needs a version, an owner, and a rollback path.",
+    "任何共享资产都需要版本、负责人和回滚路径。"
+   ],
+   [
+    "Environment is one shared baseline: CLAUDE.md, tools, MCP servers, permissions.",
+    "环境是一份共享基线：CLAUDE.md、工具、MCP 服务器、权限。"
+   ],
+   [
+    "Move: Use a versioned plugin with rollback.",
+    "正确做法：Use a versioned plugin with rollback."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a shop floor has a shared tool crib with checked-out versions, and a runbook on the wall for the usual breakdowns.",
+   "示意：车间有共享工具房，工具有版本可追溯，墙上有常见故障的运行手册。"
+  ]
+ },
+ "D7.2.a": {
+  "plain": [
+   "Put assistance inside the existing workflow, not in a side chat.",
+   "把辅助放进现有工作流，而不是旁边的聊天窗口。"
+  ],
+  "chain": [
+   [
+    "You see: tests green and review approved, an author who cannot explain an input, a few heavy users and many non-users.",
+    "你看到的线索：tests green and review approved 等。"
+   ],
+   [
+    "Tests are green and review is approved, but the author cannot explain how one input is handled. Pause the merge. The missing control is the checklist's understanding and security dimensions, not a faster model.",
+    "改进开发者工作流"
+   ],
+   [
+    "Pause the merge. A linter or a faster model is not the missing control.",
+    "暂停合并。缺的控制不是 linter，也不是更快的模型。"
+   ],
+   [
+    "Put assistance inside the existing workflow, not in a side chat.",
+    "把辅助放进现有工作流，而不是旁边的聊天窗口。"
+   ],
+   [
+    "Move: Check the understanding and security dimensions.",
+    "正确做法：Check the understanding and security dimensions."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a shop floor has a shared tool crib with checked-out versions, and a runbook on the wall for the usual breakdowns.",
+   "示意：车间有共享工具房，工具有版本可追溯，墙上有常见故障的运行手册。"
+  ]
+ },
+ "D7.3.a": {
+  "plain": [
+   "Translate symptoms into architectural root causes and teach the path.",
+   "把症状翻译成架构层面的根因，并教会团队这条路径。"
+  ],
+  "chain": [
+   [
+    "You see: quality declining with no code change, latency spiking, intermittent tool failures.",
+    "你看到的线索：quality declining with no code change 等。"
+   ],
+   [
+    "Traffic is flat but cost doubled. The first checks are the per-request model tier and the cache-hit rate. Teach the path so the team handles it next time, and do not fight every fire yourself.",
+    "支持调试与运维"
+   ],
+   [
+    "For cost up with flat usage, check the per request model tier and the cache hit rate.",
+    "用量不变成本上升，先查每个请求的模型档位和缓存命中率。"
+   ],
+   [
+    "Translate symptoms into architectural root causes and teach the path.",
+    "把症状翻译成架构层面的根因，并教会团队这条路径。"
+   ],
+   [
+    "Move: Rerun the eval and check drift.",
+    "正确做法：Rerun the eval and check drift."
+   ]
+  ],
+  "analogy": [
+   "Illustrative: a shop floor has a shared tool crib with checked-out versions, and a runbook on the wall for the usual breakdowns.",
+   "示意：车间有共享工具房，工具有版本可追溯，墙上有常见故障的运行手册。"
+  ]
+ }
+}

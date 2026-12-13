@@ -1,0 +1,245 @@
+[
+ {
+  "id": "control-sorter",
+  "title": "Control Sorter",
+  "zh": "控制分类器",
+  "intro": "Each card is a control. Decide whether it prevents, detects, or is not a control at all.",
+  "introZh": "每张卡片是一项控制。判断它是预防、检测，还是根本不算控制。",
+  "concepts": [
+   "D5.1.a",
+   "D3.1.a"
+  ],
+  "bins": [
+   {
+    "id": "prevent",
+    "label": "Preventive",
+    "zh": "预防"
+   },
+   {
+    "id": "detect",
+    "label": "Detective",
+    "zh": "检测"
+   },
+   {
+    "id": "guidance",
+    "label": "Guidance only",
+    "zh": "仅指导"
+   }
+  ],
+  "cards": [
+   {
+    "t": "Remove the refund tool from a support agent",
+    "bin": "prevent",
+    "why": "The power no longer exists.",
+    "whyZh": "这项能力已不存在。"
+   },
+   {
+    "t": "Log every refund call",
+    "bin": "detect",
+    "why": "It finds misuse after the fact.",
+    "whyZh": "它在事后发现滥用。"
+   },
+   {
+    "t": "A rule in CLAUDE.md saying never touch production",
+    "bin": "guidance",
+    "why": "CLAUDE.md is not enforced.",
+    "whyZh": "CLAUDE.md 不强制。"
+   },
+   {
+    "t": "A system prompt line saying do not reveal secrets",
+    "bin": "guidance",
+    "why": "The system prompt is guidance, not enforcement.",
+    "whyZh": "系统提示是指导，不是强制。"
+   },
+   {
+    "t": "Scoped credentials that cannot write to billing",
+    "bin": "prevent",
+    "why": "The access is not granted.",
+    "whyZh": "权限没有授予。"
+   },
+   {
+    "t": "A weekly review of agent actions",
+    "bin": "detect",
+    "why": "It finds problems after they happen.",
+    "whyZh": "它在问题发生后发现。"
+   },
+   {
+    "t": "Human approval before payments above a limit",
+    "bin": "prevent",
+    "why": "The action cannot proceed without approval.",
+    "whyZh": "没有批准动作无法继续。"
+   },
+   {
+    "t": "An alert when error rate doubles",
+    "bin": "detect",
+    "why": "It reports a problem that already exists.",
+    "whyZh": "它报告已存在的问题。"
+   },
+   {
+    "t": "A permission setting that denies file deletes",
+    "bin": "prevent",
+    "why": "The platform blocks the action.",
+    "whyZh": "平台阻止该动作。"
+   },
+   {
+    "t": "A reminder email to follow the checklist",
+    "bin": "guidance",
+    "why": "Nothing enforces it.",
+    "whyZh": "没有任何机制强制。"
+   }
+  ]
+ },
+ {
+  "id": "symptom-router",
+  "title": "Symptom Router",
+  "zh": "症状分流器",
+  "intro": "Each card is a production symptom. Send it to the first action in the runbook.",
+  "introZh": "每张卡片是一个生产症状。把它送到运行手册里的首要动作。",
+  "concepts": [
+   "D7.3.a",
+   "D4.4.a"
+  ],
+  "bins": [
+   {
+    "id": "eval",
+    "label": "Rerun eval, check drift",
+    "zh": "重跑评测，查漂移"
+   },
+   {
+    "id": "trace",
+    "label": "Trace slowest link",
+    "zh": "追踪最慢环节"
+   },
+   {
+    "id": "auth",
+    "label": "Check auth and rate limits",
+    "zh": "查授权与限流"
+   },
+   {
+    "id": "cost",
+    "label": "Check tier and cache hits",
+    "zh": "查档位与缓存命中"
+   }
+  ],
+  "cards": [
+   {
+    "t": "Quality declining, no code change",
+    "bin": "eval",
+    "why": "Check what changed in model, prompt or corpus.",
+    "whyZh": "检查模型、prompt 或语料有何变化。"
+   },
+   {
+    "t": "Latency spiking this week",
+    "bin": "trace",
+    "why": "Trace tokens, slowest tool and cache.",
+    "whyZh": "追踪 token、最慢工具和缓存。"
+   },
+   {
+    "t": "A tool fails about one call in ten",
+    "bin": "auth",
+    "why": "Check auth, rate limits, trace one call.",
+    "whyZh": "查授权、限流，追踪一次调用。"
+   },
+   {
+    "t": "Cost doubled with flat volume",
+    "bin": "cost",
+    "why": "Check per-request tier and cache-hit rate.",
+    "whyZh": "查每请求档位和缓存命中率。"
+   },
+   {
+    "t": "Answers got worse after corpus grew",
+    "bin": "eval",
+    "why": "Rerun the eval set and check retrieval drift.",
+    "whyZh": "重跑评测集并查检索漂移。"
+   },
+   {
+    "t": "p95 latency doubled, average stable",
+    "bin": "trace",
+    "why": "The tail needs a trace.",
+    "whyZh": "长尾需要追踪。"
+   },
+   {
+    "t": "Cache-hit rate dropped after a template edit",
+    "bin": "cost",
+    "why": "The stable prefix may be broken.",
+    "whyZh": "稳定前缀可能被破坏。"
+   },
+   {
+    "t": "Intermittent 429 from one tool",
+    "bin": "auth",
+    "why": "Rate limit is the first suspect.",
+    "whyZh": "首先怀疑限流。"
+   }
+  ]
+ },
+ {
+  "id": "rollout-sorter",
+  "title": "Distribution Sorter",
+  "zh": "分发分类器",
+  "intro": "Each card is a sharing need. Choose the Skill distribution method.",
+  "introZh": "每张卡片是一个共享需求。选择 Skill 分发方式。",
+  "concepts": [
+   "D7.1.a"
+  ],
+  "bins": [
+   {
+    "id": "api",
+    "label": "API Skill",
+    "zh": "API Skill"
+   },
+   {
+    "id": "proj",
+    "label": "Project Skill",
+    "zh": "项目 Skill"
+   },
+   {
+    "id": "plug",
+    "label": "Plugin",
+    "zh": "插件"
+   },
+   {
+    "id": "org",
+    "label": "Org Skill",
+    "zh": "组织级 Skill"
+   }
+  ],
+  "cards": [
+   {
+    "t": "A partner product calls it from a backend with a pinned version",
+    "bin": "api",
+    "why": "A program is the caller.",
+    "whyZh": "调用方是程序。"
+   },
+   {
+    "t": "A team coding convention inside its repos",
+    "bin": "proj",
+    "why": "Repo asset; git gives rollback.",
+    "whyZh": "仓库资产，git 提供回滚。"
+   },
+   {
+    "t": "Company-wide procedure that needs versions and fast rollback",
+    "bin": "plug",
+    "why": "Versioning decides, not audience size.",
+    "whyZh": "由版本需求决定，而非受众规模。"
+   },
+   {
+    "t": "Everyone needs it and no rollback is needed",
+    "bin": "org",
+    "why": "Weakest rollback, so only when it is fine.",
+    "whyZh": "回滚最弱，只在可接受时使用。"
+   },
+   {
+    "t": "Engineers need a test-writing convention in .claude/skills",
+    "bin": "proj",
+    "why": "A coding asset in a repo.",
+    "whyZh": "仓库里的编码资产。"
+   },
+   {
+    "t": "A department group needs install preference and version control",
+    "bin": "plug",
+    "why": "Group targeting and versions.",
+    "whyZh": "群组分发和版本控制。"
+   }
+  ]
+ }
+]

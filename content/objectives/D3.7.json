@@ -1,0 +1,318 @@
+{
+ "id": "D3.7",
+ "domain": "D3",
+ "title": "Evaluate Connection Protocols: MCP, API or CLI, Agent-to-Agent",
+ "zh": "评估连接协议：MCP、API/CLI、agent 间协作",
+ "guide": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent).",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "An enterprise runs three Claude clients that all need the same read-only access to the HR policy service. Separately, a nightly batch job needs one summarization call per record. One protocol does not fit both.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Pick the mechanism by who needs it",
+   "body": [
+    "**MCP** connects: use it when the same tool set must serve multiple Claude clients. With only one client, MCP adds a protocol hop and a server to build and secure for no payoff, and it makes tool debugging harder. MCP tools are still invoked via tool use, so MCP and tool use are different layers, not alternatives.",
+    "**Direct API or SDK** for a single request and response. The SDK is the default for embedding. The **Agent SDK** runs a managed multi-turn agent loop inside your product, and you lose per-turn control. **Agent-to-agent** delegation fits a peer agent with its own goals and reasoning. Reading data needs one tool, not another agent."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "The shortcut and the layers",
+   "body": [
+    "Shortcut: single request and response means API or SDK. Tools shared across clients means MCP. A multi-turn agent inside a product means the Agent SDK.",
+    "Keep three independent layers: **entry point** (Claude.ai, Claude Code, Cowork, Chrome, Excel, your own app), **build-time interface** (API, SDK, MCP, Agent SDK) and **delivery route** (Anthropic 1P, Bedrock, Vertex, Foundry). Selection order is entry point, then interface, then route, and governance constraints exclude options before cost or convenience.",
+    "The model only requests a tool call. The runtime executes it. That is why hooks and permissions live in the runtime. For one-off batch work with no interactivity, the Message Batches API or direct calls are enough."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S6, the HR policy service is exposed through one read-only MCP server that three clients share. The nightly batch job calls the Claude API directly, or uses the Message Batches API, without MCP and without agent-to-agent delegation."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Multiple-response items often split one stem into two sub-scenarios. Solve each on its own rule. Wrong options are a custom integration per client, agent-to-agent delegation for a plain call, and pasting policy documents into every system prompt."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Tools shared across multiple clients: MCP. One client: a direct tool, not MCP.",
+   "zh": "工具要被多个客户端共享：用 MCP。只有一个客户端：直接工具。"
+  },
+  {
+   "en": "A single request and response: API or SDK.",
+   "zh": "单次请求和响应：API 或 SDK。"
+  },
+  {
+   "en": "A multi-turn agent loop inside your product: Agent SDK.",
+   "zh": "产品内的多轮 agent 循环：Agent SDK。"
+  },
+  {
+   "en": "Agent-to-agent is for a peer with its own goals. Reading data needs one tool, not another agent.",
+   "zh": "agent 间协作用于有自己目标的对等 agent，读数据只需要一个工具。"
+  },
+  {
+   "en": "Choose entry point, then interface, then route. Governance excludes before cost.",
+   "zh": "先选入口，再选接口，再选路线。治理先于成本筛选。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Build a custom integration per client.",
+   "move": "Expose the shared service once through MCP.",
+   "why": "Three integrations to maintain.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Add MCP for a single internal app.",
+   "move": "Use a direct tool call.",
+   "why": "An extra hop and a server to secure for no payoff.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Wrap a summarization batch in agent-to-agent delegation.",
+   "move": "Call the API or Batches API directly.",
+   "why": "No peer agent is needed.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Paste the HR policy into every client prompt.",
+   "move": "Use one governed connection.",
+   "why": "It duplicates and drifts.",
+   "mis": "M2"
+  }
+ ],
+ "cues": [
+  "several Claude clients need the same tool",
+  "a single internal app",
+  "a nightly batch job",
+  "delegation to a peer agent",
+  "select two items in a multiple-response stem"
+ ],
+ "scene": {
+  "title": "Two sub-scenarios, two rules",
+  "nodes": [
+   {
+    "id": "hr",
+    "x": 110,
+    "y": 100,
+    "w": 190,
+    "label": "HR policy service",
+    "sub": "read-only",
+    "kind": "store"
+   },
+   {
+    "id": "mcp",
+    "x": 390,
+    "y": 100,
+    "w": 200,
+    "label": "MCP server",
+    "sub": "one connection",
+    "kind": "gate"
+   },
+   {
+    "id": "c1",
+    "x": 700,
+    "y": 40,
+    "w": 200,
+    "label": "Web app",
+    "sub": "client",
+    "kind": "user"
+   },
+   {
+    "id": "c2",
+    "x": 700,
+    "y": 150,
+    "w": 200,
+    "label": "Claude Code",
+    "sub": "client",
+    "kind": "user"
+   },
+   {
+    "id": "c3",
+    "x": 700,
+    "y": 260,
+    "w": 200,
+    "label": "Desktop assistant",
+    "sub": "client",
+    "kind": "user"
+   },
+   {
+    "id": "job",
+    "x": 124,
+    "y": 330,
+    "w": 220,
+    "label": "Nightly batch job",
+    "sub": "one call per record",
+    "kind": "box"
+   },
+   {
+    "id": "api",
+    "x": 440,
+    "y": 330,
+    "w": 230,
+    "label": "API or Batches API",
+    "sub": "direct, no MCP",
+    "kind": "tool"
+   },
+   {
+    "id": "a2a",
+    "x": 440,
+    "y": 470,
+    "w": 240,
+    "label": "Agent-to-agent",
+    "sub": "not needed",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "hr",
+    "to": "mcp"
+   },
+   {
+    "id": "e2",
+    "from": "mcp",
+    "to": "c1"
+   },
+   {
+    "id": "e3",
+    "from": "mcp",
+    "to": "c2"
+   },
+   {
+    "id": "e4",
+    "from": "mcp",
+    "to": "c3"
+   },
+   {
+    "id": "e5",
+    "from": "job",
+    "to": "api"
+   },
+   {
+    "id": "e6",
+    "from": "job",
+    "to": "a2a",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "hr",
+     "mcp",
+     "e1"
+    ],
+    "hi": [
+     "mcp"
+    ],
+    "caption": "Shared service"
+   },
+   {
+    "line": 2,
+    "show": [
+     "c1",
+     "c2",
+     "c3",
+     "e2",
+     "e3",
+     "e4"
+    ],
+    "ok": [
+     "mcp"
+    ],
+    "caption": "Three clients, one MCP"
+   },
+   {
+    "line": 4,
+    "show": [
+     "job",
+     "api",
+     "e5"
+    ],
+    "ok": [
+     "api"
+    ],
+    "caption": "Batch: call the API"
+   },
+   {
+    "line": 5,
+    "show": [
+     "a2a",
+     "e6"
+    ],
+    "bad": [
+     "a2a"
+    ],
+    "caption": "No peer agent"
+   }
+  ]
+ },
+ "narration": [
+  "An enterprise runs three Claude clients: a web app, Claude Code, and a desktop assistant.",
+  "All three need the same read-only access to the HR policy service.",
+  "Tools shared across clients is the signal for MCP. Expose the service once.",
+  "Separately, a nightly batch job needs one summarization call per record.",
+  "That is a single request and response. Call the Claude API directly, or use the Message Batches API.",
+  "MCP would add a hop and a server to secure for no payoff.",
+  "Agent-to-agent is for a peer agent with its own goals. A batch summary is not that.",
+  "Multiple-response items often split one stem into two sub-scenarios. Solve each on its own rule."
+ ],
+ "narrationZh": [
+  "企业有三个 Claude 客户端：网页应用、Claude Code 和桌面助手。",
+  "三者都需要对 HR 政策服务的同样只读访问。",
+  "工具被多个客户端共享就是 MCP 的信号，把服务暴露一次。",
+  "另外，夜间批处理每条记录需要一次摘要调用。",
+  "这是单次请求和响应，直接调用 Claude API，或使用 Message Batches API。",
+  "MCP 会多一跳、多一个要保护的服务，却没有收益。",
+  "agent 间协作用于有自己目标的对等 agent，批量摘要不是。",
+  "多选题常把一个题干拆成两个子场景，各用各的规则解决。"
+ ],
+ "cards": [
+  {
+   "q": "When MCP?",
+   "a": "When the same tool set must serve multiple Claude clients.",
+   "zh": "同一组工具要服务多个客户端。"
+  },
+  {
+   "q": "Why not MCP for one client?",
+   "a": "An extra protocol hop and a server to build and secure for no payoff.",
+   "zh": "多一跳、多一个服务，没有收益。"
+  },
+  {
+   "q": "When the Agent SDK?",
+   "a": "Running a managed multi-turn agent loop inside your product. Not for single request and response.",
+   "zh": "产品内的多轮 agent 循环。"
+  },
+  {
+   "q": "When agent-to-agent?",
+   "a": "Delegating to a peer agent with its own goals and reasoning. Reading data needs one tool.",
+   "zh": "对等 agent 有自己的目标和推理。"
+  },
+  {
+   "q": "Three independent layers?",
+   "a": "Entry point, build-time interface, delivery route.",
+   "zh": "入口、构建时接口、交付路线。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D3.1",
+  "D3.2",
+  "D7.1",
+  "D5.4"
+ ]
+}

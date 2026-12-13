@@ -1,0 +1,318 @@
+{
+ "id": "D4.3",
+ "domain": "D4",
+ "title": "Design A/B and Shadow Experiments",
+ "zh": "设计 A/B 与影子实验",
+ "guide": "Design A/B and shadow-testing experiments and interpret results.",
+ "level": "untested",
+ "minutes": 50,
+ "hook": "A variant lifts overall accuracy from 91% to 93%. A key segment drops from 85% to 70%. The overall number says ship. The segment guardrail says no.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Set everything before the run",
+   "body": [
+    "An experiment needs a **falsifiable hypothesis**: treatment, one primary metric, a minimum effect, and guardrail metrics. Assignment is randomized and consistent per user or session. **Choosing a metric after seeing the data is outcome-shopping.**",
+    "Sample size depends on baseline, minimum detectable effect, power and significance. LLM variance means larger samples. The course example: detecting 70% to 75% at 80% power and 5% significance needs about 1,500 per arm."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Two axes, then read the result",
+   "body": [
+    "Keep two axes separate. **Effect size** is how large the difference in the measured metric is. **Confidence** is the cost of being wrong: consequence and reversibility, driven by risk and independent of effect size. Sample size rises with confidence and falls with effect size; halving the effect roughly quadruples the sample.",
+    "Examples: a minor change to a medical intake summarizer is small effect and high confidence, so the largest and slowest sample. A big, reversible cost change from Sonnet to Haiku on a formatting task is large effect and moderate confidence. A new routing category taking 30% of traffic is large effect and high confidence because of blast radius.",
+    "**Statistically significant is not practically significant.** Confirm the gain is worth the maintenance and that no guardrail (cost, p95) got worse. Register segment-level guardrails before the run. **Shadow testing** mirrors live traffic to the new version, serves users only the current version, and scores the shadow output offline. It fits when a single bad output is unacceptable or traffic is too low. You lose real user signal and depend on a rubric or gold answers."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S2, a new claims prompt cannot risk a bad live output on regulated cases, so it runs as a shadow test against gold answers. In S4, a low-risk reply wording change runs as a live A/B with a pre-registered primary metric and a cost guardrail."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The traps: a few dozen sessions per arm with a few points of gain and an uncontrolled input mix, which is noise; a metric picked after the data; and an overall win with a segment loss. A guardrail failure means do not ship."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Fix hypothesis, one primary metric, minimum effect and guardrails before the run.",
+   "zh": "运行前确定假设、单一主指标、最小效应和护栏指标。"
+  },
+  {
+   "en": "Effect size and confidence are separate axes. Confidence is set by consequence and reversibility.",
+   "zh": "效应大小和置信度是两个轴，置信度由后果和可逆性决定。"
+  },
+  {
+   "en": "Sample size rises with confidence and falls with effect size. Halving the effect roughly quadruples the sample.",
+   "zh": "样本量随置信度升高、随效应变大而下降，效应减半，样本约变四倍。"
+  },
+  {
+   "en": "Significant is not practically significant. Check guardrails: cost, p95, segments.",
+   "zh": "统计显著不等于实际显著，要检查护栏：成本、p95、细分。"
+  },
+  {
+   "en": "Shadow testing fits when one bad output is unacceptable or traffic is low. You lose user signal.",
+   "zh": "一个坏输出都不能接受或流量很低时用影子测试，代价是失去真实用户信号。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Ship because overall accuracy rose 91% to 93%.",
+   "move": "Check the registered segment guardrail first.",
+   "why": "A key segment fell 85% to 70%.",
+   "mis": "M11"
+  },
+  {
+   "trap": "Pick the primary metric after seeing results.",
+   "move": "Fix it before the run.",
+   "why": "It is outcome-shopping."
+  },
+  {
+   "trap": "Declare a win from a few dozen sessions per arm.",
+   "move": "Size the test for the effect and power.",
+   "why": "That is noise.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Run a live A/B on a regulated high-risk change.",
+   "move": "Use shadow testing against gold answers.",
+   "why": "A single bad output is unacceptable.",
+   "mis": "M3"
+  }
+ ],
+ "cues": [
+  "overall up and a segment down",
+  "a few dozen sessions per arm",
+  "a metric chosen after the fact",
+  "a regulated change",
+  "cost saving with quality guardrails"
+ ],
+ "scene": {
+  "title": "Read the result against the guardrail",
+  "nodes": [
+   {
+    "id": "hyp",
+    "x": 125,
+    "y": 110,
+    "w": 220,
+    "label": "Hypothesis",
+    "sub": "metric, effect, guardrails",
+    "kind": "gate"
+   },
+   {
+    "id": "arm",
+    "x": 400,
+    "y": 110,
+    "w": 200,
+    "label": "Randomized arms",
+    "sub": "per user or session",
+    "kind": "tool"
+   },
+   {
+    "id": "over",
+    "x": 680,
+    "y": 110,
+    "w": 200,
+    "label": "Overall 91 to 93",
+    "sub": "looks like a win",
+    "kind": "box"
+   },
+   {
+    "id": "seg",
+    "x": 680,
+    "y": 290,
+    "w": 230,
+    "label": "Key segment 85 to 70",
+    "sub": "guardrail failed",
+    "kind": "alert"
+   },
+   {
+    "id": "dec",
+    "x": 400,
+    "y": 290,
+    "w": 190,
+    "label": "Decision",
+    "sub": "do not ship",
+    "kind": "gate"
+   },
+   {
+    "id": "sh",
+    "x": 130,
+    "y": 290,
+    "w": 210,
+    "label": "Shadow test",
+    "sub": "mirror, score offline",
+    "kind": "model"
+   },
+   {
+    "id": "lose",
+    "x": 139,
+    "y": 450,
+    "w": 250,
+    "label": "Loses real user signal",
+    "sub": "needs gold answers",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "hyp",
+    "to": "arm"
+   },
+   {
+    "id": "e2",
+    "from": "arm",
+    "to": "over"
+   },
+   {
+    "id": "e3",
+    "from": "arm",
+    "to": "seg"
+   },
+   {
+    "id": "e4",
+    "from": "seg",
+    "to": "dec"
+   },
+   {
+    "id": "e5",
+    "from": "over",
+    "to": "dec",
+    "dashed": true
+   },
+   {
+    "id": "e6",
+    "from": "sh",
+    "to": "lose"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "hyp",
+     "arm",
+     "e1"
+    ],
+    "hi": [
+     "hyp"
+    ],
+    "caption": "Set it all before the run"
+   },
+   {
+    "line": 3,
+    "show": [
+     "over",
+     "e2"
+    ],
+    "hi": [
+     "over"
+    ],
+    "caption": "Overall up"
+   },
+   {
+    "line": 4,
+    "show": [
+     "seg",
+     "e3"
+    ],
+    "bad": [
+     "seg"
+    ],
+    "caption": "Segment down"
+   },
+   {
+    "line": 5,
+    "show": [
+     "dec",
+     "e4",
+     "e5"
+    ],
+    "bad": [
+     "dec"
+    ],
+    "caption": "Guardrail failure"
+   },
+   {
+    "line": 7,
+    "show": [
+     "sh",
+     "lose",
+     "e6"
+    ],
+    "hi": [
+     "sh"
+    ],
+    "caption": "Shadow for high risk"
+   }
+  ]
+ },
+ "narration": [
+  "A variant lifts overall accuracy from ninety one to ninety three percent.",
+  "A key segment drops from eighty five to seventy.",
+  "Set the hypothesis, one primary metric, the minimum effect, and the guardrails before the run.",
+  "Register segment guardrails in advance. Choosing a metric after the data is outcome-shopping.",
+  "Here the guardrail fails, so do not ship. Statistically significant is not enough.",
+  "Keep effect size and confidence apart. Confidence is the cost of being wrong.",
+  "Halving the effect roughly quadruples the sample you need.",
+  "For a regulated change, mirror traffic as a shadow test and score it offline.",
+  "You lose real user signal and depend on gold answers or a rubric."
+ ],
+ "narrationZh": [
+  "一个变体把总体准确率从 91% 提高到 93%。",
+  "一个关键细分从 85% 降到 70%。",
+  "运行前定好假设、单一主指标、最小效应和护栏。",
+  "提前登记细分护栏，看了数据再选指标是挑结果。",
+  "这里护栏失败，所以不能上线。统计显著还不够。",
+  "把效应大小和置信度分开。置信度是出错的代价。",
+  "效应减半，所需样本大约变成四倍。",
+  "对受监管的变更，镜像流量做影子测试并离线评分。",
+  "代价是失去真实用户信号，要依赖金标答案或评分细则。"
+ ],
+ "cards": [
+  {
+   "q": "What is fixed before a run?",
+   "a": "Hypothesis, one primary metric, minimum effect, guardrail metrics, randomization.",
+   "zh": "假设、主指标、最小效应、护栏、随机化。"
+  },
+  {
+   "q": "Two axes of experiment design?",
+   "a": "Effect size and confidence (consequence and reversibility), independent of each other.",
+   "zh": "效应大小与置信度。"
+  },
+  {
+   "q": "How does sample size move?",
+   "a": "Up with confidence; down with effect size; halving effect roughly quadruples it.",
+   "zh": "随置信度升，随效应降；效应减半约四倍。"
+  },
+  {
+   "q": "Overall up, segment down?",
+   "a": "A guardrail failure; do not ship that change.",
+   "zh": "护栏失败，不上线。"
+  },
+  {
+   "q": "When shadow testing?",
+   "a": "One bad output is unacceptable or traffic is low; you lose real user signal.",
+   "zh": "坏输出不可接受或流量低。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D4.2",
+  "D4.5",
+  "D5.3",
+  "D3.3"
+ ]
+}

@@ -1,0 +1,232 @@
+[
+ {
+  "id": "DET-01",
+  "title": "The support agent that can delete",
+  "zh": "能删除的客服 agent",
+  "domain": "D3",
+  "concepts": [
+   "D3.1.a",
+   "D5.1.a"
+  ],
+  "brief": "Illustrative case. A support agent can read tickets, draft replies, issue refunds and delete accounts. Staff only read and draft.",
+  "briefZh": "示意案例。客服 agent 可以读工单、写回复、退款并删除账户。员工只需要读和写。",
+  "clues": [
+   {
+    "t": "Role needs only read and draft",
+    "key": true,
+    "why": "Least privilege is the cue.",
+    "whyZh": "最小权限是线索。"
+   },
+   {
+    "t": "Refund and delete tools are loaded",
+    "key": true,
+    "why": "Capability the role never uses.",
+    "whyZh": "角色用不到的能力。"
+   },
+   {
+    "t": "Team asks for audit logging",
+    "key": false,
+    "why": "Logging is detective.",
+    "whyZh": "日志是检测性的。"
+   },
+   {
+    "t": "Dashboards are green",
+    "key": false,
+    "why": "Does not address privilege.",
+    "whyZh": "与权限无关。"
+   }
+  ],
+  "multi": 2,
+  "classify": [
+   {
+    "t": "Capability bloat",
+    "ok": true,
+    "why": "Unused powers are present.",
+    "whyZh": "存在用不到的权力。"
+   },
+   {
+    "t": "Latency problem",
+    "ok": false,
+    "why": "No latency clue.",
+    "whyZh": "没有延迟线索。"
+   },
+   {
+    "t": "Retrieval drift",
+    "ok": false,
+    "why": "No retrieval clue.",
+    "whyZh": "没有检索线索。"
+   }
+  ],
+  "act": [
+   {
+    "t": "Remove the refund and delete tools",
+    "ok": true,
+    "why": "Preventive beats detective.",
+    "whyZh": "预防优于检测。"
+   },
+   {
+    "t": "Log those tools",
+    "ok": false,
+    "why": "Detective only.",
+    "whyZh": "仅检测。"
+   },
+   {
+    "t": "Add a CLAUDE.md rule",
+    "ok": false,
+    "why": "Not enforced.",
+    "whyZh": "不强制。"
+   }
+  ],
+  "lesson": "Removing capability beats logging it and beats confirming it.",
+  "lessonZh": "移除能力优于记录它，也优于确认它。"
+ },
+ {
+  "id": "DET-02",
+  "title": "Spend doubled",
+  "zh": "花费翻倍",
+  "domain": "D7",
+  "concepts": [
+   "D7.3.a",
+   "D4.5.a"
+  ],
+  "brief": "Illustrative case. Monthly cost doubled. Volume is flat. No deploy happened.",
+  "briefZh": "示意案例。月成本翻倍，流量不变，没有部署。",
+  "clues": [
+   {
+    "t": "Volume is flat",
+    "key": true,
+    "why": "Points to per-request cost.",
+    "whyZh": "指向每请求成本。"
+   },
+   {
+    "t": "No deploy",
+    "key": true,
+    "why": "Rules out rollback.",
+    "whyZh": "排除回滚。"
+   },
+   {
+    "t": "Finance wants a bigger budget",
+    "key": false,
+    "why": "Distractor.",
+    "whyZh": "干扰项。"
+   }
+  ],
+  "multi": 2,
+  "classify": [
+   {
+    "t": "Tier escalation or cache degradation",
+    "ok": true,
+    "why": "Per-request cost changed.",
+    "whyZh": "每请求成本变了。"
+   },
+   {
+    "t": "Traffic growth",
+    "ok": false,
+    "why": "Volume is flat.",
+    "whyZh": "流量不变。"
+   },
+   {
+    "t": "Bad deploy",
+    "ok": false,
+    "why": "No deploy.",
+    "whyZh": "没有部署。"
+   }
+  ],
+  "act": [
+   {
+    "t": "Check per-request tier and cache-hit rate",
+    "ok": true,
+    "why": "Runbook first action.",
+    "whyZh": "运行手册首要动作。"
+   },
+   {
+    "t": "Roll back",
+    "ok": false,
+    "why": "Nothing to roll back.",
+    "whyZh": "无可回滚。"
+   },
+   {
+    "t": "Disable caching",
+    "ok": false,
+    "why": "Raises cost.",
+    "whyZh": "会增加成本。"
+   }
+  ],
+  "lesson": "Read the givens as eliminations.",
+  "lessonZh": "把已知条件当作排除项。"
+ },
+ {
+  "id": "DET-03",
+  "title": "Green tests, silent author",
+  "zh": "测试全绿，作者无言",
+  "domain": "D7",
+  "concepts": [
+   "D7.2.a"
+  ],
+  "brief": "Illustrative case. Tests pass and review approves, but the author cannot explain an input.",
+  "briefZh": "示意案例。测试通过、评审批准，但作者无法解释某个输入。",
+  "clues": [
+   {
+    "t": "Author cannot explain behavior",
+    "key": true,
+    "why": "Human understanding is missing.",
+    "whyZh": "缺少人的理解。"
+   },
+   {
+    "t": "Tests are green",
+    "key": false,
+    "why": "Does not prove understanding.",
+    "whyZh": "不能证明理解。"
+   },
+   {
+    "t": "Review approved",
+    "key": false,
+    "why": "Reviewer may share the gap.",
+    "whyZh": "评审者可能有同样的盲区。"
+   }
+  ],
+  "multi": 1,
+  "classify": [
+   {
+    "t": "Missing human-understanding check",
+    "ok": true,
+    "why": "A checklist dimension.",
+    "whyZh": "清单维度。"
+   },
+   {
+    "t": "Model too small",
+    "ok": false,
+    "why": "Not the issue.",
+    "whyZh": "不是问题所在。"
+   },
+   {
+    "t": "Slow CI",
+    "ok": false,
+    "why": "Irrelevant.",
+    "whyZh": "无关。"
+   }
+  ],
+  "act": [
+   {
+    "t": "Pause the merge and add a test for the input",
+    "ok": true,
+    "why": "Understanding first.",
+    "whyZh": "先理解。"
+   },
+   {
+    "t": "Merge and watch",
+    "ok": false,
+    "why": "Risky.",
+    "whyZh": "有风险。"
+   },
+   {
+    "t": "Switch model",
+    "ok": false,
+    "why": "Not a model issue.",
+    "whyZh": "不是模型问题。"
+   }
+  ],
+  "lesson": "Green tests do not prove understanding.",
+  "lessonZh": "测试全绿不能证明理解。"
+ }
+]

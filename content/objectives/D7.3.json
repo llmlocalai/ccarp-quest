@@ -1,0 +1,358 @@
+{
+ "id": "D7.3",
+ "domain": "D7",
+ "title": "Support Debugging and Operations",
+ "zh": "支持调试与运维",
+ "guide": "Support debugging and operational support for Claude-based systems.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "Traffic is flat but cost doubled. The first checks are the per-request model tier and the cache-hit rate. Teach the path so the team handles it next time, and do not fight every fire yourself.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Symptom to root cause",
+   "body": [
+    "The architect's job is **translating symptoms into architectural root causes**, and teaching that path so the team handles it next time. Fixing every incident personally is firefighting, not enablement."
+   ],
+   "table": {
+    "head": [
+     "Symptom",
+     "Likely cause",
+     "First action"
+    ],
+    "rows": [
+     [
+      "Quality declining gradually, no code change",
+      "Model or prompt changed, or corpus growth caused retrieval drift",
+      "Rerun the eval set; check what changed in model, prompt, corpus"
+     ],
+     [
+      "Latency spiking",
+      "Context grew, a tool slowed down, or caching stopped hitting",
+      "Trace the slowest link: tokens per request, slowest tool call, cache behavior"
+     ],
+     [
+      "A tool fails intermittently",
+      "Authorization, rate limiting, or an unhandled error path",
+      "Check that tool's auth and rate limits; trace one failed call end to end"
+     ],
+     [
+      "Cost rising with flat usage",
+      "Model tier silently escalated, or caching degraded",
+      "Check per-request tier and cache-hit rate against the budget model"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Runbook and escalation",
+   "body": [
+    "Autonomy is built, not granted: a **runbook** (symptom, cause, action) and an **escalation path** (who owns what, and when it leaves the team). The goal is that the team needs the architect only for genuinely new problems.",
+    "Debugging uses the logged four things (request, response, context, outcome) and one shared trace ID. Read the givens as eliminations: \"no code change\" rules out a rollback, \"flat volume\" points to per-request cost.",
+    "Distractors for a quiet quality decline are raising the model tier, disabling the cache, or rolling back the last deploy. Check model, prompt and retrieval drift first."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S4, dashboards stay green all quarter while answer quality declines, because corpus growth outpaced the index and the runbook has no entry for quality declining with no code change. The architect adds the entry with a first action to rerun the eval set and check retrieval."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The stem gives a symptom and two or three givens. The right answer is the first action from the runbook row that matches. Wrong answers are heavy fixes: a bigger model, a rollback of an unchanged system, or disabling a lever that was working."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Translate symptoms into architectural root causes and teach the path.",
+   "zh": "把症状翻译成架构层面的根因，并教会团队这条路径。"
+  },
+  {
+   "en": "Quality down, no code change: rerun the eval set and check model, prompt and corpus.",
+   "zh": "质量下降且没改代码：重跑评测集，检查模型、prompt、语料。"
+  },
+  {
+   "en": "Latency spike: trace the slowest link: tokens, slowest tool call, cache behavior.",
+   "zh": "延迟飙升：追踪最慢环节：token 数、最慢的工具调用、缓存行为。"
+  },
+  {
+   "en": "Cost up with flat usage: check per-request model tier and cache-hit rate.",
+   "zh": "用量不变成本上升：检查每个请求的模型档位和缓存命中率。"
+  },
+  {
+   "en": "Build autonomy with a runbook and an escalation path.",
+   "zh": "用运行手册和升级路径建立自主能力。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Raise the model tier for a quiet quality decline.",
+   "move": "Rerun the eval and check drift.",
+   "why": "The cause is unknown.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Disable caching to debug cost.",
+   "move": "Check cache-hit rate first.",
+   "why": "Disabling hides the cause.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Roll back an unchanged system.",
+   "move": "Read the givens as eliminations.",
+   "why": "No deploy means no rollback.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Fix every incident personally.",
+   "move": "Leave a runbook and escalation path.",
+   "why": "That is firefighting, not enablement."
+  }
+ ],
+ "cues": [
+  "quality declining with no code change",
+  "latency spiking",
+  "intermittent tool failures",
+  "cost doubled, volume flat",
+  "a runbook with no entry"
+ ],
+ "scene": {
+  "title": "Runbook: symptom to first action",
+  "nodes": [
+   {
+    "id": "s1",
+    "x": 124,
+    "y": 60,
+    "w": 220,
+    "label": "Quality down, no code change",
+    "sub": "",
+    "kind": "alert"
+   },
+   {
+    "id": "a1",
+    "x": 460,
+    "y": 60,
+    "w": 330,
+    "label": "Rerun eval; check model, prompt, corpus",
+    "sub": "",
+    "kind": "tool"
+   },
+   {
+    "id": "s2",
+    "x": 124,
+    "y": 170,
+    "w": 220,
+    "label": "Latency spiking",
+    "sub": "",
+    "kind": "alert"
+   },
+   {
+    "id": "a2",
+    "x": 460,
+    "y": 170,
+    "w": 330,
+    "label": "Trace slowest link: tokens, tool, cache",
+    "sub": "",
+    "kind": "tool"
+   },
+   {
+    "id": "s3",
+    "x": 124,
+    "y": 280,
+    "w": 220,
+    "label": "Tool fails intermittently",
+    "sub": "",
+    "kind": "alert"
+   },
+   {
+    "id": "a3",
+    "x": 460,
+    "y": 280,
+    "w": 330,
+    "label": "Check auth, rate limits; trace one call",
+    "sub": "",
+    "kind": "tool"
+   },
+   {
+    "id": "s4",
+    "x": 124,
+    "y": 390,
+    "w": 220,
+    "label": "Cost up, flat usage",
+    "sub": "",
+    "kind": "alert"
+   },
+   {
+    "id": "a4",
+    "x": 460,
+    "y": 390,
+    "w": 330,
+    "label": "Check tier and cache-hit rate",
+    "sub": "",
+    "kind": "tool"
+   },
+   {
+    "id": "esc",
+    "x": 560,
+    "y": 490,
+    "w": 320,
+    "label": "Escalation path: who owns what",
+    "sub": "",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "s1",
+    "to": "a1"
+   },
+   {
+    "id": "e2",
+    "from": "s2",
+    "to": "a2"
+   },
+   {
+    "id": "e3",
+    "from": "s3",
+    "to": "a3"
+   },
+   {
+    "id": "e4",
+    "from": "s4",
+    "to": "a4"
+   },
+   {
+    "id": "e5",
+    "from": "a4",
+    "to": "esc",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "s1",
+     "a1",
+     "e1"
+    ],
+    "hi": [
+     "s1"
+    ],
+    "caption": "Quality down"
+   },
+   {
+    "line": 2,
+    "show": [
+     "s2",
+     "a2",
+     "e2"
+    ],
+    "hi": [
+     "s2"
+    ],
+    "caption": "Latency up"
+   },
+   {
+    "line": 3,
+    "show": [
+     "s3",
+     "a3",
+     "e3"
+    ],
+    "hi": [
+     "s3"
+    ],
+    "caption": "Intermittent tool failure"
+   },
+   {
+    "line": 4,
+    "show": [
+     "s4",
+     "a4",
+     "e4"
+    ],
+    "hi": [
+     "s4"
+    ],
+    "caption": "Cost up, usage flat"
+   },
+   {
+    "line": 6,
+    "show": [
+     "esc",
+     "e5"
+    ],
+    "ok": [
+     "esc"
+    ],
+    "caption": "Escalation path"
+   }
+  ]
+ },
+ "narration": [
+  "Traffic is flat, but cost doubled.",
+  "The architect translates symptoms into architectural root causes, and teaches the path.",
+  "For cost up with flat usage, check the per request model tier and the cache hit rate.",
+  "For quality declining with no code change, rerun the eval set and check model, prompt, and corpus.",
+  "For a latency spike, trace the slowest link: tokens per request, the slowest tool, and cache behavior.",
+  "For an intermittent tool failure, check its auth and rate limits, and trace one failed call.",
+  "Raising the tier or disabling the cache are heavy distractors.",
+  "Build autonomy with a runbook and an escalation path."
+ ],
+ "narrationZh": [
+  "流量没变，成本却翻了一倍。",
+  "架构师把症状翻译成架构层面的根因，并教会团队这条路径。",
+  "用量不变成本上升，先查每个请求的模型档位和缓存命中率。",
+  "质量下降且没改代码，重跑评测集并检查模型、prompt 和语料。",
+  "延迟飙升就追踪最慢环节：每请求 token、最慢的工具、缓存行为。",
+  "工具间歇失败，检查它的授权和限流，并追踪一次失败调用。",
+  "提高档位或关闭缓存是笨重的干扰项。",
+  "用运行手册和升级路径建立自主能力。"
+ ],
+ "cards": [
+  {
+   "q": "Cost up, usage flat: first checks?",
+   "a": "Per-request model tier and cache-hit rate against the budget model.",
+   "zh": "模型档位和缓存命中率。"
+  },
+  {
+   "q": "Quality down with no code change: first action?",
+   "a": "Rerun the eval set; check what changed in model, prompt and corpus.",
+   "zh": "重跑评测集。"
+  },
+  {
+   "q": "Latency spike: first action?",
+   "a": "Trace the slowest link: tokens, slowest tool call, cache.",
+   "zh": "追踪最慢环节。"
+  },
+  {
+   "q": "Intermittent tool failure?",
+   "a": "Check auth and rate limits; trace one failed call end to end.",
+   "zh": "查授权和限流。"
+  },
+  {
+   "q": "How is autonomy built?",
+   "a": "A runbook (symptom, cause, action) and an escalation path.",
+   "zh": "运行手册与升级路径。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D4.4",
+  "D3.4",
+  "D4.6",
+  "D7.2"
+ ]
+}

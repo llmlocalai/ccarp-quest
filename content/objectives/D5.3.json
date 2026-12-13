@@ -1,0 +1,315 @@
+{
+ "id": "D5.3",
+ "domain": "D5",
+ "title": "Route Human Review by Stakes",
+ "zh": "按风险高低路由人工审核",
+ "guide": "Design human-in-the-loop (HITL) workflows and escalation paths.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "A model is 97% confident about a denial of benefits that cannot be reversed. Confidence says how likely it is wrong. It does not say how costly the error is.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Reviewer attention is a fixed budget",
+   "body": [
+    "Treat reviewer attention as a fixed budget. **Reversibility and error cost set the risk tier. Confidence estimates how likely an output is wrong, so it sets volume, not risk,** and it is only useful when calibrated.",
+    "Rule: low confidence and irreversible or high-cost goes to a human. When signals conflict, weight cost and reversibility more heavily. **Route by risk, not by volume.**"
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Placement and the reviewer interface",
+   "body": [
+    "**Pre-action approval** means nothing irreversible happens unreviewed. It costs latency, depends on reviewer availability and does not scale, so it fits high-risk, irreversible actions such as a low-confidence denial. **Post-action audit** gives high throughput and fits reversible, lower-cost actions, at the cost that the error already happened. **Sampled review** monitors quality without slowing the flow but lets individual bad cases slip through.",
+    "The reviewer interface decides whether review is real: show the input, the model output and the specific reason it was flagged. Two independent failures disable review: too much volume (consent fatigue, rubber-stamping) and missing context. Anthropic's agentic research leans toward fewer step-by-step approvals and review at higher-value checkpoints such as plan review and exceptions, which is why Claude Code has plan-level approval.",
+    "An escalation path names who decides, by when, and what happens if nobody answers: fail closed for irreversible actions."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S1 decides benefit eligibility. An approval is reversible and goes to post-action audit with sampling. A low-confidence denial is high-cost and hard to reverse, so it goes to pre-action approval with the input, the output and the flag reason on screen."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The trap is routing by confidence alone: high-confidence but irreversible and costly still needs weight on stakes. Another trap is sending everything to review, which causes rubber-stamping."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Reversibility and error cost set the risk tier. Confidence sets volume, not risk.",
+   "zh": "可逆性和错误代价决定风险级别，置信度只决定数量。"
+  },
+  {
+   "en": "Low confidence and irreversible or high-cost goes to a human. If signals conflict, weight cost and reversibility.",
+   "zh": "低置信度且不可逆或高成本，交给人；信号冲突时，更看重成本和可逆性。"
+  },
+  {
+   "en": "Pre-action approval for irreversible, post-action audit for reversible, sampled review for system monitoring.",
+   "zh": "不可逆用事前批准，可逆用事后审计，系统监控用抽样审核。"
+  },
+  {
+   "en": "The reviewer must see the input, the output, and why it was flagged.",
+   "zh": "审核者要能看到输入、输出和被标记的具体原因。"
+  },
+  {
+   "en": "Too much volume and missing context both disable review.",
+   "zh": "量太大和缺上下文都会让审核失效。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Route by model confidence alone.",
+   "move": "Weight stakes: reversibility and cost.",
+   "why": "Confidence sets volume, not risk.",
+   "mis": "M12"
+  },
+  {
+   "trap": "Send every output to a human.",
+   "move": "Route by risk tier.",
+   "why": "Volume breeds rubber-stamping."
+  },
+  {
+   "trap": "Show reviewers only the output.",
+   "move": "Show input, output and flag reason.",
+   "why": "Missing context disables review."
+  },
+  {
+   "trap": "Use post-action audit for an irreversible denial.",
+   "move": "Use pre-action approval.",
+   "why": "The error already happened.",
+   "mis": "M3"
+  }
+ ],
+ "cues": [
+  "high confidence but irreversible",
+  "a reviewer overwhelmed with volume",
+  "a reversible low-cost action",
+  "a reviewer who sees only the output",
+  "plan-level approval"
+ ],
+ "scene": {
+  "title": "Route by stakes",
+  "nodes": [
+   {
+    "id": "out",
+    "x": 104,
+    "y": 120,
+    "w": 180,
+    "label": "Model output",
+    "sub": "confidence 97%",
+    "kind": "model"
+   },
+   {
+    "id": "rev",
+    "x": 360,
+    "y": 40,
+    "w": 230,
+    "label": "Reversible, low cost?",
+    "sub": "",
+    "kind": "gate"
+   },
+   {
+    "id": "post",
+    "x": 650,
+    "y": 40,
+    "w": 230,
+    "label": "Post-action audit",
+    "sub": "high throughput",
+    "kind": "store"
+   },
+   {
+    "id": "irr",
+    "x": 360,
+    "y": 220,
+    "w": 250,
+    "label": "Irreversible, high cost?",
+    "sub": "",
+    "kind": "gate"
+   },
+   {
+    "id": "pre",
+    "x": 650,
+    "y": 220,
+    "w": 250,
+    "label": "Pre-action approval",
+    "sub": "before it happens",
+    "kind": "user"
+   },
+   {
+    "id": "smp",
+    "x": 650,
+    "y": 390,
+    "w": 250,
+    "label": "Sampled review",
+    "sub": "system monitoring",
+    "kind": "tool"
+   },
+   {
+    "id": "ui",
+    "x": 360,
+    "y": 400,
+    "w": 270,
+    "label": "Reviewer sees",
+    "sub": "input, output, flag reason",
+    "kind": "box"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "out",
+    "to": "rev"
+   },
+   {
+    "id": "e2",
+    "from": "rev",
+    "to": "post"
+   },
+   {
+    "id": "e3",
+    "from": "out",
+    "to": "irr"
+   },
+   {
+    "id": "e4",
+    "from": "irr",
+    "to": "pre"
+   },
+   {
+    "id": "e5",
+    "from": "out",
+    "to": "smp",
+    "dashed": true
+   },
+   {
+    "id": "e6",
+    "from": "pre",
+    "to": "ui"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "out"
+    ],
+    "hi": [
+     "out"
+    ],
+    "caption": "97% confident"
+   },
+   {
+    "line": 3,
+    "show": [
+     "rev",
+     "e1",
+     "post",
+     "e2"
+    ],
+    "ok": [
+     "post"
+    ],
+    "caption": "Reversible: audit after"
+   },
+   {
+    "line": 4,
+    "show": [
+     "irr",
+     "e3",
+     "pre",
+     "e4"
+    ],
+    "ok": [
+     "pre"
+    ],
+    "caption": "Irreversible: approve first"
+   },
+   {
+    "line": 5,
+    "show": [
+     "smp",
+     "e5"
+    ],
+    "hi": [
+     "smp"
+    ],
+    "caption": "Sample to monitor"
+   },
+   {
+    "line": 6,
+    "show": [
+     "ui",
+     "e6"
+    ],
+    "ok": [
+     "ui"
+    ],
+    "caption": "Give the reviewer context"
+   }
+  ]
+ },
+ "narration": [
+  "A model is ninety seven percent confident about a denial that cannot be reversed.",
+  "Confidence says how likely the output is wrong. It does not say how costly the error is.",
+  "Reversibility and error cost set the risk tier. Confidence sets volume.",
+  "Irreversible and high cost needs pre action approval, even at high confidence.",
+  "Reversible and low cost can use post action audit for throughput.",
+  "Sampled review monitors the whole system without slowing the flow.",
+  "Show reviewers the input, the output, and the reason it was flagged.",
+  "Too much volume and missing context both turn review into rubber stamping."
+ ],
+ "narrationZh": [
+  "模型对一个无法撤销的拒绝决定有 97% 的置信度。",
+  "置信度说的是输出出错的可能性，不是出错的代价。",
+  "可逆性和错误代价决定风险级别，置信度只决定数量。",
+  "不可逆且高成本的，即使置信度高，也要事前批准。",
+  "可逆且低成本的可以用事后审计来保证吞吐。",
+  "抽样审核在不拖慢流程的前提下监控整个系统。",
+  "给审核者看输入、输出和被标记的原因。",
+  "量太大和缺上下文都会让审核变成走过场。"
+ ],
+ "cards": [
+  {
+   "q": "What sets the risk tier?",
+   "a": "Reversibility and error cost.",
+   "zh": "可逆性与错误代价。"
+  },
+  {
+   "q": "What does confidence set?",
+   "a": "Volume of review, when calibrated; not risk.",
+   "zh": "数量，不是风险。"
+  },
+  {
+   "q": "Pre-action approval fits?",
+   "a": "High-risk, irreversible actions such as a low-confidence denial.",
+   "zh": "高风险、不可逆。"
+  },
+  {
+   "q": "Post-action audit fits?",
+   "a": "Reversible, lower-cost actions; the error already happened.",
+   "zh": "可逆、低成本。"
+  },
+  {
+   "q": "What disables review?",
+   "a": "Too much volume (rubber-stamping) and missing context.",
+   "zh": "量太大、缺上下文。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D5.2",
+  "D4.3",
+  "D6.3",
+  "D5.5"
+ ]
+}

@@ -1,0 +1,3683 @@
+{
+ "tree": {
+  "id": "root",
+  "en": "CCAR-P",
+  "zh": "CCAR-P",
+  "children": [
+   {
+    "id": "D1",
+    "en": "Solution Design & Architecture",
+    "zh": "方案设计与架构",
+    "children": [
+     {
+      "id": "D1.1",
+      "en": "Translate Business Problems into Claude Solutions",
+      "zh": "把业务问题翻译成 Claude 方案",
+      "children": [
+       {
+        "id": "D1.1.a",
+        "en": "Translate Business Problems into Claude Solutions",
+        "zh": "把业务问题翻译成 Claude 方案",
+        "s": "A sponsor says: \"Build us a chatbot that can answer anything about our obligations.\" That sentence is a wish, not a requirement. This mission teaches the four decisions that turn a wish into an architecture, and the order you must take them in.",
+        "sz": "把业务问题翻译成 Claude 方案",
+        "f": [
+         [
+          "Take the four decisions in order: decompose, pick a pattern, pick a reference architecture, then choose touchpoints.",
+          "g"
+         ],
+         [
+          "Turn a wish into requirements with four buckets: must do, must not, must cost, must prove.",
+          "g"
+         ],
+         [
+          "Pin the data boundary and price the failure before choosing anything.",
+          "g"
+         ],
+         [
+          "Say out loud which decision you face. Each decision rewards a different move.",
+          "g"
+         ],
+         [
+          "Check every answer against five decisions: entry point, pattern, decomposition, model and context, human in the loop.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Start building an agent because the request says anything.",
+          "",
+          "Fix the scope first: data, question shapes, failure cost.",
+          ""
+         ],
+         [
+          "Pick the technology first, then look for a problem for it.",
+          "",
+          "Start from the failure mode you are defending against.",
+          ""
+         ],
+         [
+          "Propose the architecture while the sponsor is engaged.",
+          "",
+          "Keep asking the right discovery bucket.",
+          ""
+         ],
+         [
+          "Fix one thing the stem names and ignore the other.",
+          "",
+          "Count the problems in the stem; the right option fixes all of them.",
+          ""
+         ]
+        ],
+        "c": [
+         "sponsor request that says anything or everything",
+         "a first discovery call with time left",
+         "vague words like route, check, chatbot",
+         "asks to build before scope is fixed",
+         "what must be proven to a stakeholder"
+        ],
+        "x": [
+         [
+          "D1.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.3",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D1.2",
+      "en": "Design End-to-End Architectures",
+      "zh": "设计端到端架构",
+      "children": [
+       {
+        "id": "D1.2.a",
+        "en": "Design End-to-End Architectures",
+        "zh": "设计端到端架构",
+        "s": "A retail assistant answers where is my order from a vector index refreshed every six hours. Customers see wrong delivery dates. The model is fine. The architecture is wrong. This mission is about choosing the reference architecture and giving it a feedback loop.",
+        "sz": "设计端到端架构",
+        "f": [
+         [
+          "Match the data shape to the architecture: stable knowledge to retrieval, live state to a tool call.",
+          "g"
+         ],
+         [
+          "Every reference architecture has a typical failure. Name it.",
+          "g"
+         ],
+         [
+          "Combine two architectures only when their failure modes differ, and evaluate each separately.",
+          "g"
+         ],
+         [
+          "Design the feedback loop: log outcomes, label failures, grow the eval set.",
+          "g"
+         ],
+         [
+          "Put a validator or human gate where a wrong output is costly.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Refresh the index every 15 minutes to fix stale order status.",
+          "",
+          "Call the order-management API for live state.",
+          ""
+         ],
+         [
+          "Switch to a stronger embedding model.",
+          "",
+          "Change the architecture, not the index.",
+          ""
+         ],
+         [
+          "Add a similarity threshold that declines low-score answers.",
+          "",
+          "Route live questions to a tool.",
+          ""
+         ],
+         [
+          "Judge a combined system on one overall score.",
+          "",
+          "Give each component its own eval set.",
+          ""
+         ]
+        ],
+        "c": [
+         "order status, inventory, balance, queue",
+         "index refreshed every few hours",
+         "wrong dates or stale numbers",
+         "a system that mixes policy documents and live data"
+        ],
+        "x": [
+         [
+          "D3.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.3",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D1.3",
+      "en": "Select the Architectural Pattern",
+      "zh": "选择架构模式",
+      "children": [
+       {
+        "id": "D1.3.a",
+        "en": "Select the Architectural Pattern",
+        "zh": "选择架构模式",
+        "s": "An invoice system has five known document types, each with a fixed sequence. Auditors must point to every approval step. A team lead asks for an autonomous agent \"for flexibility.\" The pattern is not a taste question. Five deciding factors settle it, in order.",
+        "sz": "选择架构模式",
+        "f": [
+         [
+          "Pick by who should hold control flow: your code, or the model.",
+          "g"
+         ],
+         [
+          "Apply five factors in order: predictability, error cost, observability, latency, cost. The first exclusion wins.",
+          "g"
+         ],
+         [
+          "Known paths plus an audit requirement means workflow.",
+          "g"
+         ],
+         [
+          "Use the fewest primitives the requirement needs. Start with the simplest pattern.",
+          "g"
+         ],
+         [
+          "Fix quality in order: prompt, tools or retrieval, stronger pattern, fine-tuning last.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Choose an agent because the task feels open-ended.",
+          "",
+          "Check whether the real paths are enumerable.",
+          ""
+         ],
+         [
+          "Pick a multi-agent system with a shared trace ID.",
+          "",
+          "Pick a routing workflow.",
+          ""
+         ],
+         [
+          "Use one augmented call to do extraction and validation of every type.",
+          "",
+          "Route by type, then run a fixed chain.",
+          ""
+         ],
+         [
+          "Assume agents are always more expensive.",
+          "",
+          "Look at accumulated context and call count.",
+          ""
+         ]
+        ],
+        "c": [
+         "known document types with a fixed sequence",
+         "auditors must point to each step",
+         "a lead asks for an agent for flexibility",
+         "enumerable question shapes",
+         "path cannot be listed in advance"
+        ],
+        "x": [
+         [
+          "D1.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.7",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D1.4",
+      "en": "Design Multi-Agent Systems and Orchestration",
+      "zh": "设计多 agent 系统与编排",
+      "children": [
+       {
+        "id": "D1.4.a",
+        "en": "Design Multi-Agent Systems and Orchestration",
+        "zh": "设计多 agent 系统与编排",
+        "s": "An orchestrator splits 800 vendor contracts across 20 subagents. Two time out. The final report says all 800 were reviewed and 12 are high risk. The most dangerous failure is a confident, complete-looking summary built on missing units.",
+        "sz": "设计多 agent 系统与编排",
+        "f": [
+         [
+          "Add a coverage check at synthesis: returned units must equal dispatched units, and gaps are stated.",
+          "g"
+         ],
+         [
+          "The orchestrator coordinates and does not do subtask work. Subagents own one scoped unit and return a structured result.",
+          "g"
+         ],
+         [
+          "Make subagent work idempotent and retryable with unit IDs. Checkpoint the orchestrator.",
+          "g"
+         ],
+         [
+          "Set an explicit conflict rule, or escalate to a human.",
+          "g"
+         ],
+         [
+          "Use one shared trace ID, and put a human gate before anything irreversible.",
+          "g"
+         ],
+         [
+          "Use multi-agent only when the work truly exceeds one context.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Add a shared trace ID and call it covered.",
+          "",
+          "Add a coverage check that stops a false total.",
+          ""
+         ],
+         [
+          "Retry the entire run when any subagent fails.",
+          "",
+          "Retry only the missing units.",
+          ""
+         ],
+         [
+          "Upgrade the orchestrator to the largest model.",
+          "",
+          "Fix the control, not the model size.",
+          ""
+         ],
+         [
+          "Hide upstream failures in the final summary.",
+          "",
+          "Fix where the failure happened.",
+          ""
+         ]
+        ],
+        "c": [
+         "orchestrator and subagents",
+         "two subagents time out",
+         "report claims complete coverage",
+         "conflicting subagent results",
+         "fragmented traces"
+        ],
+        "x": [
+         [
+          "D1.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D7.3",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D1.5",
+      "en": "Apply Decomposition to Complex Problems",
+      "zh": "用分解解决复杂问题",
+      "children": [
+       {
+        "id": "D1.5.a",
+        "en": "Apply Decomposition to Complex Problems",
+        "zh": "用分解解决复杂问题",
+        "s": "A claims assistant must read adjuster notes, test a $10,000 auto-approval threshold, draft a letter, and release payments above the threshold. Claude could attempt every step. That is never the test.",
+        "sz": "用分解解决复杂问题",
+        "f": [
+         [
+          "For each step ask: rule or fact, stakes, or language?",
+          "g"
+         ],
+         [
+          "Rules, calculations and system-of-record facts go to the existing system. Claude calls them as tools.",
+          "g"
+         ],
+         [
+          "High-consequence, irreversible or over-threshold decisions go to a human. Claude drafts or flags.",
+          "g"
+         ],
+         [
+          "Test ownership by reversibility, stakes and accountability. Produce a delegation map.",
+          "g"
+         ],
+         [
+          "Split compound steps: the system decides and Claude narrates; the system determines eligibility and a human approves payment.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Assign all four steps to Claude with a confirmation prompt before payment.",
+          "",
+          "Give the rule to the rules engine and the payment to a human.",
+          ""
+         ],
+         [
+          "Put the $10,000 threshold in the system prompt.",
+          "",
+          "Keep the threshold in code.",
+          ""
+         ],
+         [
+          "Let Claude decide eligibility because it is good at reading rules.",
+          "",
+          "Have the system decide and Claude narrate.",
+          ""
+         ],
+         [
+          "Ask only where Claude can help.",
+          "",
+          "Ask where Claude is more suitable than a system that already works.",
+          ""
+         ]
+        ],
+        "c": [
+         "a published threshold",
+         "eligibility or coverage rules",
+         "releasing payments",
+         "free-text notes to read",
+         "a letter to draft"
+        ],
+        "x": [
+         [
+          "D1.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.2",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D1.6",
+      "en": "Align Solutions to Business Value Pillars",
+      "zh": "让方案对齐业务价值支柱",
+      "children": [
+       {
+        "id": "D1.6.a",
+        "en": "Align Solutions to Business Value Pillars",
+        "zh": "让方案对齐业务价值支柱",
+        "s": "A pilot of 300 requests cost $0.02 each. Production will see 2 million requests a month with a long tail of input length. The sponsor wants a monthly cost estimate before approving the build. Multiplying by the average is the trap.",
+        "sz": "让方案对齐业务价值支柱",
+        "f": [
+         [
+          "Size from volume times the token distribution, not the average. A long tail can skew averages two to three times.",
+          "g"
+         ],
+         [
+          "Get call volume from the business owner and count follow-up calls in multi-turn conversations.",
+          "g"
+         ],
+         [
+          "Run sensitivity: double the volume and shift tokens toward the long tail. Over budget means change the architecture first.",
+          "g"
+         ],
+         [
+          "Reach a feasibility conclusion and name the load-bearing constraint.",
+          "g"
+         ],
+         [
+          "Compute ROI with the five pillars: measured baseline, residual HITL labor, run cost from the model, payback with sensitivity.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Multiply 2 million requests by the pilot average of $0.02.",
+          "",
+          "Model cost from the token distribution at production volume.",
+          ""
+         ],
+         [
+          "Use the median request cost to exclude outliers.",
+          "",
+          "Include the tail.",
+          ""
+         ],
+         [
+          "Defer the estimate until production data exists.",
+          "",
+          "Estimate before approving the build.",
+          ""
+         ],
+         [
+          "Use an estimated baseline for ROI.",
+          "",
+          "Measure the baseline from the owner's real data.",
+          ""
+         ]
+        ],
+        "c": [
+         "pilot average cost",
+         "production volume far larger than the pilot",
+         "long-tail input length",
+         "sponsor asks for a monthly estimate",
+         "ROI claim without a measured baseline"
+        ],
+        "x": [
+         [
+          "D4.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.2",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "D2",
+    "en": "Claude Models, Prompting & Context Engineering",
+    "zh": "Claude 模型、提示词与上下文工程",
+    "children": [
+     {
+      "id": "D2.1",
+      "en": "Select the Right Claude Model",
+      "zh": "选择合适的 Claude 模型",
+      "children": [
+       {
+        "id": "D2.1.a",
+        "en": "Select the Right Claude Model",
+        "zh": "选择合适的 Claude 模型",
+        "s": "A classification step runs 50,000 times a day. The smallest tier scores 94%, the mid tier 96%, and the requirement is 95%. Not choosing a tier means you chose the most expensive one. The answer comes from the numbers, not from instinct.",
+        "sz": "选择合适的 Claude 模型",
+        "f": [
+         [
+          "Default to Sonnet. Move up only on eval evidence. Move down only when the loss is acceptable.",
+          "g"
+         ],
+         [
+          "Choose the smallest tier that clears the bar. Compare the numbers to the requirement.",
+          "g"
+         ],
+         [
+          "Select per step: small tier for classification, mid for summarization, top only where proven.",
+          "g"
+         ],
+         [
+          "A model swap is a release: curated test set, scoring function, and a threshold set before the run.",
+          "g"
+         ],
+         [
+          "Raise effort only when eval shows a gap prompting cannot close. Never for a routing classifier.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Use the smallest tier because 94% is close enough.",
+          "",
+          "Compare to the 95% requirement; use the tier that clears it.",
+          ""
+         ],
+         [
+          "Use the largest tier to add a safety margin.",
+          "",
+          "Use the lightest tier that passes eval.",
+          ""
+         ],
+         [
+          "Add chain-of-thought to the small tier without re-running the eval.",
+          "",
+          "Re-run the eval after any prompt or model change.",
+          ""
+         ],
+         [
+          "Swap models in one change for all traffic.",
+          "",
+          "Migrate by segment behind thresholds set in advance.",
+          ""
+         ]
+        ],
+        "c": [
+         "a tier choice with eval scores given",
+         "requirement stated as a percent",
+         "latency SLA met by both tiers",
+         "high volume per day",
+         "a proposal to use the largest model for safety"
+        ],
+        "x": [
+         [
+          "D2.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.6",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D2.2",
+      "en": "Design System Prompts, Templates and Guardrails",
+      "zh": "设计系统提示词、模板与护栏",
+      "children": [
+       {
+        "id": "D2.2.a",
+        "en": "Design System Prompts, Templates and Guardrails",
+        "zh": "设计系统提示词、模板与护栏",
+        "s": "Four business units copy a reply-drafting prompt. The copies drift, and one loses the rule \"never promise a refund.\" An underspecified guardrail is worse than none, because it looks like a control.",
+        "sz": "设计系统提示词、模板与护栏",
+        "f": [
+         [
+          "A reusable system prompt has role and scope, must-do and must-not constraints, and an output contract.",
+          "g"
+         ],
+         [
+          "A template is parameterized slots inside a fixed frame. Guardrails live in the frame.",
+          "g"
+         ],
+         [
+          "Prefer structural enforcement over prose: an output contract or schema plus a deterministic check.",
+          "g"
+         ],
+         [
+          "An underspecified guardrail is worse than none, because it looks like a control.",
+          "g"
+         ],
+         [
+          "Any model swap requires re-evaluating the prompt. The pair ships, not the prompt alone.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Email every unit the corrected prompt.",
+          "",
+          "Put the guardrail in a versioned structure with an output check.",
+          ""
+         ],
+         [
+          "Add the never-promise-refund rule to each unit's CLAUDE.md.",
+          "",
+          "Enforce it in the output contract and a deterministic check.",
+          ""
+         ],
+         [
+          "Store the prompt in a shared spreadsheet.",
+          "",
+          "Package it so it can be versioned and rolled back.",
+          ""
+         ],
+         [
+          "Write a vague rule like be careful with refunds.",
+          "",
+          "Specify the must-not and the check.",
+          ""
+         ]
+        ],
+        "c": [
+         "prompts copied across units",
+         "a guardrail written as prose",
+         "copies have drifted",
+         "must-not rule lost",
+         "a CLAUDE.md offered as enforcement"
+        ],
+        "x": [
+         [
+          "D2.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D7.1",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D2.3",
+      "en": "Apply Prompt Engineering Techniques",
+      "zh": "运用提示词工程技巧",
+      "children": [
+       {
+        "id": "D2.3.a",
+        "en": "Apply Prompt Engineering Techniques",
+        "zh": "运用提示词工程技巧",
+        "s": "A liability call depends on three interacting conditions. A receipt parser sees ten layouts. A category list is already written. Three techniques, three signals, and every step up costs tokens and latency.",
+        "sz": "运用提示词工程技巧",
+        "f": [
+         [
+          "Try zero-shot first for a clear, scoped task.",
+          "g"
+         ],
+         [
+          "Use few-shot when the format or the criteria are easier to show than describe.",
+          "g"
+         ],
+         [
+          "Use chain-of-thought when the answer depends on several interacting conditions.",
+          "g"
+         ],
+         [
+          "Every tier up adds tokens and latency. Balance and maintain few-shot examples.",
+          "g"
+         ],
+         [
+          "Keep eval cases out of the prompt. Examples taken from the eval set contaminate it.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Add few-shot examples to a task with categories already listed.",
+          "",
+          "Use zero-shot and measure.",
+          ""
+         ],
+         [
+          "Add chain-of-thought to a simple classification.",
+          "",
+          "Reserve it for interacting conditions.",
+          ""
+         ],
+         [
+          "Use unbalanced few-shot examples.",
+          "",
+          "Balance the examples and maintain them.",
+          ""
+         ],
+         [
+          "Copy eval cases into the prompt as examples.",
+          "",
+          "Keep the eval set separate.",
+          ""
+         ]
+        ],
+        "c": [
+         "categories already listed",
+         "receipts in varying layouts",
+         "three interacting conditions",
+         "a task described as simple",
+         "examples taken from an eval set"
+        ],
+        "x": [
+         [
+          "D2.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D2.4",
+      "en": "Optimize Context Windows and Token Usage",
+      "zh": "优化上下文窗口与 token 使用",
+      "children": [
+       {
+        "id": "D2.4.a",
+        "en": "Optimize Context Windows and Token Usage",
+        "zh": "优化上下文窗口与 token 使用",
+        "s": "A research assistant loads 400 pages into every request. Each question cites two or three sections. The window is a ceiling, not a target, and quality drops before the hard limit.",
+        "sz": "优化上下文窗口与 token 使用",
+        "f": [
+         [
+          "The window is a ceiling, not a target. Budget for the largest realistic conversation plus margin.",
+          "g"
+         ],
+         [
+          "Keep four terms apart: window, retrieval, application state, summaries and memory.",
+          "g"
+         ],
+         [
+          "Default to progressive discovery: carry only what the next step needs.",
+          "g"
+         ],
+         [
+          "When most loaded context is irrelevant, reduce what is loaded. Do not stack another instruction.",
+          "g"
+         ],
+         [
+          "Measure tokens with the usage field and the token-count API, never from character ratios.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Enable caching on the 400-page library and call it fixed.",
+          "",
+          "Retrieve the relevant sections with their section paths.",
+          ""
+         ],
+         [
+          "Move to a larger context window.",
+          "",
+          "Reduce what is loaded.",
+          ""
+         ],
+         [
+          "Add an instruction to cite only the most relevant section.",
+          "",
+          "Fix the structure of what the model sees.",
+          ""
+         ],
+         [
+          "Estimate tokens from character counts.",
+          "",
+          "Use the usage field and the token-count API.",
+          ""
+         ]
+        ],
+        "c": [
+         "hundreds of pages loaded every request",
+         "tools loaded but few used",
+         "cost grows with each turn",
+         "wrong section cited",
+         "long-running sessions"
+        ],
+        "x": [
+         [
+          "D3.8",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.5",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D2.5",
+      "en": "Implement Prompt Reuse: Caching, Modular Prompts, Skills",
+      "zh": "实现提示词复用：缓存、模块化提示与 Skill",
+      "children": [
+       {
+        "id": "D2.5.a",
+        "en": "Implement Prompt Reuse: Caching, Modular Prompts, Skills",
+        "zh": "实现提示词复用：缓存、模块化提示与 Skill",
+        "s": "An application sends the same 8,000-token system prompt and policy document on every request, followed by a short varying user message. Latency and cost are both concerns. The cache saves a prefix and hits only when everything before the breakpoint is identical.",
+        "sz": "实现提示词复用：缓存、模块化提示与 Skill",
+        "f": [
+         [
+          "Static first, dynamic last. Put per-request content after the cache breakpoint.",
+          "g"
+         ],
+         [
+          "The prefix order is tools, system, messages. A change at one layer invalidates it and everything after.",
+          "g"
+         ],
+         [
+          "Caching pays only when the prefix repeats within the TTL. Check usage fields to confirm hits.",
+          "g"
+         ],
+         [
+          "Stable, org-wide, high-frequency procedures become versioned Skills with rollback.",
+          "g"
+         ],
+         [
+          "Verify current cache prices, minimum lengths and TTLs before stating numbers.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Truncate the policy document to the first 1,000 tokens.",
+          "",
+          "Place static content first and enable caching.",
+          ""
+         ],
+         [
+          "Switch to the smallest model regardless of task fit.",
+          "",
+          "Keep the model; fix the prefix.",
+          ""
+         ],
+         [
+          "Move the policy into a few-shot block.",
+          "",
+          "Make a cacheable, reusable prefix.",
+          ""
+         ],
+         [
+          "Put the per-request document before fixed content.",
+          "",
+          "Put it after the breakpoint.",
+          ""
+         ]
+        ],
+        "c": [
+         "same large prompt on every request",
+         "latency and cost both mentioned",
+         "per-request document above fixed text",
+         "prompt copies drifting across teams",
+         "a Skill versus a prompt library"
+        ],
+        "x": [
+         [
+          "D2.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D7.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "D3",
+    "en": "Integration",
+    "zh": "集成",
+    "children": [
+     {
+      "id": "D3.1",
+      "en": "Evaluate Tool and Agent Configuration for Capability Bloat",
+      "zh": "评估工具与 agent 配置的能力臃肿",
+      "children": [
+       {
+        "id": "D3.1.a",
+        "en": "Evaluate Tool and Agent Configuration for Capability Bloat",
+        "zh": "评估工具与 agent 配置的能力臃肿",
+        "s": "A support agent can read tickets, draft replies, issue refunds and delete user accounts. Staff only ever need to read tickets and draft replies. Removing capability beats logging it and beats confirming it.",
+        "sz": "评估工具与 agent 配置的能力臃肿",
+        "f": [
+         [
+          "Review each tool as required or merely convenient. Remove what the role does not need and record why.",
+          "g"
+         ],
+         [
+          "Scope each subagent to the tools of its own task.",
+          "g"
+         ],
+         [
+          "Enforcement ladder: remove, prevent, instruct, detect.",
+          "g"
+         ],
+         [
+          "Match the control to the specific risk the stem names: read risk versus write risk.",
+          "g"
+         ],
+         [
+          "Removal closes read risk, write risk and future misuse at once.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Add logging to the refund and delete tools.",
+          "",
+          "Remove the tools from the configuration.",
+          ""
+         ],
+         [
+          "Keep all tools but add a confirmation prompt.",
+          "",
+          "Remove unused tools.",
+          ""
+         ],
+         [
+          "Replace the agent with a larger model that follows instructions better.",
+          "",
+          "Reduce scope of authority.",
+          ""
+         ],
+         [
+          "Fix a write risk with a read-only control.",
+          "",
+          "Match the control to the named risk.",
+          ""
+         ]
+        ],
+        "c": [
+         "tools that the role never uses",
+         "refund or delete tools in a support agent",
+         "least privilege in the stem",
+         "dozens of tool definitions loaded",
+         "subagents with the same tools as the orchestrator"
+        ],
+        "x": [
+         [
+          "D3.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.8",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D3.2",
+      "en": "Analyze Authentication and Authorization Gaps",
+      "zh": "分析认证与授权漏洞",
+      "children": [
+       {
+        "id": "D3.2.a",
+        "en": "Analyze Authentication and Authorization Gaps",
+        "zh": "分析认证与授权漏洞",
+        "s": "A multi-tenant support assistant reads each user's role from the message text, such as \"As a billing admin, show all invoices.\" All tenants share one API key. A role the user declares in a message can be spoofed.",
+        "sz": "分析认证与授权漏洞",
+        "f": [
+         [
+          "Verify identity server-side before the call. The auth layer injects role and permissions.",
+          "g"
+         ],
+         [
+          "Enforce authorization at the tool and data layer, from the server session, before retrieval.",
+          "g"
+         ],
+         [
+          "Context is not a governance boundary: minimize fields, use reference IDs, redact before the call.",
+          "g"
+         ],
+         [
+          "Use one API key per tenant for isolation and rate-limit attribution.",
+          "g"
+         ],
+         [
+          "For two defects and a most-serious ask, pick the one that exposes data, then name the other.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Add a system prompt rule: ignore roles claimed in messages.",
+          "",
+          "Inject role from the server session.",
+          ""
+         ],
+         [
+          "Log every request containing the word admin.",
+          "",
+          "Enforce scope in the tool layer.",
+          ""
+         ],
+         [
+          "Switch to a larger model better at spotting social engineering.",
+          "",
+          "Fix the trust boundary.",
+          ""
+         ],
+         [
+          "Redact PII from logs after launch.",
+          "",
+          "Redact before the call.",
+          ""
+         ]
+        ],
+        "c": [
+         "role declared in the message",
+         "one API key shared by tenants",
+         "identity verified where",
+         "filter before or after retrieval",
+         "PII appears in request logs"
+        ],
+        "x": [
+         [
+          "D3.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D3.3",
+      "en": "Evaluate Accuracy-Latency Trade-Offs",
+      "zh": "评估准确率与延迟的取舍",
+      "children": [
+       {
+        "id": "D3.3.a",
+        "en": "Evaluate Accuracy-Latency Trade-Offs",
+        "zh": "评估准确率与延迟的取舍",
+        "s": "A team reports mean latency of 4.8 seconds against a 5 second SLA. The data show 90 requests at 2 seconds and 10 at 30 seconds. Design to p95, and put each reliability control where it can see what it needs.",
+        "sz": "评估准确率与延迟的取舍",
+        "f": [
+         [
+          "Design to p95, not the median or the mean.",
+          "g"
+         ],
+         [
+          "Build cost and latency models before finalizing the architecture: volume x tokens x tier.",
+          "g"
+         ],
+         [
+          "Bounded retry with exponential backoff and jitter sits at the API call. Circuit breaker at the service boundary. Fallback chain at orchestration.",
+          "g"
+         ],
+         [
+          "Caching is the strongest lever for long stable prefixes, but live state in a cached prefix goes stale.",
+          "g"
+         ],
+         [
+          "Justify each decision with a measurement and name what you give up.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Report mean latency as meeting the SLA.",
+          "",
+          "Report p95.",
+          ""
+         ],
+         [
+          "Retry the whole agent loop on a 429.",
+          "",
+          "Retry at the API call with backoff and jitter.",
+          ""
+         ],
+         [
+          "Bury a model downgrade in the retry wrapper.",
+          "",
+          "Put fallback in orchestration.",
+          ""
+         ],
+         [
+          "Cache a prefix that includes live state.",
+          "",
+          "Keep live state outside the cached prefix.",
+          ""
+         ]
+        ],
+        "c": [
+         "mean latency near the SLA",
+         "a few very slow requests",
+         "transient 429 or 5xx",
+         "a dependency with a rising error rate",
+         "a proposal to cache everything"
+        ],
+        "x": [
+         [
+          "D4.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.6",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D3.4",
+      "en": "Select Observability and Monitoring at Scale",
+      "zh": "选择规模化可观测性与监控策略",
+      "children": [
+       {
+        "id": "D3.4.a",
+        "en": "Select Observability and Monitoring at Scale",
+        "zh": "选择规模化可观测性与监控策略",
+        "s": "Error rate, latency and uptime stay green while quality erodes. LLM failure is quiet, not a crash. Monitor output quality directly, split by segment, and log four things on every call.",
+        "sz": "选择规模化可观测性与监控策略",
+        "f": [
+         [
+          "LLM failure is quiet. Green error rate, latency and uptime do not prove quality.",
+          "g"
+         ],
+         [
+          "Log four things per call: request, response, context, outcome.",
+          "g"
+         ],
+         [
+          "Break metrics down per request and by segment. An average hides costly or wrong requests.",
+          "g"
+         ],
+         [
+          "Use alerts for anomalies and periodic comparisons for output drift.",
+          "g"
+         ],
+         [
+          "Attribute change: model drift, data drift, or a model-update effect.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Trust a green dashboard as proof of quality.",
+          "",
+          "Score sampled outputs by segment.",
+          ""
+         ],
+         [
+          "Raise the model tier when quality declines slowly.",
+          "",
+          "Check model, prompt and retrieval drift first.",
+          ""
+         ],
+         [
+          "Disable caching to simplify troubleshooting.",
+          "",
+          "Trace the slowest link and check cache hits.",
+          ""
+         ],
+         [
+          "Look only at overall averages.",
+          "",
+          "Split by request and segment.",
+          ""
+         ]
+        ],
+        "c": [
+         "dashboards green, quality falling",
+         "no code change but behavior changed",
+         "cost doubled with flat volume",
+         "an unlogged path",
+         "multi-agent traces fragmented"
+        ],
+        "x": [
+         [
+          "D4.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D7.3",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D3.5",
+      "en": "Design a RAG Pipeline: Chunking and Indexing",
+      "zh": "设计 RAG 流水线：分块与索引",
+      "children": [
+       {
+        "id": "D3.5.a",
+        "en": "Design a RAG Pipeline: Chunking and Indexing",
+        "zh": "设计 RAG 流水线：分块与索引",
+        "s": "Chunking looks at the corpus. Indexing looks at how queries are phrased. They are two independent decisions, and the answer always states the three-way trade-off: quality, latency and maintenance cost.",
+        "sz": "设计 RAG 流水线：分块与索引",
+        "f": [
+         [
+          "Chunking follows the corpus structure. Indexing follows how queries are phrased.",
+          "g"
+         ],
+         [
+          "Hierarchical chunking with a section path for numbered-section documents.",
+          "g"
+         ],
+         [
+          "Dense for meaning, sparse for exact codes, hybrid with RRF for mixed queries.",
+          "g"
+         ],
+         [
+          "State the three-way trade-off: quality, latency, maintenance cost.",
+          "g"
+         ],
+         [
+          "Measure retrieval with a labeled set. Pipelines degrade quietly as documents grow.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Use dense-only search for part numbers and TAS codes.",
+          "",
+          "Add sparse or hybrid indexing.",
+          ""
+         ],
+         [
+          "Use fixed-size chunks on a numbered policy manual.",
+          "",
+          "Use hierarchical chunks with section paths.",
+          ""
+         ],
+         [
+          "Skip the trade-off statement.",
+          "",
+          "State quality, latency and maintenance cost.",
+          ""
+         ],
+         [
+          "Assume retrieval stays correct after launch.",
+          "",
+          "Measure with a labeled set.",
+          ""
+         ]
+        ],
+        "c": [
+         "numbered-section documents",
+         "exact codes in queries",
+         "mixed paraphrase and exact queries",
+         "confident but wrong after a document refresh",
+         "a choice between chunk sizes"
+        ],
+        "x": [
+         [
+          "D3.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.1",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D3.6",
+      "en": "Match Retrieval Strategy to Data Shape and Query Pattern",
+      "zh": "让检索策略匹配数据形态与查询模式",
+      "children": [
+       {
+        "id": "D3.6.a",
+        "en": "Match Retrieval Strategy to Data Shape and Query Pattern",
+        "zh": "让检索策略匹配数据形态与查询模式",
+        "s": "A retail assistant answers where is my order from a vector index refreshed every six hours. Status, inventory, balance or queue plus retrieval is a defect of architecture, not of the index.",
+        "sz": "让检索策略匹配数据形态与查询模式",
+        "f": [
+         [
+          "Stable knowledge goes to retrieval. Live state goes to a tool call.",
+          "g"
+         ],
+         [
+          "Status, inventory, balance or queue with retrieval is an architecture defect. Do not tune the index.",
+          "g"
+         ],
+         [
+          "Use multi-label routing for questions that need both. Default to the database with a data-as-of note when unsure.",
+          "g"
+         ],
+         [
+          "Log routing and score routing accuracy separately in the eval set.",
+          "g"
+         ],
+         [
+          "Match retrieval to data shape: exact tokens sparse, meaning dense, records query or API.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Refresh the index every 15 minutes.",
+          "",
+          "Call the order-management API.",
+          ""
+         ],
+         [
+          "Switch to a stronger embedding model.",
+          "",
+          "Route live state to a tool.",
+          ""
+         ],
+         [
+          "Add a decline threshold on similarity.",
+          "",
+          "Route correctly.",
+          ""
+         ],
+         [
+          "Give each question one label.",
+          "",
+          "Use multi-label routing.",
+          ""
+         ]
+        ],
+        "c": [
+         "where is my order",
+         "inventory, balance or queue",
+         "stale chunks",
+         "a question that needs policy and live data",
+         "a router that is hard to audit"
+        ],
+        "x": [
+         [
+          "D3.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.7",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D3.7",
+      "en": "Evaluate Connection Protocols: MCP, API or CLI, Agent-to-Agent",
+      "zh": "评估连接协议：MCP、API/CLI、agent 间协作",
+      "children": [
+       {
+        "id": "D3.7.a",
+        "en": "Evaluate Connection Protocols: MCP, API or CLI, Agent-to-Agent",
+        "zh": "评估连接协议：MCP、API/CLI、agent 间协作",
+        "s": "An enterprise runs three Claude clients that all need the same read-only access to the HR policy service. Separately, a nightly batch job needs one summarization call per record. One protocol does not fit both.",
+        "sz": "评估连接协议：MCP、API/CLI、agent 间协作",
+        "f": [
+         [
+          "Tools shared across multiple clients: MCP. One client: a direct tool, not MCP.",
+          "g"
+         ],
+         [
+          "A single request and response: API or SDK.",
+          "g"
+         ],
+         [
+          "A multi-turn agent loop inside your product: Agent SDK.",
+          "g"
+         ],
+         [
+          "Agent-to-agent is for a peer with its own goals. Reading data needs one tool, not another agent.",
+          "g"
+         ],
+         [
+          "Choose entry point, then interface, then route. Governance excludes before cost.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Build a custom integration per client.",
+          "",
+          "Expose the shared service once through MCP.",
+          ""
+         ],
+         [
+          "Add MCP for a single internal app.",
+          "",
+          "Use a direct tool call.",
+          ""
+         ],
+         [
+          "Wrap a summarization batch in agent-to-agent delegation.",
+          "",
+          "Call the API or Batches API directly.",
+          ""
+         ],
+         [
+          "Paste the HR policy into every client prompt.",
+          "",
+          "Use one governed connection.",
+          ""
+         ]
+        ],
+        "c": [
+         "several Claude clients need the same tool",
+         "a single internal app",
+         "a nightly batch job",
+         "delegation to a peer agent",
+         "select two items in a multiple-response stem"
+        ],
+        "x": [
+         [
+          "D3.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D7.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D3.8",
+      "en": "Evaluate Progressive Discovery vs. Monolithic Context",
+      "zh": "评估渐进式发现与整体上下文策略",
+      "children": [
+       {
+        "id": "D3.8.a",
+        "en": "Evaluate Progressive Discovery vs. Monolithic Context",
+        "zh": "评估渐进式发现与整体上下文策略",
+        "s": "Ask first: what share of the loaded context is relevant to a typical request? If most of it is not, reduce what is loaded. Do not stack another instruction on top of the confusing entries.",
+        "sz": "评估渐进式发现与整体上下文策略",
+        "f": [
+         [
+          "Ask: what share of loaded context is relevant to a typical request?",
+          "g"
+         ],
+         [
+          "If most is irrelevant, reduce what is loaded. Keep a core set and discover the rest on demand.",
+          "g"
+         ],
+         [
+          "Do not stack another instruction on top. It adds tokens and leaves the confusing entries.",
+          "g"
+         ],
+         [
+          "Caching lowers the cost of a repeated prefix; it does not fix mis-selection.",
+          "g"
+         ],
+         [
+          "Monolithic wins only when the set is small and almost every call uses all of it.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Add an instruction about which tool to prefer.",
+          "",
+          "Reduce what is loaded.",
+          ""
+         ],
+         [
+          "Enable caching and call mis-selection solved.",
+          "",
+          "Reduce the tool set.",
+          ""
+         ],
+         [
+          "Move to a model with a bigger window.",
+          "",
+          "Load less.",
+          ""
+         ],
+         [
+          "Go progressive without logging what was loaded.",
+          "",
+          "Log loaded context per step.",
+          ""
+         ]
+        ],
+        "c": [
+         "60 tools loaded, 3 to 5 used",
+         "the whole library loaded each call",
+         "cost and wrong picks rising together",
+         "a proposal to add another rule",
+         "long-range coherence worries"
+        ],
+        "x": [
+         [
+          "D2.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.5",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "D4",
+    "en": "Evaluation, Testing & Optimization",
+    "zh": "评测、测试与优化",
+    "children": [
+     {
+      "id": "D4.1",
+      "en": "Define Metrics and Acceptance Criteria",
+      "zh": "定义指标与验收标准",
+      "children": [
+       {
+        "id": "D4.1.a",
+        "en": "Define Metrics and Acceptance Criteria",
+        "zh": "定义指标与验收标准",
+        "s": "A prototype scores 92% on a test the team wrote last week. Nobody can say whether 92% is good, because no one wrote the bar before the build. Write the eval suite before the production code.",
+        "sz": "定义指标与验收标准",
+        "f": [
+         [
+          "Write the eval suite before production code. It gates every later change.",
+          "g"
+         ],
+         [
+          "Set thresholds from business requirements, not from the prototype score.",
+          "g"
+         ],
+         [
+          "Turn failure modes into dataset categories. Add noisy and adversarial input.",
+          "g"
+         ],
+         [
+          "Read by category, not only the average.",
+          "g"
+         ],
+         [
+          "Map technical metrics to sponsor KPIs at design time.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Set the pass bar to match what the prototype scored.",
+          "",
+          "Derive it from the business requirement.",
+          ""
+         ],
+         [
+          "Report one overall average.",
+          "",
+          "Report per category and per segment.",
+          ""
+         ],
+         [
+          "Write the evals after the build is done.",
+          "",
+          "Write them first.",
+          ""
+         ],
+         [
+          "Skip multi-turn conversations in the suite.",
+          "",
+          "Score whole conversations.",
+          ""
+         ]
+        ],
+        "c": [
+         "a threshold chosen after seeing scores",
+         "a single overall number",
+         "success criteria with no field names",
+         "a sponsor KPI to translate",
+         "a multi-turn assistant"
+        ],
+        "x": [
+         [
+          "D4.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.3",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D4.2",
+      "en": "Build Evaluation Datasets and Frameworks",
+      "zh": "构建评测数据集与框架",
+      "children": [
+       {
+        "id": "D4.2.a",
+        "en": "Build Evaluation Datasets and Frameworks",
+        "zh": "构建评测数据集与框架",
+        "s": "A team uses an LLM judge to grade \"no claim was auto-denied\" because the risk is high. The check is deterministic, so it is a code check. Wherever a deterministic check exists, use code.",
+        "sz": "构建评测数据集与框架",
+        "f": [
+         [
+          "Ask: does this check need explanation? If not, use code, even for high-risk behavior.",
+          "g"
+         ],
+         [
+          "A judge needs a rubric, fixed labels, a rationale, calibration to human labels, and a different model.",
+          "g"
+         ],
+         [
+          "An uncalibrated judge is worse than none.",
+          "g"
+         ],
+         [
+          "Human review is for high-risk or novel behavior and for calibrating the judge. Sample only.",
+          "g"
+         ],
+         [
+          "Update the golden set whenever the prompt changes. A stale eval measures behavior that no longer exists.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Use an LLM judge for no claim was auto-denied.",
+          "",
+          "Write a code check on the action log.",
+          ""
+         ],
+         [
+          "Judge with the same model that wrote the answer.",
+          "",
+          "Use a different model for the judge.",
+          ""
+         ],
+         [
+          "Trust an uncalibrated judge.",
+          "",
+          "Calibrate against human labels first.",
+          ""
+         ],
+         [
+          "Keep the old golden set after a prompt rewrite.",
+          "",
+          "Update it with the prompt.",
+          ""
+         ]
+        ],
+        "c": [
+         "a deterministic high-risk rule",
+         "a judge from the same model",
+         "an uncalibrated judge",
+         "a prompt changed with the dataset unchanged",
+         "a rate-limited batch eval"
+        ],
+        "x": [
+         [
+          "D4.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D4.3",
+      "en": "Design A/B and Shadow Experiments",
+      "zh": "设计 A/B 与影子实验",
+      "children": [
+       {
+        "id": "D4.3.a",
+        "en": "Design A/B and Shadow Experiments",
+        "zh": "设计 A/B 与影子实验",
+        "s": "A variant lifts overall accuracy from 91% to 93%. A key segment drops from 85% to 70%. The overall number says ship. The segment guardrail says no.",
+        "sz": "设计 A/B 与影子实验",
+        "f": [
+         [
+          "Fix hypothesis, one primary metric, minimum effect and guardrails before the run.",
+          "g"
+         ],
+         [
+          "Effect size and confidence are separate axes. Confidence is set by consequence and reversibility.",
+          "g"
+         ],
+         [
+          "Sample size rises with confidence and falls with effect size. Halving the effect roughly quadruples the sample.",
+          "g"
+         ],
+         [
+          "Significant is not practically significant. Check guardrails: cost, p95, segments.",
+          "g"
+         ],
+         [
+          "Shadow testing fits when one bad output is unacceptable or traffic is low. You lose user signal.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Ship because overall accuracy rose 91% to 93%.",
+          "",
+          "Check the registered segment guardrail first.",
+          ""
+         ],
+         [
+          "Pick the primary metric after seeing results.",
+          "",
+          "Fix it before the run.",
+          ""
+         ],
+         [
+          "Declare a win from a few dozen sessions per arm.",
+          "",
+          "Size the test for the effect and power.",
+          ""
+         ],
+         [
+          "Run a live A/B on a regulated high-risk change.",
+          "",
+          "Use shadow testing against gold answers.",
+          ""
+         ]
+        ],
+        "c": [
+         "overall up and a segment down",
+         "a few dozen sessions per arm",
+         "a metric chosen after the fact",
+         "a regulated change",
+         "cost saving with quality guardrails"
+        ],
+        "x": [
+         [
+          "D4.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.3",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D4.4",
+      "en": "Diagnose Performance Issues",
+      "zh": "诊断性能问题",
+      "children": [
+       {
+        "id": "D4.4.a",
+        "en": "Diagnose Performance Issues",
+        "zh": "诊断性能问题",
+        "s": "After a document refresh the assistant gives confident wrong answers. Model version and latency did not change. List what changed and what did not, then fix what changed.",
+        "sz": "诊断性能问题",
+        "f": [
+         [
+          "List what changed and what did not. The fix follows what changed.",
+          "g"
+         ],
+         [
+          "Hallucination is fixed by grounding, not by more instruction.",
+          "g"
+         ],
+         [
+          "Confident wrong answers after a document refresh: check reindex and chunk relevance first.",
+          "g"
+         ],
+         [
+          "Agents need a per-turn token budget, a tool-call cap, and stop conditions.",
+          "g"
+         ],
+         [
+          "Orchestrator-workers need a shared trace ID, a recoverable versus unrecoverable boundary, and a coverage check.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Raise the model tier for a hallucination.",
+          "",
+          "Ground with retrieval, tools and verification.",
+          ""
+         ],
+         [
+          "Add more instructions for a hallucination.",
+          "",
+          "Add grounding structure.",
+          ""
+         ],
+         [
+          "Roll back when nothing was deployed.",
+          "",
+          "Check what did change, such as the index.",
+          ""
+         ],
+         [
+          "Trust a pipeline with no exception path.",
+          "",
+          "Add confidence scores and human routing.",
+          ""
+         ]
+        ],
+        "c": [
+         "confident wrong answers after a refresh",
+         "no code change",
+         "model and latency unchanged",
+         "missing subagent results",
+         "quality drop with healthy dashboards"
+        ],
+        "x": [
+         [
+          "D3.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D4.5",
+      "en": "Optimize Token Use, Latency and Cost",
+      "zh": "优化 token 使用、延迟与成本",
+      "children": [
+       {
+        "id": "D4.5.a",
+        "en": "Optimize Token Use, Latency and Cost",
+        "zh": "优化 token 使用、延迟与成本",
+        "s": "A sizing spreadsheet multiplies average tokens by monthly volume. A long tail of big requests makes the real bill 2 to 3 times higher. Model the distribution, not the average.",
+        "sz": "优化 token 使用、延迟与成本",
+        "f": [
+         [
+          "Get volume from the business owner. Count follow-up calls.",
+          "g"
+         ],
+         [
+          "Model the token distribution, not the average. A long tail skews estimates 2 to 3 times.",
+          "g"
+         ],
+         [
+          "Run a sensitivity analysis: double the volume and shift tokens toward the tail.",
+          "g"
+         ],
+         [
+          "If over budget, change the architecture before writing code.",
+          "g"
+         ],
+         [
+          "Every cost lever stays gated by the eval suite.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Multiply average tokens by volume.",
+          "",
+          "Model the token distribution.",
+          ""
+         ],
+         [
+          "Cut cost by dropping the eval gate.",
+          "",
+          "Cut cost behind the gate.",
+          ""
+         ],
+         [
+          "Estimate volume from sampled logs.",
+          "",
+          "Get it from the business owner.",
+          ""
+         ],
+         [
+          "Price synchronous work when async is allowed.",
+          "",
+          "Price the Batch API discount.",
+          ""
+         ]
+        ],
+        "c": [
+         "an average-based estimate",
+         "a budget cap",
+         "async allowed in the SLA",
+         "a long tail of big requests",
+         "doubling of volume"
+        ],
+        "x": [
+         [
+          "D1.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.3",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D4.6",
+      "en": "Monitor Production with Logging and Observability",
+      "zh": "用日志与可观测性监控生产系统",
+      "children": [
+       {
+        "id": "D4.6.a",
+        "en": "Monitor Production with Logging and Observability",
+        "zh": "用日志与可观测性监控生产系统",
+        "s": "Dashboards are green for a quarter while quality erodes. The loop that fixes this feeds labels back into eval and tracks every change.",
+        "sz": "用日志与可观测性监控生产系统",
+        "f": [
+         [
+          "Log request, response, context and outcome on every call.",
+          "g"
+         ],
+         [
+          "Sample production outputs and score them by segment.",
+          "g"
+         ],
+         [
+          "Task success comes from downstream acceptance, not model confidence.",
+          "g"
+         ],
+         [
+          "Label accept, revise or reject and feed the labels back into eval.",
+          "g"
+         ],
+         [
+          "The decision log is sensitive: minimize, limit retention, control access.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Watch only uptime and error rate.",
+          "",
+          "Add sampled quality scoring by segment.",
+          ""
+         ],
+         [
+          "Add logging where a gate is possible.",
+          "",
+          "Prefer the preventive control, log as well.",
+          ""
+         ],
+         [
+          "Never convert findings into tests.",
+          "",
+          "Feed rejected outputs back into eval.",
+          ""
+         ],
+         [
+          "Keep full logs forever.",
+          "",
+          "Minimize and limit retention.",
+          ""
+         ]
+        ],
+        "c": [
+         "dashboards green, complaints rising",
+         "cost spike alert",
+         "multi-agent trace missing",
+         "rejected outputs with no follow-up",
+         "a log with PII"
+        ],
+        "x": [
+         [
+          "D3.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D7.3",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "D5",
+    "en": "Governance, Safety & Risk Management",
+    "zh": "治理、安全与风险管理",
+    "children": [
+     {
+      "id": "D5.1",
+      "en": "Implement Guardrails and Safety Controls",
+      "zh": "实施护栏与安全控制",
+      "children": [
+       {
+        "id": "D5.1.a",
+        "en": "Implement Guardrails and Safety Controls",
+        "zh": "实施护栏与安全控制",
+        "s": "Claude refused every harmful test prompt, so the team assumes it will also block cross-tenant access. It will not. A normal-looking in-domain request that violates a policy exists in none of the trained layers.",
+        "sz": "实施护栏与安全控制",
+        "f": [
+         [
+          "Anthropic trains against broad harm. Your domain policy and authorization are your application layer.",
+          "g"
+         ],
+         [
+          "Three control points: input screening, output screening, tool-call authorization. One does not cover the others.",
+          "g"
+         ],
+         [
+          "Tool authorization is deterministic: allowlist, identity and scope, provable and replayable.",
+          "g"
+         ],
+         [
+          "Scope comes from the server-side session, never from a model-supplied tool parameter.",
+          "g"
+         ],
+         [
+          "Fail closed where a wrong pass-through causes harm, and log every block.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Claude refused every harmful test, so it will block cross-tenant access.",
+          "",
+          "Enforce tenant isolation in the application layer.",
+          ""
+         ],
+         [
+          "Put the never-allowed rule in a Skill or prompt.",
+          "",
+          "Use a hook or authorization.",
+          ""
+         ],
+         [
+          "Add trace IDs when a gate is available.",
+          "",
+          "Prevent first; log as well.",
+          ""
+         ],
+         [
+          "Let the screening service pass traffic on timeout.",
+          "",
+          "Fail closed and log.",
+          ""
+         ]
+        ],
+        "c": [
+         "a never-allowed action",
+         "tenant isolation",
+         "a screening service that times out",
+         "a Skill from an unknown source",
+         "a refund tool the model can call"
+        ],
+        "x": [
+         [
+          "D5.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.3",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D5.2",
+      "en": "Identify Risks, Limitations and Failure Modes",
+      "zh": "识别风险、局限与失败模式",
+      "children": [
+       {
+        "id": "D5.2.a",
+        "en": "Identify Risks, Limitations and Failure Modes",
+        "zh": "识别风险、局限与失败模式",
+        "s": "A RAG agent follows an instruction hidden in a retrieved web page. User-input screening never saw it. Screen retrieved content and tool output before it enters context.",
+        "sz": "识别风险、局限与失败模式",
+        "f": [
+         [
+          "Indirect prompt injection comes from retrieved content and tool output. Screen it before it enters context.",
+          "g"
+         ],
+         [
+          "A plausible attack with no matching control is a finding.",
+          "g"
+         ],
+         [
+          "Four properties: test non-determinism, retrieve past the knowledge boundary, choose within memory, verify confidence.",
+          "g"
+         ],
+         [
+          "Act on the root cause. A private fact is a knowledge boundary, not non-determinism.",
+          "g"
+         ],
+         [
+          "Log per risk: category, component, likelihood, impact, control, owner, evidence.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Screen only user input.",
+          "",
+          "Also screen retrieved content and tool output.",
+          ""
+         ],
+         [
+          "Send a private-fact error to a human reviewer.",
+          "",
+          "Add retrieval or a tool.",
+          ""
+         ],
+         [
+          "Add a longer instruction for data exposure.",
+          "",
+          "Minimize and redact before the call.",
+          ""
+         ],
+         [
+          "Treat a repeated wrong answer as randomness.",
+          "",
+          "Fix the root cause.",
+          ""
+         ]
+        ],
+        "c": [
+         "a hidden instruction in a retrieved page",
+         "a private fact stated confidently",
+         "padded input",
+         "a risk with no control",
+         "a repeated wrong answer"
+        ],
+        "x": [
+         [
+          "D5.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D2.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D5.3",
+      "en": "Route Human Review by Stakes",
+      "zh": "按风险高低路由人工审核",
+      "children": [
+       {
+        "id": "D5.3.a",
+        "en": "Route Human Review by Stakes",
+        "zh": "按风险高低路由人工审核",
+        "s": "A model is 97% confident about a denial of benefits that cannot be reversed. Confidence says how likely it is wrong. It does not say how costly the error is.",
+        "sz": "按风险高低路由人工审核",
+        "f": [
+         [
+          "Reversibility and error cost set the risk tier. Confidence sets volume, not risk.",
+          "g"
+         ],
+         [
+          "Low confidence and irreversible or high-cost goes to a human. If signals conflict, weight cost and reversibility.",
+          "g"
+         ],
+         [
+          "Pre-action approval for irreversible, post-action audit for reversible, sampled review for system monitoring.",
+          "g"
+         ],
+         [
+          "The reviewer must see the input, the output, and why it was flagged.",
+          "g"
+         ],
+         [
+          "Too much volume and missing context both disable review.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Route by model confidence alone.",
+          "",
+          "Weight stakes: reversibility and cost.",
+          ""
+         ],
+         [
+          "Send every output to a human.",
+          "",
+          "Route by risk tier.",
+          ""
+         ],
+         [
+          "Show reviewers only the output.",
+          "",
+          "Show input, output and flag reason.",
+          ""
+         ],
+         [
+          "Use post-action audit for an irreversible denial.",
+          "",
+          "Use pre-action approval.",
+          ""
+         ]
+        ],
+        "c": [
+         "high confidence but irreversible",
+         "a reviewer overwhelmed with volume",
+         "a reversible low-cost action",
+         "a reviewer who sees only the output",
+         "plan-level approval"
+        ],
+        "x": [
+         [
+          "D5.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.5",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D5.4",
+      "en": "Ensure Compliance: Controls, Owners and Evidence",
+      "zh": "确保合规：控制、负责人与证据",
+      "children": [
+       {
+        "id": "D5.4.a",
+        "en": "Ensure Compliance: Controls, Owners and Evidence",
+        "zh": "确保合规：控制、负责人与证据",
+        "s": "A team holds a Claude Enterprise license and says the CUI workload is covered. FedRAMP means only authorized routes qualify, and a license count is not an authorization.",
+        "sz": "确保合规：控制、负责人与证据",
+        "f": [
+         [
+          "Compliance filters routes first. The route is a prerequisite, not proof.",
+          "g"
+         ],
+         [
+          "Every obligation needs a control, a named owner and continuously updated evidence.",
+          "g"
+         ],
+         [
+          "FedRAMP: only authorized routes. A Claude Enterprise license is not compliant.",
+          "g"
+         ],
+         [
+          "EU residency: pin the region per request, on a cloud-provider route. Never accept a default or global endpoint.",
+          "g"
+         ],
+         [
+          "Not used for training is not the same as not retained.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Rely on a Claude Enterprise license for CUI.",
+          "",
+          "Use an authorized FedRAMP route.",
+          ""
+         ],
+         [
+          "Name a control with no owner or evidence.",
+          "",
+          "Fill all three.",
+          ""
+         ],
+         [
+          "Accept a default region on a cloud route.",
+          "",
+          "Set the region explicitly.",
+          ""
+         ],
+         [
+          "Choose the route for lowest cost first.",
+          "",
+          "Let governance exclude options first.",
+          ""
+         ]
+        ],
+        "c": [
+         "CUI or FedRAMP",
+         "EU residency",
+         "HIPAA PHI",
+         "a control register",
+         "a route chosen for convenience"
+        ],
+        "x": [
+         [
+          "D3.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.6",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D5.5",
+      "en": "Apply Ethical AI Principles: Fairness and Transparency",
+      "zh": "运用 AI 伦理原则：公平与透明",
+      "children": [
+       {
+        "id": "D5.5.a",
+        "en": "Apply Ethical AI Principles: Fairness and Transparency",
+        "zh": "运用 AI 伦理原则：公平与透明",
+        "s": "The vendor ran a bias evaluation, so the team treats fairness as handled. The vendor never saw your corpus, framing, examples or routing, and those create skew you own.",
+        "sz": "运用 AI 伦理原则：公平与透明",
+        "f": [
+         [
+          "Four injection points: corpus, prompt framing, few-shot examples, downstream routing.",
+          "g"
+         ],
+         [
+          "A vendor bias evaluation does not cover your corpus, framing, examples or routing.",
+          "g"
+         ],
+         [
+          "One decision log serves the affected user, the regulator, and the dev team.",
+          "g"
+         ],
+         [
+          "Log input, retrieved IDs, prompt version, example set, output, routing path. Make it replayable.",
+          "g"
+         ],
+         [
+          "Report by sub-group, not only overall. The decision log is itself sensitive.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "The vendor ran a bias evaluation, so it is handled.",
+          "",
+          "Instrument and monitor the four injection points.",
+          ""
+         ],
+         [
+          "Frame the prompt as flag suspicious applications.",
+          "",
+          "Use neutral framing and test its effect.",
+          ""
+         ],
+         [
+          "Report overall accuracy only.",
+          "",
+          "Break down by sub-group.",
+          ""
+         ],
+         [
+          "Store outputs without inputs.",
+          "",
+          "Log the whole path for replay.",
+          ""
+         ]
+        ],
+        "c": [
+         "the vendor evaluated bias",
+         "prompt wording that implies suspicion",
+         "a single-region corpus",
+         "a routing step with no log",
+         "a denial that needs a reason"
+        ],
+        "x": [
+         [
+          "D5.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.6",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "D6",
+    "en": "Stakeholder Alignment & Lifecycle",
+    "zh": "干系人对齐与生命周期",
+    "children": [
+     {
+      "id": "D6.1",
+      "en": "Run Discovery as Structured Elicitation",
+      "zh": "把需求调研做成结构化的信息获取",
+      "children": [
+       {
+        "id": "D6.1.a",
+        "en": "Run Discovery as Structured Elicitation",
+        "zh": "把需求调研做成结构化的信息获取",
+        "s": "The architect proposes a design mid-call. The stakeholder agrees, the questions stop, and a hidden constraint surfaces weeks later. Do not propose a solution before all four question categories are asked.",
+        "sz": "把需求调研做成结构化的信息获取",
+        "f": [
+         [
+          "Four question categories: must do, must not do, must cost, must prove.",
+          "g"
+         ],
+         [
+          "Stakeholders rarely volunteer the must-not-do. Ask for it.",
+          "g"
+         ],
+         [
+          "Experience words are a signal to dig deeper. Ask what would break it.",
+          "g"
+         ],
+         [
+          "Translation table: their words, implied constraint, architecture decision, assumption to confirm.",
+          "g"
+         ],
+         [
+          "A requirement traces to a stakeholder statement. An untraceable assumption is the most dangerous kind.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Propose a design mid-call once the sponsor agrees.",
+          "",
+          "Keep asking until all four categories are covered.",
+          ""
+         ],
+         [
+          "Record a casual remark as a confirmed requirement.",
+          "",
+          "Label it an assumption to confirm.",
+          ""
+         ],
+         [
+          "Skip the must-not-do bucket.",
+          "",
+          "Ask for prohibited actions and human-only cases.",
+          ""
+         ],
+         [
+          "Accept \"fast and simple\" as written.",
+          "",
+          "Translate into p95 and handoff rules.",
+          ""
+         ]
+        ],
+        "c": [
+         "a stakeholder who agrees too quickly",
+         "words like seamless or just a quick check",
+         "a regulated setting",
+         "a missing cost ceiling",
+         "an offhand remark"
+        ],
+        "x": [
+         [
+          "D6.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.6",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D6.2",
+      "en": "Frame Trade-offs for an Informed Decision",
+      "zh": "为知情决策说明取舍",
+      "children": [
+       {
+        "id": "D6.2.a",
+        "en": "Frame Trade-offs for an Informed Decision",
+        "zh": "为知情决策说明取舍",
+        "s": "A readout answers the question asked: per-call cost. Nobody converted it to monthly cost at production scale, and nobody explained the cost of reversing the choice. A correct answer is not the same as an informed approval.",
+        "sz": "为知情决策说明取舍",
+        "f": [
+         [
+          "Each trade-off states: what we get, what we give up, the cost of reversing, and compliance effect.",
+          "g"
+         ],
+         [
+          "The reversal cost is the part most readouts skip.",
+          "g"
+         ],
+         [
+          "A decision package: options, criteria, recommendation, residual risk.",
+          "g"
+         ],
+         [
+          "Convert technical figures into the stakeholder's units, such as monthly cost at production scale.",
+          "g"
+         ],
+         [
+          "Lead with business outcomes and state limitations honestly.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Answer only with the per-call cost.",
+          "",
+          "Convert to monthly cost at production scale.",
+          ""
+         ],
+         [
+          "Omit the cost of reversing.",
+          "",
+          "State it in the readout.",
+          ""
+         ],
+         [
+          "Hide limitations to win approval.",
+          "",
+          "State them honestly.",
+          ""
+         ],
+         [
+          "Cut logging for latency without a compliance note.",
+          "",
+          "State the compliance effect.",
+          ""
+         ]
+        ],
+        "c": [
+         "a per-call number",
+         "logging cut for speed",
+         "a single route versus multi-platform",
+         "a recommendation with no options",
+         "a regulated deployment"
+        ],
+        "x": [
+         [
+          "D6.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D6.3",
+      "en": "Build Feedback Loops and SLAs",
+      "zh": "建立反馈闭环与 SLA",
+      "children": [
+       {
+        "id": "D6.3.a",
+        "en": "Build Feedback Loops and SLAs",
+        "zh": "建立反馈闭环与 SLA",
+        "s": "An eval score has declined for six weeks. No error-rate alert fired because errors did not change. Strong observability is not a feedback loop until someone owns the trigger.",
+        "sz": "建立反馈闭环与 SLA",
+        "f": [
+         [
+          "A feedback loop is signals, triage, decide, act, review, built on observability.",
+          "g"
+         ],
+         [
+          "An SLA states what is measured, what counts as breach, and what breach triggers.",
+          "g"
+         ],
+         [
+          "Every threshold traces to a source: discovery, business criticality, eval criteria.",
+          "g"
+         ],
+         [
+          "Triage: noise, internal monitoring, architect review, stakeholder review. Internal monitoring needs a real change.",
+          "g"
+         ],
+         [
+          "Regulated deployments need calendar-triggered checkpoints even when metrics are green.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Rely on an error-rate alert for a slow quality decline.",
+          "",
+          "Set a trend trigger with an owner.",
+          ""
+         ],
+         [
+          "Use error rate to judge a prompt change.",
+          "",
+          "Use eval checks in the pre-release gate.",
+          ""
+         ],
+         [
+          "Pick SLA thresholds by feel.",
+          "",
+          "Trace each to its source.",
+          ""
+         ],
+         [
+          "Wait for metrics to turn red in a regulated deployment.",
+          "",
+          "Schedule calendar-triggered audits.",
+          ""
+         ]
+        ],
+        "c": [
+         "a metric declining for weeks with no alert",
+         "a one-off event with a known cause",
+         "cost over the agreed threshold",
+         "a regulated checkpoint",
+         "an SLA threshold with no source"
+        ],
+        "x": [
+         [
+          "D4.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.4",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D6.4",
+      "en": "Document for Handoff and Audit",
+      "zh": "为交接与审计撰写文档",
+      "children": [
+       {
+        "id": "D6.4.a",
+        "en": "Document for Handoff and Audit",
+        "zh": "为交接与审计撰写文档",
+        "s": "A detailed architecture diagram shows what the system is. A successor changes the context strategy for performance and silently breaks a data-residency constraint, because the diagram never said why.",
+        "sz": "为交接与审计撰写文档",
+        "f": [
+         [
+          "Completeness test: could a competent architect who was absent safely modify the system?",
+          "g"
+         ],
+         [
+          "Record dated decisions, rejected alternatives, trade-offs, owners, evidence, audit readiness.",
+          "g"
+         ],
+         [
+          "Classify by primary reader and function: handoff or compliance, intent or evidence.",
+          "g"
+         ],
+         [
+          "The decision log is handoff and intent. The control register is compliance and evidence.",
+          "g"
+         ],
+         [
+          "A diagram shows what, not why. Never rely on it alone.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Hand over only a detailed diagram.",
+          "",
+          "Add the decision log with rejected options.",
+          ""
+         ],
+         [
+          "File the decision log as compliance evidence.",
+          "",
+          "Classify it as handoff and intent.",
+          ""
+         ],
+         [
+          "Document assumptions as facts.",
+          "",
+          "Label them with owners.",
+          ""
+         ],
+         [
+          "Accept a verbal assurance as evidence.",
+          "",
+          "Link written evidence.",
+          ""
+         ]
+        ],
+        "c": [
+         "a diagram with no rationale",
+         "a successor changing a constraint",
+         "a compliance reviewer",
+         "a decision log",
+         "a control register"
+        ],
+        "x": [
+         [
+          "D6.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.1",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D6.5",
+      "en": "Manage the Solution Lifecycle and Outcome Documentation",
+      "zh": "管理方案生命周期与成果文档",
+      "children": [
+       {
+        "id": "D6.5.a",
+        "en": "Manage the Solution Lifecycle and Outcome Documentation",
+        "zh": "管理方案生命周期与成果文档",
+        "s": "The outcome document is written from call volume, latency and error rate. Those prove the system ran, not that it changed anything. A CFO needs before and after business metrics backed by an auditable control.",
+        "sz": "管理方案生命周期与成果文档",
+        "f": [
+         [
+          "Lifecycle: discovery, design, handoff, monitoring, iteration.",
+          "g"
+         ],
+         [
+          "Outcome doc fields: scope, metric before, metric after, auditable control, measurement owner.",
+          "g"
+         ],
+         [
+          "Never select reuse potential. It is Partner Track and out of scope.",
+          "g"
+         ],
+         [
+          "Technical metrics prove the system ran. They do not prove it changed anything.",
+          "g"
+         ],
+         [
+          "Phase gate: if the data is thin, name an owner and a completion date.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Fill the outcome doc with call volume and latency.",
+          "",
+          "Use before and after business metrics.",
+          ""
+         ],
+         [
+          "Select the reuse-potential field.",
+          "",
+          "Use before, after, control, owner.",
+          ""
+         ],
+         [
+          "Publish a conclusion on early data.",
+          "",
+          "Name an owner and schedule a milestone.",
+          ""
+         ],
+         [
+          "Pick the primary route for latency.",
+          "",
+          "Governance decides primary.",
+          ""
+         ]
+        ],
+        "c": [
+         "an outcome document",
+         "technical metrics offered as value",
+         "a reuse-potential option",
+         "thin post-launch data",
+         "primary versus secondary route"
+        ],
+        "x": [
+         [
+          "D6.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D6.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D1.6",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "D7",
+    "en": "Developer Enablement & Operations",
+    "zh": "开发者赋能与运维",
+    "children": [
+     {
+      "id": "D7.1",
+      "en": "Configure Claude Tools and Environments for Teams",
+      "zh": "为团队配置 Claude 工具与环境",
+      "children": [
+       {
+        "id": "D7.1.a",
+        "en": "Configure Claude Tools and Environments for Teams",
+        "zh": "为团队配置 Claude 工具与环境",
+        "s": "A shared Skill is pushed to every team as a flat package with no version and no rollback. One bad edit reaches everyone, and bad output continues while the team fixes it by hand. Any shared asset needs a version, an owner and a rollback path.",
+        "sz": "为团队配置 Claude 工具与环境",
+        "f": [
+         [
+          "Environment is one shared baseline: CLAUDE.md, tools, MCP servers, permissions.",
+          "g"
+         ],
+         [
+          "Roll out with a champion per department first, then small waves.",
+          "g"
+         ],
+         [
+          "Set a cost policy before the first bill: default model, allowlist, effort guidance, per-person caps.",
+          "g"
+         ],
+         [
+          "Skill decision order: program caller means API Skill, repo asset means project Skill, versioning and rollback means plugin, otherwise org Skill.",
+          "g"
+         ],
+         [
+          "Any shared asset needs a version, an owner and a rollback path.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Push a shared Skill as a flat package.",
+          "",
+          "Use a versioned plugin with rollback.",
+          ""
+         ],
+         [
+          "Decide by audience size alone.",
+          "",
+          "Ask whether versioning and rollback are needed.",
+          ""
+         ],
+         [
+          "Use centrally managed settings as Skill distribution.",
+          "",
+          "Treat it as a separate settings channel.",
+          ""
+         ],
+         [
+          "Turn everyone on at once.",
+          "",
+          "Champion first, then waves.",
+          ""
+         ]
+        ],
+        "c": [
+         "a Skill for the whole org",
+         "fast rollback required",
+         "a program calling a Skill",
+         "a coding convention in a repo",
+         "cost policy not set"
+        ],
+        "x": [
+         [
+          "D2.5",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.7",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D7.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D5.1",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D7.2",
+      "en": "Improve Developer Workflows",
+      "zh": "改进开发者工作流",
+      "children": [
+       {
+        "id": "D7.2.a",
+        "en": "Improve Developer Workflows",
+        "zh": "改进开发者工作流",
+        "s": "Tests are green and review is approved, but the author cannot explain how one input is handled. Pause the merge. The missing control is the checklist's understanding and security dimensions, not a faster model.",
+        "sz": "改进开发者工作流",
+        "f": [
+         [
+          "Put assistance inside the existing workflow, not in a side chat.",
+          "g"
+         ],
+         [
+          "An AI flag is input, not a conclusion. The human decides.",
+          "g"
+         ],
+         [
+          "Four checklist dimensions: correctness, security, maintainability, human understanding.",
+          "g"
+         ],
+         [
+          "Automate checklist items into tests and evals every change must pass.",
+          "g"
+         ],
+         [
+          "Two adoption failures: uneven adoption and staying at simple chat.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Approve because tests are green.",
+          "",
+          "Check the understanding and security dimensions.",
+          ""
+         ],
+         [
+          "Fix a gap in understanding with a faster model.",
+          "",
+          "Pause until the author can explain the input.",
+          ""
+         ],
+         [
+          "Add a linter for a security question.",
+          "",
+          "Use the checklist dimension.",
+          ""
+         ],
+         [
+          "Treat having a license as adoption.",
+          "",
+          "Move beyond simple chat to tools and Skills.",
+          ""
+         ]
+        ],
+        "c": [
+         "tests green and review approved",
+         "an author who cannot explain an input",
+         "a few heavy users and many non-users",
+         "chat-only usage",
+         "generated code merged without a checklist"
+        ],
+        "x": [
+         [
+          "D7.1",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D7.3",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.2",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.1",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "D7.3",
+      "en": "Support Debugging and Operations",
+      "zh": "支持调试与运维",
+      "children": [
+       {
+        "id": "D7.3.a",
+        "en": "Support Debugging and Operations",
+        "zh": "支持调试与运维",
+        "s": "Traffic is flat but cost doubled. The first checks are the per-request model tier and the cache-hit rate. Teach the path so the team handles it next time, and do not fight every fire yourself.",
+        "sz": "支持调试与运维",
+        "f": [
+         [
+          "Translate symptoms into architectural root causes and teach the path.",
+          "g"
+         ],
+         [
+          "Quality down, no code change: rerun the eval set and check model, prompt and corpus.",
+          "g"
+         ],
+         [
+          "Latency spike: trace the slowest link: tokens, slowest tool call, cache behavior.",
+          "g"
+         ],
+         [
+          "Cost up with flat usage: check per-request model tier and cache-hit rate.",
+          "g"
+         ],
+         [
+          "Build autonomy with a runbook and an escalation path.",
+          "g"
+         ]
+        ],
+        "t": [
+         [
+          "Raise the model tier for a quiet quality decline.",
+          "",
+          "Rerun the eval and check drift.",
+          ""
+         ],
+         [
+          "Disable caching to debug cost.",
+          "",
+          "Check cache-hit rate first.",
+          ""
+         ],
+         [
+          "Roll back an unchanged system.",
+          "",
+          "Read the givens as eliminations.",
+          ""
+         ],
+         [
+          "Fix every incident personally.",
+          "",
+          "Leave a runbook and escalation path.",
+          ""
+         ]
+        ],
+        "c": [
+         "quality declining with no code change",
+         "latency spiking",
+         "intermittent tool failures",
+         "cost doubled, volume flat",
+         "a runbook with no entry"
+        ],
+        "x": [
+         [
+          "D4.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D3.4",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D4.6",
+          "Related mission",
+          "相关任务"
+         ],
+         [
+          "D7.2",
+          "Related mission",
+          "相关任务"
+         ]
+        ],
+        "src": [
+         "g",
+         "m"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "g": {
+   "t": "CCAR-P Exam Guide v1.0",
+   "u": "",
+   "k": "guide"
+  },
+  "m": {
+   "t": "CCAR-P course module",
+   "u": "",
+   "k": "course"
+  }
+ }
+}

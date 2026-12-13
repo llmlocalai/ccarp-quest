@@ -1,0 +1,363 @@
+{
+ "id": "D1.6",
+ "domain": "D1",
+ "title": "Align Solutions to Business Value Pillars",
+ "zh": "让方案对齐业务价值支柱",
+ "guide": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs).",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "A pilot of 300 requests cost $0.02 each. Production will see 2 million requests a month with a long tail of input length. The sponsor wants a monthly cost estimate before approving the build. Multiplying by the average is the trap.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Sizing, feasibility, ROI",
+   "body": [
+    "Three sequential questions, each feeding the next, all landing in the SOW: **can we afford to run it, can we build it, and is it worth it?** Sizing answers the first. Feasibility answers the second. ROI by five value pillars answers the third.",
+    "The pillars are **efficiency, transformation, productivity, solution cost and performance SLAs.** A solution that cannot be tied to one of them has no business case."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "How to size, judge feasibility and compute ROI",
+   "body": [
+    "**Sizing.** Get call volume from the business owner, not from sampled logs, and count follow-up calls in multi-turn conversations. Compute tokens per request as a distribution. Monthly cost is input tokens times input price plus output tokens times output price, cached tokens at the cache-read price, plus cache-write cost, compared to the budget cap. Run sensitivity: double call volume and shift tokens toward the long tail. If over budget, change the architecture before writing code.",
+    "**Feasibility.** Go from business goal to capability list to owner per capability to boundary conditions to SOW scope clauses. Reach one of three conclusions: feasible as scoped (write assumptions), feasible with constraints (name each constraint and its failure mode), or not feasible (name the binding constraint and what scope reduction would flip it). Name the one load-bearing constraint.",
+    "**ROI.** Baseline in business units from the owner's real data. State the expected state in the same unit, keeping residual human-in-the-loop labor. Subtract run cost from the sizing model. Compute payback including build cost, with a sensitivity check."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S8 runs a classifier 50,000 times a day, and the sponsor expects 2 million requests a month in production. The estimate models the token distribution at that volume, includes cache writes and reads, runs sensitivity on volume and the long tail, and compares against the cost ceiling."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Three classic mistakes: an estimated baseline instead of a measured one, HITL designed in but modeled as fully automated, and run cost computed off the average. \"Average\" in a cost or latency stem is almost always the trap."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Size from volume times the token distribution, not the average. A long tail can skew averages two to three times.",
+   "zh": "用调用量乘以 token 分布来估算，不用平均值。长尾可使平均值偏差两到三倍。"
+  },
+  {
+   "en": "Get call volume from the business owner and count follow-up calls in multi-turn conversations.",
+   "zh": "调用量向业务负责人要，并计入多轮对话的后续调用。"
+  },
+  {
+   "en": "Run sensitivity: double the volume and shift tokens toward the long tail. Over budget means change the architecture first.",
+   "zh": "做敏感性分析：调用量翻倍、token 向长尾偏移。超预算就先改架构。"
+  },
+  {
+   "en": "Reach a feasibility conclusion and name the load-bearing constraint.",
+   "zh": "给出可行性结论并指出关键约束。"
+  },
+  {
+   "en": "Compute ROI with the five pillars: measured baseline, residual HITL labor, run cost from the model, payback with sensitivity.",
+   "zh": "用五个价值支柱算 ROI：实测基线、保留人工成本、模型算出的运行成本、带敏感性的回收期。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Multiply 2 million requests by the pilot average of $0.02.",
+   "move": "Model cost from the token distribution at production volume.",
+   "why": "Average is almost always the trap in cost stems.",
+   "mis": "M10"
+  },
+  {
+   "trap": "Use the median request cost to exclude outliers.",
+   "move": "Include the tail.",
+   "why": "The tail is where the cost surprises are.",
+   "mis": "M10"
+  },
+  {
+   "trap": "Defer the estimate until production data exists.",
+   "move": "Estimate before approving the build.",
+   "why": "Over-budget findings are cheapest before code.",
+   "mis": "M6"
+  },
+  {
+   "trap": "Use an estimated baseline for ROI.",
+   "move": "Measure the baseline from the owner's real data.",
+   "why": "An estimated baseline invalidates payback."
+  }
+ ],
+ "cues": [
+  "pilot average cost",
+  "production volume far larger than the pilot",
+  "long-tail input length",
+  "sponsor asks for a monthly estimate",
+  "ROI claim without a measured baseline"
+ ],
+ "scene": {
+  "title": "Cost model at production volume",
+  "nodes": [
+   {
+    "id": "pilot",
+    "x": 110,
+    "y": 100,
+    "w": 180,
+    "label": "Pilot",
+    "sub": "300 requests, $0.02 avg",
+    "kind": "box"
+   },
+   {
+    "id": "avg",
+    "x": 110,
+    "y": 300,
+    "w": 180,
+    "label": "x 2M requests",
+    "sub": "average trap",
+    "kind": "alert"
+   },
+   {
+    "id": "dist",
+    "x": 400,
+    "y": 100,
+    "w": 230,
+    "label": "Token distribution",
+    "sub": "input and output, long tail",
+    "kind": "store"
+   },
+   {
+    "id": "cache",
+    "x": 680,
+    "y": 100,
+    "w": 210,
+    "label": "Cache writes and reads",
+    "sub": "priced separately",
+    "kind": "tool"
+   },
+   {
+    "id": "sens",
+    "x": 640,
+    "y": 300,
+    "w": 250,
+    "label": "Sensitivity",
+    "sub": "double volume, heavy tail",
+    "kind": "gate"
+   },
+   {
+    "id": "cap",
+    "x": 880,
+    "y": 300,
+    "w": 150,
+    "label": "Budget cap",
+    "sub": "compare",
+    "kind": "gate"
+   },
+   {
+    "id": "arch",
+    "x": 420,
+    "y": 470,
+    "w": 280,
+    "label": "Over budget: change the architecture",
+    "sub": "scope, tier, caching, batching",
+    "kind": "box"
+   },
+   {
+    "id": "roi",
+    "x": 850,
+    "y": 470,
+    "w": 190,
+    "label": "ROI",
+    "sub": "five pillars, payback",
+    "kind": "tool"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "pilot",
+    "to": "avg",
+    "dashed": true
+   },
+   {
+    "id": "e2",
+    "from": "pilot",
+    "to": "dist"
+   },
+   {
+    "id": "e3",
+    "from": "dist",
+    "to": "cache"
+   },
+   {
+    "id": "e4",
+    "from": "cache",
+    "to": "sens"
+   },
+   {
+    "id": "e5",
+    "from": "sens",
+    "to": "cap"
+   },
+   {
+    "id": "e6",
+    "from": "cap",
+    "to": "arch"
+   },
+   {
+    "id": "e7",
+    "from": "cap",
+    "to": "roi"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "pilot"
+    ],
+    "hi": [
+     "pilot"
+    ],
+    "caption": "Pilot: $0.02 each"
+   },
+   {
+    "line": 2,
+    "show": [
+     "avg",
+     "e1"
+    ],
+    "bad": [
+     "avg"
+    ],
+    "caption": "Average x volume: the trap"
+   },
+   {
+    "line": 3,
+    "show": [
+     "dist",
+     "e2"
+    ],
+    "ok": [
+     "dist"
+    ],
+    "caption": "Use the distribution"
+   },
+   {
+    "line": 5,
+    "show": [
+     "cache",
+     "e3"
+    ],
+    "hi": [
+     "cache"
+    ],
+    "caption": "Cache writes and reads"
+   },
+   {
+    "line": 6,
+    "show": [
+     "sens",
+     "e4"
+    ],
+    "hi": [
+     "sens"
+    ],
+    "caption": "Sensitivity"
+   },
+   {
+    "line": 7,
+    "show": [
+     "cap",
+     "e5"
+    ],
+    "hi": [
+     "cap"
+    ],
+    "caption": "Compare to the cap"
+   },
+   {
+    "line": 8,
+    "show": [
+     "arch",
+     "e6"
+    ],
+    "ok": [
+     "arch"
+    ],
+    "caption": "Over budget: change design"
+   },
+   {
+    "line": 9,
+    "show": [
+     "roi",
+     "e7"
+    ],
+    "ok": [
+     "roi"
+    ],
+    "caption": "ROI by pillars"
+   }
+  ]
+ },
+ "narration": [
+  "A pilot of three hundred requests cost two cents each.",
+  "Production will handle two million requests a month, with a long tail of input length.",
+  "Multiplying two million by two cents is the trap. Average is almost always the trap.",
+  "Model the token distribution instead, with input and output priced separately.",
+  "Include cache writes and cache reads. Writes cost more than normal input and reads cost a small fraction.",
+  "Then run sensitivity: double the volume and shift tokens toward the long tail.",
+  "Compare the result against the budget cap. If it is over, change the architecture before writing code.",
+  "Next, feasibility. Give one of three conclusions, and name the one load-bearing constraint.",
+  "Then ROI across five pillars: efficiency, transformation, productivity, cost, and performance SLAs.",
+  "Use a measured baseline, keep the human review labor in the model, and include build cost in payback."
+ ],
+ "narrationZh": [
+  "三百次请求的试点，每次花费两美分。",
+  "生产环境每月两百万次请求，输入长度有长尾。",
+  "把两百万乘以两美分就是陷阱。\"平均\"几乎总是陷阱。",
+  "改为按 token 分布建模，输入和输出分别定价。",
+  "计入缓存写入和读取。写入比普通输入贵，读取只是一小部分。",
+  "然后做敏感性分析：调用量翻倍，token 向长尾偏移。",
+  "把结果和预算上限比较。超预算就在写代码前改架构。",
+  "接着是可行性。给出三种结论之一，并指出唯一的关键约束。",
+  "再按五个支柱算 ROI：效率、转型、生产力、成本和性能 SLA。",
+  "用实测基线，把人工复核成本留在模型里，回收期包含建设成本。"
+ ],
+ "cards": [
+  {
+   "q": "Which three questions do sizing, feasibility and ROI answer?",
+   "a": "Can we afford to run it, can we build it, is it worth it.",
+   "zh": "运行得起吗、做得出吗、值得吗。"
+  },
+  {
+   "q": "How do you compute monthly cost?",
+   "a": "Input tokens times input price plus output tokens times output price, cached tokens at cache-read price, plus cache-write cost, against the budget cap.",
+   "zh": "输入、输出按各自价格，缓存按读取价，加缓存写入成本，与预算上限比较。"
+  },
+  {
+   "q": "Name the five value pillars.",
+   "a": "Efficiency, transformation, productivity, solution cost, performance SLAs.",
+   "zh": "效率、转型、生产力、方案成本、性能 SLA。"
+  },
+  {
+   "q": "Three feasibility conclusions?",
+   "a": "Feasible as scoped (assumptions), feasible with constraints (each constraint and its failure mode), not feasible (binding constraint and the scope cut that flips it).",
+   "zh": "可行、带约束可行、不可行。"
+  },
+  {
+   "q": "Three classic ROI mistakes?",
+   "a": "Estimated baseline, HITL modeled as fully automated, run cost off the average.",
+   "zh": "估算基线、把人工复核当全自动、用平均值算运行成本。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D4.5",
+  "D6.2",
+  "D1.1",
+  "D1.2"
+ ]
+}

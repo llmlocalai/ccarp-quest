@@ -1,0 +1,1639 @@
+[
+ {
+  "id": "D1.1-q1",
+  "scenario": "S10",
+  "tag": "D1 · Translate Business Problems",
+  "stem": "A budget analyst asks for an assistant that can \"answer anything about our obligations.\" The sponsor wants a design review next week. So far you know that questions will be about public obligation data, and that figures may reach a CFO briefing. Nothing else has been pinned down.",
+  "evidence": [
+   "sponsor ask: \"anything\"",
+   "data: public obligation extract (refresh cadence unknown)",
+   "consumer of output: a CFO briefing"
+  ],
+  "ask": "What should the architect do first?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Fix scope: pin the data boundary and refresh cadence, list the question shapes, and price a wrong figure.",
+    "ok": true,
+    "why": "Scope drift changes the architecture. Discovery comes before pattern."
+   },
+   {
+    "t": "Build an open-ended agent with every obligation tool so it can answer anything.",
+    "ok": false,
+    "why": "It builds for the wish, not a requirement, and over-builds.",
+    "mis": "M4"
+   },
+   {
+    "t": "Choose the largest model so accuracy is not a concern.",
+    "ok": false,
+    "why": "It solves model quality, which is not the risk the stem names.",
+    "mis": "M1"
+   },
+   {
+    "t": "Start with a chat interface so the sponsor can react.",
+    "ok": false,
+    "why": "The interface is the easy part; trust properties come first.",
+    "mis": "M6"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: step 1, discovery. The requirement is a wish.",
+    "定位：第 1 步，调研。需求只是愿望。"
+   ],
+   [
+    "Rule: pin the data boundary, question shapes and failure cost first.",
+    "规则：先定数据边界、问题类型和失败成本。"
+   ],
+   [
+    "Act: run the four discovery buckets before choosing a pattern.",
+    "行动：先做四类调研，再选模式。"
+   ]
+  ],
+  "takeaway": "A wish is not a requirement. Pin scope and failure cost before any pattern.",
+  "takeawayZh": "愿望不是需求。先定范围和失败成本，再选模式。"
+ },
+ {
+  "id": "D1.1-q2",
+  "scenario": "S3",
+  "tag": "D1 · Translate Business Problems",
+  "stem": "You are asked to design an invoice-intake assistant. Five document types arrive. Each follows a fixed sequence of extract, validate against the ERP, flag exceptions. Auditors must point to each approval step. A lead suggests starting with the model and prompt design this week.",
+  "evidence": [
+   "document types: 5",
+   "sequence: fixed",
+   "audit: each approval step visible"
+  ],
+  "ask": "Which ordering of decisions is best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Decompose the work, choose the pattern, name the reference architecture, then set touchpoints and model.",
+    "ok": true,
+    "why": "The four decisions in order; model choice comes last."
+   },
+   {
+    "t": "Choose the model first, then decide what it should own.",
+    "ok": false,
+    "why": "Reversed order causes rework; the model is a touchpoint.",
+    "mis": "M4"
+   },
+   {
+    "t": "Choose the entry point, then the pattern, then decompose the work.",
+    "ok": false,
+    "why": "Decomposition feeds the pattern; do it first."
+   },
+   {
+    "t": "Choose the reference architecture first, then discover requirements.",
+    "ok": false,
+    "why": "Discovery belongs before every design decision.",
+    "mis": "M6"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: sequencing of the four decisions.",
+    "定位：四个决策的顺序。"
+   ],
+   [
+    "Rule: decompose, pattern, reference architecture, touchpoints.",
+    "规则：分工、模式、参考架构、接入点。"
+   ],
+   [
+    "Act: begin with decomposition, defer the model.",
+    "行动：从分工开始，推迟选模型。"
+   ]
+  ],
+  "takeaway": "Decomposition comes before pattern; model and context come last.",
+  "takeawayZh": "分工在前，模式随后，模型与上下文最后。"
+ },
+ {
+  "id": "D1.1-q3",
+  "scenario": "S1",
+  "tag": "D1 · Translate Business Problems",
+  "stem": "During a first call, a benefits-agency director says the assistant \"just needs to read the application and route it, and caseworkers will check it anyway.\" Twenty minutes remain. You do not yet know whether routing follows a fixed rule or whether caseworker review is a mandatory authorization gate.",
+  "evidence": [
+   "director: \"caseworkers will check it anyway\"",
+   "time left: 20 minutes",
+   "unknown: fixed routing rule? mandatory review?"
+  ],
+  "ask": "What is the best next move?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Propose a routing-agent architecture now while the director is engaged.",
+    "ok": false,
+    "why": "Proposing before discovery is finished risks designing on a guess.",
+    "mis": "M6"
+   },
+   {
+    "t": "Continue through the four discovery buckets and probe the routing rule and whether review is a mandatory gate.",
+    "ok": true,
+    "why": "The requirements are not finished, so keep asking the right bucket."
+   },
+   {
+    "t": "Record routing and caseworker review as confirmed requirements and close the call.",
+    "ok": false,
+    "why": "A casual remark is not a confirmed requirement.",
+    "mis": "M6"
+   },
+   {
+    "t": "Ask for 50 sample applications so prompt testing can begin.",
+    "ok": false,
+    "why": "Testing prompts is premature before scope is known.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: discovery, step 1.",
+    "定位：调研，第 1 步。"
+   ],
+   [
+    "Rule: when requirements are unfinished, keep asking the right bucket.",
+    "规则：需求没完成就继续问对的类别。"
+   ],
+   [
+    "Act: probe rule-based routing and the review gate.",
+    "行动：追问路由规则和复核关卡。"
+   ]
+  ],
+  "takeaway": "Do not record a remark as a requirement. Keep discovering.",
+  "takeawayZh": "不要把随口一句话当成需求，继续调研。"
+ },
+ {
+  "id": "D1.1-q4",
+  "scenario": "S2",
+  "tag": "D1 · Translate Business Problems",
+  "stem": "A claims sponsor says the system must be \"safe.\" Your team drafts a design that adds a larger model, a review prompt and extra logging. In review, the security lead asks which requirement each addition satisfies, and nobody can say.",
+  "evidence": [
+   "additions: larger model, review prompt, extra logging",
+   "requirement mapping: none"
+  ],
+  "ask": "What is the best response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep all three additions since each improves safety somewhat.",
+    "ok": false,
+    "why": "It is heavier than needed without a driving requirement.",
+    "mis": "M4"
+   },
+   {
+    "t": "Replace logging with a stronger review prompt.",
+    "ok": false,
+    "why": "It swaps one unmapped element for another.",
+    "mis": "M2"
+   },
+   {
+    "t": "Return to discovery: turn safe into must-do, must-not, must-cost and must-prove statements, then map each design element to one.",
+    "ok": true,
+    "why": "Each element should trace to a stated requirement."
+   },
+   {
+    "t": "Ask the security lead to define the model size.",
+    "ok": false,
+    "why": "It hands the root problem to the wrong owner.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: discovery and traceability.",
+    "定位：调研与可追溯。"
+   ],
+   [
+    "Rule: every element traces to a requirement.",
+    "规则：每个设计元素都对应一条需求。"
+   ],
+   [
+    "Act: rebuild the requirement statements.",
+    "行动：重建需求陈述。"
+   ]
+  ],
+  "takeaway": "If you cannot name the requirement a design element serves, you have not finished discovery.",
+  "takeawayZh": "说不出某个设计元素对应哪条需求，说明调研没做完。"
+ },
+ {
+  "id": "D1.1-q5",
+  "scenario": "S10",
+  "tag": "D1 · Translate Business Problems",
+  "stem": "Review the answer a candidate gave to \"design an obligation Q&A solution\": entry point is a internal web app, pattern is a routing workflow for the three question shapes, decomposition has Claude phrasing answers while tools fetch figures, model default Sonnet with progressive context. No human step is mentioned. The figures reach a CFO briefing.",
+  "evidence": [
+   "entry point: internal web app",
+   "pattern: routing workflow",
+   "decomposition: tools fetch figures",
+   "human in the loop: not mentioned"
+  ],
+  "ask": "Which of the five decisions is missing?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Entry point: it should be Claude Code.",
+    "ok": false,
+    "why": "Claude Code is for engineers and never a product backend.",
+    "mis": "M1"
+   },
+   {
+    "t": "Pattern: it should be an agent.",
+    "ok": false,
+    "why": "Enumerable question shapes call for a workflow.",
+    "mis": "M8"
+   },
+   {
+    "t": "Model: it should be the largest tier.",
+    "ok": false,
+    "why": "Default Sonnet; move up only when eval shows a gap.",
+    "mis": "M4"
+   },
+   {
+    "t": "Human in the loop: a person should check figures before they reach a CFO briefing or the validator should flag low confidence.",
+    "ok": true,
+    "why": "Each wrong answer misses exactly one decision; this one misses the human gate."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: the five-decision check.",
+    "定位：五个决策检查。"
+   ],
+   [
+    "Rule: all five must be present.",
+    "规则：五个都要有。"
+   ],
+   [
+    "Act: add the human gate.",
+    "行动：补上人工关卡。"
+   ]
+  ],
+  "takeaway": "Run the five-decision check: the missing decision is the flaw.",
+  "takeawayZh": "用五个决策检查：缺的那个就是缺陷。"
+ },
+ {
+  "id": "D1.2-q1",
+  "scenario": "S4",
+  "tag": "D1 · End-to-End Architectures",
+  "stem": "A retail support assistant answers \"Where is my order?\" by retrieving from a vector index of order records refreshed every six hours. Customers report wrong delivery dates. Policy questions are answered well from documents.",
+  "evidence": [
+   "index refresh: every 6 hours",
+   "symptom: wrong delivery dates",
+   "policy answers: fine"
+  ],
+  "ask": "What is the most effective fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Refresh the index every 15 minutes.",
+    "ok": false,
+    "why": "It narrows the gap but keeps the wrong architecture.",
+    "mis": "M9"
+   },
+   {
+    "t": "Switch to a stronger embedding model.",
+    "ok": false,
+    "why": "Embeddings do not make stale data current.",
+    "mis": "M9"
+   },
+   {
+    "t": "Replace retrieval for order status with a tool call to the order-management API, and keep retrieval for policy documents.",
+    "ok": true,
+    "why": "Live state belongs in a tool call to the system of record."
+   },
+   {
+    "t": "Add a similarity threshold below which the assistant declines.",
+    "ok": false,
+    "why": "It hides the symptom and does not return correct dates.",
+    "mis": "M9"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: status data served by retrieval.",
+    "分类：用检索提供状态数据。"
+   ],
+   [
+    "Rule: live state is a tool call.",
+    "规则：实时状态用工具调用。"
+   ],
+   [
+    "Act: route status to the API.",
+    "行动：把状态问题路由到 API。"
+   ]
+  ],
+  "takeaway": "Status, inventory, balance or queue plus retrieval means fix the architecture.",
+  "takeawayZh": "状态、库存、余额、队列加检索，要修架构而不是索引。"
+ },
+ {
+  "id": "D1.2-q2",
+  "scenario": "S3",
+  "tag": "D1 · End-to-End Architectures",
+  "stem": "A document pipeline extracts fields from five invoice types. Clean documents succeed 98% of the time. The team reports an overall success rate that matches the clean rate. Edge-case documents fail silently and flow into the ERP.",
+  "evidence": [
+   "clean-document success: 98%",
+   "edge-case handling: none",
+   "downstream: writes to ERP"
+  ],
+  "ask": "Which design change addresses the typical failure of this architecture?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Switch the extractor to a larger model.",
+    "ok": false,
+    "why": "It does not create an exception path.",
+    "mis": "M4"
+   },
+   {
+    "t": "Retry the extraction three times and take the majority.",
+    "ok": false,
+    "why": "It does not detect bad extractions that look confident.",
+    "mis": "M3"
+   },
+   {
+    "t": "Add confidence scores and an exception path that sends low-confidence extractions to a human, and put edge cases in the eval set.",
+    "ok": true,
+    "why": "A document pipeline needs an exception path and measured edge cases."
+   },
+   {
+    "t": "Add logging of every extraction for a monthly review.",
+    "ok": false,
+    "why": "Detective control; bad data already reached the ERP.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: document pipeline failure, no exception path.",
+    "分类：文档流水线失败，没有异常路径。"
+   ],
+   [
+    "Rule: confidence plus human gate for low confidence.",
+    "规则：置信度加低置信度人工关卡。"
+   ],
+   [
+    "Act: add the exception route.",
+    "行动：加异常路径。"
+   ]
+  ],
+  "takeaway": "Every document pipeline needs an exception path to a human.",
+  "takeawayZh": "每条文档流水线都需要通向人工的异常路径。"
+ },
+ {
+  "id": "D1.2-q3",
+  "scenario": "S4",
+  "tag": "D1 · End-to-End Architectures",
+  "stem": "A team combines retrieval for policy questions with an API tool for order status. They report a 93% overall eval score and ship. Later, order-status answers fail often when customers ask two questions in one message.",
+  "evidence": [
+   "overall eval: 93%",
+   "composite system: retrieval plus tool",
+   "failures: mixed questions"
+  ],
+  "ask": "What most directly would have exposed the problem?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A higher overall pass threshold.",
+    "ok": false,
+    "why": "A threshold on the average does not reveal a component.",
+    "mis": "M11"
+   },
+   {
+    "t": "More logging of response length.",
+    "ok": false,
+    "why": "Length does not show routing or intent failures.",
+    "mis": "M3"
+   },
+   {
+    "t": "A separate eval set for each component, including routing accuracy and mixed-intent messages.",
+    "ok": true,
+    "why": "A healthy overall score can hide one failing component."
+   },
+   {
+    "t": "A larger model for the router.",
+    "ok": false,
+    "why": "Heavier without evidence the router model is the cause.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: combined architecture hiding a failure.",
+    "分类：组合架构掩盖了失败。"
+   ],
+   [
+    "Rule: separate eval per component.",
+    "规则：每个组件单独评测。"
+   ],
+   [
+    "Act: score routing separately.",
+    "行动：单独给路由打分。"
+   ]
+  ],
+  "takeaway": "Give each combined architecture its own eval set.",
+  "takeawayZh": "给组合的每个架构各自的评测集。"
+ },
+ {
+  "id": "D1.2-q4",
+  "scenario": "S9",
+  "tag": "D1 · End-to-End Architectures",
+  "stem": "A research assistant loads a 400-page section-numbered policy library into every request. Each question cites two or three sections. Costs are high and answers sometimes cite the wrong section.",
+  "evidence": [
+   "library: 400 pages, section-numbered",
+   "relevant per question: 2 to 3 sections",
+   "problems: cost and wrong citations"
+  ],
+  "ask": "Which design addresses both problems?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Retrieve only the relevant sections per question using hierarchical chunking that keeps each section path.",
+    "ok": true,
+    "why": "It cuts the loaded context and keeps citations tied to section paths."
+   },
+   {
+    "t": "Enable prompt caching on the full library.",
+    "ok": false,
+    "why": "Caching lowers cost of a repeated prefix but does not fix wrong citations.",
+    "mis": "M1"
+   },
+   {
+    "t": "Add an instruction to cite only the most relevant section.",
+    "ok": false,
+    "why": "Instruction does not fix a structure problem.",
+    "mis": "M2"
+   },
+   {
+    "t": "Move to a model with a larger window.",
+    "ok": false,
+    "why": "More room does not reduce waste or misciting.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: monolithic context with two problems.",
+    "分类：整体上下文带来两个问题。"
+   ],
+   [
+    "Rule: the right option fixes all problems in the stem.",
+    "规则：正确选项解决题干所有问题。"
+   ],
+   [
+    "Act: hierarchical retrieval.",
+    "行动：层级检索。"
+   ]
+  ],
+  "takeaway": "Count the problems in the stem. The right option fixes all of them.",
+  "takeawayZh": "数一数题干有几个问题，正确选项全部解决。"
+ },
+ {
+  "id": "D1.2-q5",
+  "scenario": "S10",
+  "tag": "D1 · End-to-End Architectures",
+  "stem": "The obligation Q&A design routes questions to three tool paths. The output is a figure that may reach a CFO briefing. The team asks what the output stage should contain.",
+  "evidence": [
+   "output: dollar figures",
+   "consumer: CFO briefing",
+   "figures must be traceable and dated"
+  ],
+  "ask": "Which output design best fits? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "A system prompt line saying never invent a number.",
+    "ok": false,
+    "why": "Instruction, not structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "A weekly review of a random sample of answers.",
+    "ok": false,
+    "why": "Detective, not preventive.",
+    "mis": "M3"
+   },
+   {
+    "t": "A structured output contract that includes the figure, the source and the data-as-of date.",
+    "ok": true,
+    "why": "The number must be traceable and clearly dated."
+   },
+   {
+    "t": "A validator that checks the stated figure against the tool result before display.",
+    "ok": true,
+    "why": "A preventive check stops a wrong figure before it ships."
+   },
+   {
+    "t": "A larger model so that figures are less likely to be wrong.",
+    "ok": false,
+    "why": "Heavier than needed and not a control.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: output stage for a high-stakes figure.",
+    "分类：高风险数字的输出阶段。"
+   ],
+   [
+    "Rule: structure and prevention over instruction and detection.",
+    "规则：结构和预防优于指令和检测。"
+   ],
+   [
+    "Act: contract plus validator.",
+    "行动：输出契约加校验器。"
+   ]
+  ],
+  "takeaway": "High-stakes figures need an output contract and a preventive validator.",
+  "takeawayZh": "高风险数字需要输出契约和预防性校验器。"
+ },
+ {
+  "id": "D1.3-q1",
+  "scenario": "S3",
+  "tag": "D1 · Select the Pattern",
+  "stem": "An invoice-intake system handles five known document types. Each type follows a fixed sequence: extract fields, validate against the ERP, and flag exceptions. Auditors must be able to point to each approval step. A team lead wants an autonomous agent \"for flexibility.\"",
+  "evidence": [
+   "document types: 5",
+   "sequence: fixed per type",
+   "audit: each approval step"
+  ],
+  "ask": "Which pattern should the architect choose?",
+  "select": 1,
+  "options": [
+   {
+    "t": "An autonomous agent with all ERP tools and a per-turn token budget.",
+    "ok": false,
+    "why": "It creates an audit gap and is heavier than needed.",
+    "mis": "M8"
+   },
+   {
+    "t": "A single augmented LLM call that extracts and validates all types at once.",
+    "ok": false,
+    "why": "It hides the approval steps auditors need.",
+    "mis": "M1"
+   },
+   {
+    "t": "A multi-agent system with one subagent per document type and a shared trace ID.",
+    "ok": false,
+    "why": "A trace ID is detective and multi-agent is heavier than needed.",
+    "mis": "M3"
+   },
+   {
+    "t": "A routing workflow: classify the document type, run a fixed chain per type, and send exceptions to a human.",
+    "ok": true,
+    "why": "Known paths plus an audit requirement means workflow."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: pattern selection, step 3.",
+    "分类：模式选择，第 3 步。"
+   ],
+   [
+    "Rule: known paths plus audit means workflow.",
+    "规则：路径已知加审计就是 workflow。"
+   ],
+   [
+    "Act: routing workflow with an exception path.",
+    "行动：带异常路径的路由式 workflow。"
+   ]
+  ],
+  "takeaway": "Known paths plus audit means workflow, whatever anyone says about flexibility.",
+  "takeawayZh": "路径已知加审计就是 workflow，不管怎么谈灵活性。"
+ },
+ {
+  "id": "D1.3-q2",
+  "scenario": "S10",
+  "tag": "D1 · Select the Pattern",
+  "stem": "The obligation Q&A set has three question shapes: lookup, compare and roll-up. You can draw the full decision tree today. A colleague argues for an agent that decides its own tool calls so it can handle questions nobody has thought of.",
+  "evidence": [
+   "question shapes: 3, enumerable",
+   "decision tree: drawable today",
+   "figures reach a CFO briefing"
+  ],
+  "ask": "What is the best response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Use an agent, since new questions will appear.",
+    "ok": false,
+    "why": "Heavier than needed; unknown questions can be handed off.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use a single augmented call with all data pasted into the system prompt.",
+    "ok": false,
+    "why": "Data does not belong in the system prompt, and it hides branching.",
+    "mis": "M2"
+   },
+   {
+    "t": "Use a routing workflow now and add a human-handoff path for questions outside the three shapes.",
+    "ok": true,
+    "why": "Enumerable paths and high error cost point to a workflow."
+   },
+   {
+    "t": "Defer the pattern decision until after launch.",
+    "ok": false,
+    "why": "The pattern drives the tool and retrieval design.",
+    "mis": "M6"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: pattern from enumerable question shapes.",
+    "分类：由可列举的问题类型选模式。"
+   ],
+   [
+    "Rule: enumerable plus costly errors means workflow.",
+    "规则：可列举且错误代价高就是 workflow。"
+   ],
+   [
+    "Act: routing workflow plus handoff.",
+    "行动：路由式 workflow 加转人工。"
+   ]
+  ],
+  "takeaway": "If you can draw the decision tree, build a workflow.",
+  "takeawayZh": "能画出决策树，就做 workflow。"
+ },
+ {
+  "id": "D1.3-q3",
+  "scenario": "S5",
+  "tag": "D1 · Select the Pattern",
+  "stem": "A team wants to improve the quality of a summarization step that sometimes misses key facts. They are considering fine-tuning, an evaluator-optimizer loop, adding retrieval, and rewriting the prompt. Volume is modest and latency is relaxed.",
+  "evidence": [
+   "volume: modest",
+   "latency: relaxed",
+   "problem: missed facts"
+  ],
+  "ask": "In what order should the team try the quality fixes?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Fine-tune first because it gives the best quality.",
+    "ok": false,
+    "why": "It locks you to a model version and is last resort.",
+    "mis": "M4"
+   },
+   {
+    "t": "Evaluator-optimizer first, then prompt.",
+    "ok": false,
+    "why": "It is heavier than a prompt fix.",
+    "mis": "M4"
+   },
+   {
+    "t": "Add retrieval first, then fine-tune, then prompt.",
+    "ok": false,
+    "why": "Prompt is the cheapest fix and goes first.",
+    "mis": "M4"
+   },
+   {
+    "t": "Improve the prompt, then add tools or retrieval, then a stronger pattern such as evaluator-optimizer, and fine-tune last.",
+    "ok": true,
+    "why": "That is the course order, lightest first."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: ordering quality fixes.",
+    "分类：质量改进的顺序。"
+   ],
+   [
+    "Rule: lightest first, fine-tune last.",
+    "规则：先轻后重，微调最后。"
+   ],
+   [
+    "Act: prompt first.",
+    "行动：先改 prompt。"
+   ]
+  ],
+  "takeaway": "Quality-fix order: prompt, tools or retrieval, stronger pattern, fine-tuning last.",
+  "takeawayZh": "质量改进顺序：prompt、工具或检索、更强模式、最后微调。"
+ },
+ {
+  "id": "D1.3-q4",
+  "scenario": "S6",
+  "tag": "D1 · Select the Pattern",
+  "stem": "A platform team lists the seven primitives and plans to use tools, MCP, subagents, hooks, Skills, agent teams and dynamic workflows in the first release of a read-only HR lookup assistant for one team. The requirement is to read policy records and summarize them.",
+  "evidence": [
+   "requirement: read and summarize",
+   "users: one team",
+   "proposed primitives: seven"
+  ],
+  "ask": "What is the best guidance?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Use all seven so the platform is future proof.",
+    "ok": false,
+    "why": "It adds cost and governance surface without a driving requirement.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use MCP and subagents only, skipping tools.",
+    "ok": false,
+    "why": "MCP is built on tools, and subagents are not needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use the fewest primitives the requirement needs, probably a tool and a prompt, and add others only when a requirement demands them.",
+    "ok": true,
+    "why": "Each primitive adds latency, tokens and a surface to govern."
+   },
+   {
+    "t": "Use agent teams for resilience.",
+    "ok": false,
+    "why": "Agent teams coordinate peers and are not needed for a read.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: primitive selection.",
+    "分类：原语选择。"
+   ],
+   [
+    "Rule: fewest primitives.",
+    "规则：最少原语。"
+   ],
+   [
+    "Act: tool plus prompt.",
+    "行动：工具加 prompt。"
+   ]
+  ],
+  "takeaway": "Use the fewest primitives the requirement needs.",
+  "takeawayZh": "用满足需求的最少原语。"
+ },
+ {
+  "id": "D1.3-q5",
+  "scenario": "S2",
+  "tag": "D1 · Select the Pattern",
+  "stem": "A claims team says an agent would be cheaper than a workflow because the agent can skip steps. Cost reports show the pilot agent used long accumulated conversations, many calls per claim, and its cost per claim is above the budget model.",
+  "evidence": [
+   "pilot: agent",
+   "cost: above the budget model",
+   "driver: accumulated context, many calls"
+  ],
+  "ask": "What does the evidence say about the pattern and cost?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Agents are always more expensive than workflows.",
+    "ok": false,
+    "why": "Absolute claims are the trap; the label does not set cost.",
+    "mis": "M1"
+   },
+   {
+    "t": "Accumulated context and call count drive cost, so check them before blaming the pattern label.",
+    "ok": true,
+    "why": "Agents are not necessarily more expensive; context and calls are the drivers."
+   },
+   {
+    "t": "Agents are always cheaper, so the pilot data must be wrong.",
+    "ok": false,
+    "why": "It ignores the evidence.",
+    "mis": "M1"
+   },
+   {
+    "t": "Cost is irrelevant to pattern choice.",
+    "ok": false,
+    "why": "Cost is the fifth deciding factor.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: cost driver.",
+    "分类：成本驱动因素。"
+   ],
+   [
+    "Rule: context and calls drive cost.",
+    "规则：上下文和调用次数决定成本。"
+   ],
+   [
+    "Act: measure per-claim tokens and calls.",
+    "行动：测量每单 token 和调用次数。"
+   ]
+  ],
+  "takeaway": "Cost follows context and call count, not the pattern label.",
+  "takeawayZh": "成本取决于上下文和调用次数，而不是模式的名字。"
+ },
+ {
+  "id": "D1.4-q1",
+  "scenario": "S5",
+  "tag": "D1 · Multi-Agent Orchestration",
+  "stem": "An orchestrator splits 800 vendor contracts across 20 subagents. Two subagents time out. The final report states, \"All 800 contracts reviewed; 12 high-risk.\"",
+  "evidence": [
+   "contracts: 800",
+   "subagents: 20",
+   "timeouts: 2",
+   "report: claims all reviewed"
+  ],
+  "ask": "Which control most directly prevents this outcome?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A coverage check at synthesis that compares returned units to dispatched units, retries missing units, and flags any remaining gap.",
+    "ok": true,
+    "why": "It stops the false total before it ships."
+   },
+   {
+    "t": "A shared trace ID across the orchestrator and subagents.",
+    "ok": false,
+    "why": "Detective: helps locate the failure later.",
+    "mis": "M3"
+   },
+   {
+    "t": "Retry the entire run whenever any subagent fails.",
+    "ok": false,
+    "why": "Multiplies cost and duplicates writes.",
+    "mis": "M4"
+   },
+   {
+    "t": "Upgrade the orchestrator to the largest available model.",
+    "ok": false,
+    "why": "Size does not tell it which units never returned.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: silent partial failure.",
+    "分类：静默的部分失败。"
+   ],
+   [
+    "Rule: stop the wrong output, not just find it.",
+    "规则：阻止错误输出，而不只是事后找到。"
+   ],
+   [
+    "Act: coverage check.",
+    "行动：覆盖检查。"
+   ]
+  ],
+  "takeaway": "Ask: does this stop the wrong output, or only help me find it later?",
+  "takeawayZh": "问：这是阻止错误输出，还是只帮助事后找到？"
+ },
+ {
+  "id": "D1.4-q2",
+  "scenario": "S5",
+  "tag": "D1 · Multi-Agent Orchestration",
+  "stem": "One subagent returns a malformed, empty result for contract 417. The other 19 are fine. The orchestrator crashes the whole run and loses all progress.",
+  "evidence": [
+   "failure 1: subagent returns empty result",
+   "failure 2: orchestrator crash loses state"
+  ],
+  "ask": "Which TWO design changes address the asymmetry of these failures? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Validate every subagent result, then retry or reassign that unit and log the gap instead of failing the run.",
+    "ok": true,
+    "why": "A subagent failure is recoverable at the boundary."
+   },
+   {
+    "t": "Checkpoint orchestrator state so a failure can resume.",
+    "ok": true,
+    "why": "An orchestrator failure is usually unrecoverable unless protected."
+   },
+   {
+    "t": "Increase every subagent timeout to ten minutes.",
+    "ok": false,
+    "why": "It does not handle malformed results or state loss.",
+    "mis": "M1"
+   },
+   {
+    "t": "Add a system prompt line telling the orchestrator not to crash.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Run only one subagent at a time.",
+    "ok": false,
+    "why": "It removes the parallelism that justified multi-agent.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: recoverable versus unrecoverable failure.",
+    "分类：可恢复与不可恢复失败。"
+   ],
+   [
+    "Rule: validate at the boundary; checkpoint the orchestrator.",
+    "规则：在边界校验，给协调者做检查点。"
+   ],
+   [
+    "Act: both changes.",
+    "行动：两个改动都做。"
+   ]
+  ],
+  "takeaway": "Protect the orchestrator; recover subagents at their boundary.",
+  "takeawayZh": "保护协调者；在边界恢复 subagent。"
+ },
+ {
+  "id": "D1.4-q3",
+  "scenario": "S5",
+  "tag": "D1 · Multi-Agent Orchestration",
+  "stem": "Two subagents give conflicting risk ratings for the same indemnity clause: one says high, one says medium. The orchestrator picks whichever arrived first.",
+  "evidence": [
+   "conflict: high versus medium",
+   "current rule: first arrival wins"
+  ],
+  "ask": "What is the best design response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep first arrival because it is fast.",
+    "ok": false,
+    "why": "Timing is not a quality signal.",
+    "mis": "M1"
+   },
+   {
+    "t": "Define an explicit conflict rule at aggregation, or escalate conflicting ratings to a human.",
+    "ok": true,
+    "why": "Conflicts land at aggregation and need an explicit rule."
+   },
+   {
+    "t": "Average the two ratings.",
+    "ok": false,
+    "why": "It invents a rating nobody produced.",
+    "mis": "M1"
+   },
+   {
+    "t": "Add one more subagent to break ties silently.",
+    "ok": false,
+    "why": "It adds cost without a rule.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: aggregation conflict.",
+    "分类：汇总阶段冲突。"
+   ],
+   [
+    "Rule: explicit conflict rule or escalate.",
+    "规则：明确冲突规则或升级。"
+   ],
+   [
+    "Act: define the rule.",
+    "行动：定义规则。"
+   ]
+  ],
+  "takeaway": "Conflicts need an explicit rule or a human.",
+  "takeawayZh": "冲突需要明确规则或人工处理。"
+ },
+ {
+  "id": "D1.4-q4",
+  "scenario": "S5",
+  "tag": "D1 · Multi-Agent Orchestration",
+  "stem": "A subagent failure was retried and a vendor notification was sent twice because the retry repeated a write. The team wants retries to be safe by design.",
+  "evidence": [
+   "symptom: duplicate notification on retry",
+   "goal: safe retries"
+  ],
+  "ask": "Which design makes retries safe?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Never retry any subagent.",
+    "ok": false,
+    "why": "It makes recoverable failures permanent.",
+    "mis": "M1"
+   },
+   {
+    "t": "Add a log line when a retry happens.",
+    "ok": false,
+    "why": "Detective only.",
+    "mis": "M3"
+   },
+   {
+    "t": "Give each unit an ID and make subagent work idempotent so a retry does not duplicate the write.",
+    "ok": true,
+    "why": "Idempotent, retryable subagent work with unit IDs."
+   },
+   {
+    "t": "Tell the subagent in its prompt not to repeat writes.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: unsafe retry.",
+    "分类：不安全的重试。"
+   ],
+   [
+    "Rule: idempotent with unit IDs.",
+    "规则：幂等加单元 ID。"
+   ],
+   [
+    "Act: add unit IDs.",
+    "行动：加单元 ID。"
+   ]
+  ],
+  "takeaway": "Make subagent work idempotent with unit IDs.",
+  "takeawayZh": "让 subagent 工作幂等并带单元 ID。"
+ },
+ {
+  "id": "D1.4-q5",
+  "scenario": "S6",
+  "tag": "D1 · Multi-Agent Orchestration",
+  "stem": "A team proposes a multi-agent design for a task that fits comfortably in one context window and has three sequential steps. Each subagent would carry its own context and the orchestrator would aggregate.",
+  "evidence": [
+   "task size: fits one context",
+   "steps: three, sequential",
+   "proposal: multi-agent"
+  ],
+  "ask": "What is the strongest objection?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Every subagent carries its own context and the orchestrator pays again to aggregate, so use multi-agent only when the work exceeds one context.",
+    "ok": true,
+    "why": "Cost and complexity without a driving requirement."
+   },
+   {
+    "t": "Multi-agent systems cannot run in production.",
+    "ok": false,
+    "why": "They can; the issue is need.",
+    "mis": "M1"
+   },
+   {
+    "t": "Subagents cannot share a trace ID.",
+    "ok": false,
+    "why": "They can share one.",
+    "mis": "M1"
+   },
+   {
+    "t": "The orchestrator should do the subtask work itself.",
+    "ok": false,
+    "why": "The orchestrator coordinates and does not do subtask work.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: pattern too heavy.",
+    "分类：模式过重。"
+   ],
+   [
+    "Rule: multi-agent only when work exceeds one context.",
+    "规则：工作超出一个上下文才用多 agent。"
+   ],
+   [
+    "Act: use a chain.",
+    "行动：用串行链。"
+   ]
+  ],
+  "takeaway": "Multi-agent is heavier; justify it with a driving requirement.",
+  "takeawayZh": "多 agent 更重，需要有驱动需求。"
+ },
+ {
+  "id": "D1.5-q1",
+  "scenario": "S2",
+  "tag": "D1 · Decomposition",
+  "stem": "A claims assistant must (1) read free-text adjuster notes, (2) determine whether a claim exceeds the published $10,000 auto-approval threshold, (3) draft a letter to the claimant, and (4) release payments above the threshold.",
+  "evidence": [
+   "step 2: published threshold",
+   "step 4: release payments above threshold"
+  ],
+  "ask": "Which assignment of owners is best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Claude: steps 1 and 3. Existing rules engine: step 2. Human: step 4.",
+    "ok": true,
+    "why": "Language to Claude, rule to the engine, money to a human."
+   },
+   {
+    "t": "Claude handles all four steps, with a confirmation prompt before payment.",
+    "ok": false,
+    "why": "A prompt is not a control for unrecoverable money.",
+    "mis": "M7"
+   },
+   {
+    "t": "Claude: steps 1, 2 and 3. Human: step 4.",
+    "ok": false,
+    "why": "The threshold is a rule and stays in code.",
+    "mis": "M7"
+   },
+   {
+    "t": "Claude: step 1. Rules engine: steps 2 and 3. Human: step 4.",
+    "ok": false,
+    "why": "Drafting a letter is language work for Claude.",
+    "mis": "M7"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: decomposition, step 2.",
+    "定位：分工，第 2 步。"
+   ],
+   [
+    "Rule: rule goes to a system, money to a human.",
+    "规则：规则归系统，钱归人。"
+   ],
+   [
+    "Act: assign by type.",
+    "行动：按类型分配。"
+   ]
+  ],
+  "takeaway": "Claude can attempt every step; that is never the test.",
+  "takeawayZh": "Claude 能尝试每一步，但这从来不是标准。"
+ },
+ {
+  "id": "D1.5-q2",
+  "scenario": "S2",
+  "tag": "D1 · Decomposition",
+  "stem": "To simplify the design, the team puts the $10,000 auto-approval threshold and the coverage table in the system prompt. In testing it works on clean examples. In the first month of production, a few claims with unusual formatting are approved above the threshold.",
+  "evidence": [
+   "threshold in system prompt",
+   "failures: unusual formats",
+   "found by: later audit, not monitoring"
+  ],
+  "ask": "What is the root fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Strengthen the system prompt wording about the threshold.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Move the threshold and coverage logic into code that Claude calls as a tool, and let Claude only extract and narrate.",
+    "ok": true,
+    "why": "Rules stay in code; Claude extracts, the system decides."
+   },
+   {
+    "t": "Add more few-shot examples of unusual formats.",
+    "ok": false,
+    "why": "Examples cannot guarantee a rule.",
+    "mis": "M2"
+   },
+   {
+    "t": "Switch to a larger model.",
+    "ok": false,
+    "why": "Heavier and not a guarantee.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: deterministic rule in a prompt.",
+    "分类：确定性规则放在 prompt 里。"
+   ],
+   [
+    "Rule: rules stay in code.",
+    "规则：规则放在代码里。"
+   ],
+   [
+    "Act: tool call.",
+    "行动：做成工具调用。"
+   ]
+  ],
+  "takeaway": "Rules stay in code. Claude extracts, the system decides.",
+  "takeawayZh": "规则放在代码里。Claude 抽取，系统决定。"
+ },
+ {
+  "id": "D1.5-q3",
+  "scenario": "S1",
+  "tag": "D1 · Decomposition",
+  "stem": "A benefits assistant has these steps: summarize an applicant letter, check that household income is below a published limit, draft an acknowledgment, and approve or deny the benefit.",
+  "evidence": [
+   "step B: published income limit",
+   "step D: adverse decisions end benefits"
+  ],
+  "ask": "Which TWO assignments are correct? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Claude decides eligibility from the letter and the limit in its prompt.",
+    "ok": false,
+    "why": "Rule in a prompt.",
+    "mis": "M2"
+   },
+   {
+    "t": "The income limit check goes to an existing rules engine or policy table.",
+    "ok": true,
+    "why": "Eligibility rule belongs to a system."
+   },
+   {
+    "t": "The approve or deny decision is made by a caseworker, with Claude drafting the supporting summary.",
+    "ok": true,
+    "why": "High-consequence decision goes to a human."
+   },
+   {
+    "t": "Claude approves and denies automatically, and a human reviews a monthly sample.",
+    "ok": false,
+    "why": "Detective for a high-consequence decision.",
+    "mis": "M3"
+   },
+   {
+    "t": "A human reads every applicant letter in full instead of Claude summarizing.",
+    "ok": false,
+    "why": "Language work is Claude suited with a check.",
+    "mis": "M7"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: mixed assignments.",
+    "分类：混合分配。"
+   ],
+   [
+    "Rule: rule to system, high stakes to human.",
+    "规则：规则归系统，高风险归人。"
+   ],
+   [
+    "Act: pick both correct owners.",
+    "行动：选出两个正确归属。"
+   ]
+  ],
+  "takeaway": "Sort each step: rule, stakes, or language.",
+  "takeawayZh": "逐步分类：规则、风险还是语言。"
+ },
+ {
+  "id": "D1.5-q4",
+  "scenario": "S4",
+  "tag": "D1 · Decomposition",
+  "stem": "A support assistant is asked \"Does my warranty apply?\" The warranty rule depends on purchase date and product class. The team wants Claude to answer in friendly language.",
+  "evidence": [
+   "question: warranty applies?",
+   "rule: purchase date and product class"
+  ],
+  "ask": "What is the best split?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The system decides coverage from the rule; Claude narrates the result in friendly language.",
+    "ok": true,
+    "why": "System decides, Claude narrates."
+   },
+   {
+    "t": "Claude decides coverage from the policy text in its context.",
+    "ok": false,
+    "why": "Eligibility is a rule for a system.",
+    "mis": "M7"
+   },
+   {
+    "t": "A human decides every warranty question.",
+    "ok": false,
+    "why": "Heavier than needed for a deterministic rule.",
+    "mis": "M4"
+   },
+   {
+    "t": "Claude decides and a log is kept of each decision.",
+    "ok": false,
+    "why": "Detective instead of structure.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: compound step.",
+    "分类：复合步骤。"
+   ],
+   [
+    "Rule: split decide and narrate.",
+    "规则：拆分判定与叙述。"
+   ],
+   [
+    "Act: system decides.",
+    "行动：系统判定。"
+   ]
+  ],
+  "takeaway": "Split compound steps: the system decides and Claude narrates.",
+  "takeawayZh": "拆分复合步骤：系统判定，Claude 叙述。"
+ },
+ {
+  "id": "D1.5-q5",
+  "scenario": "S2",
+  "tag": "D1 · Decomposition",
+  "stem": "The team asks how to decide which steps a human should own. They list reversibility, how much money is at stake, who is accountable, how fluent Claude is, and how fast the step is.",
+  "evidence": [
+   "candidate tests: reversibility, stakes, accountability, fluency, speed"
+  ],
+  "ask": "Which are the three ownership tests?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Reversibility, stakes and accountability.",
+    "ok": true,
+    "why": "The three ownership tests."
+   },
+   {
+    "t": "Fluency, speed and cost.",
+    "ok": false,
+    "why": "These measure capability, not ownership.",
+    "mis": "M1"
+   },
+   {
+    "t": "Reversibility, speed and fluency.",
+    "ok": false,
+    "why": "Mixes one correct test with two that are not.",
+    "mis": "M1"
+   },
+   {
+    "t": "Stakes, cost and model size.",
+    "ok": false,
+    "why": "Model size is not an ownership test.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: recall of tests.",
+    "分类：回忆测试。"
+   ],
+   [
+    "Rule: reversibility, stakes, accountability.",
+    "规则：可逆性、风险、问责。"
+   ],
+   [
+    "Act: choose.",
+    "行动：选择。"
+   ]
+  ],
+  "takeaway": "Ownership is decided by reversibility, stakes and accountability.",
+  "takeawayZh": "归属由可逆性、风险和问责决定。"
+ },
+ {
+  "id": "D1.6-q1",
+  "scenario": "S8",
+  "tag": "D1 · Business Value and Sizing",
+  "stem": "A pilot of 300 requests showed an average cost of $0.02 per request. Production will handle 2 million requests per month, and input length has a long tail. The sponsor asks for a monthly cost estimate before approving the build.",
+  "evidence": [
+   "pilot: 300 requests, $0.02 avg",
+   "production: 2 million per month",
+   "input length: long tail"
+  ],
+  "ask": "What is the best approach?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Multiply 2 million requests by $0.02.",
+    "ok": false,
+    "why": "Average is the trap.",
+    "mis": "M10"
+   },
+   {
+    "t": "Use the median request cost to exclude outliers.",
+    "ok": false,
+    "why": "The tail drives real cost.",
+    "mis": "M10"
+   },
+   {
+    "t": "Defer the estimate until production data exists.",
+    "ok": false,
+    "why": "The sponsor needs it before approving the build.",
+    "mis": "M6"
+   },
+   {
+    "t": "Model cost from the token distribution at production volume, include cache writes and reads, run sensitivity on volume and the tail, and compare against the ceiling.",
+    "ok": true,
+    "why": "Distribution, caching and sensitivity make the estimate defensible."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: sizing, step 7.",
+    "定位：规模估算，第 7 步。"
+   ],
+   [
+    "Rule: distribution, not average.",
+    "规则：用分布，不用平均值。"
+   ],
+   [
+    "Act: model and run sensitivity.",
+    "行动：建模并做敏感性分析。"
+   ]
+  ],
+  "takeaway": "\"Average\" in a cost or latency stem is almost always the trap.",
+  "takeawayZh": "成本或延迟题干里的\"平均\"几乎总是陷阱。"
+ },
+ {
+  "id": "D1.6-q2",
+  "scenario": "S8",
+  "tag": "D1 · Business Value and Sizing",
+  "stem": "The cost model shows the monthly cost is 40% above the budget cap at the expected volume. The sponsor asks to start building anyway and optimize later.",
+  "evidence": [
+   "monthly cost: 40% over cap",
+   "sponsor: build now, optimize later"
+  ],
+  "ask": "What should the architect do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Change the architecture before writing code: narrow scope, a cheaper tier where eval allows, caching, or batching for async work.",
+    "ok": true,
+    "why": "Over budget means change design first."
+   },
+   {
+    "t": "Build as asked and optimize after launch.",
+    "ok": false,
+    "why": "It builds on a model known to be unaffordable.",
+    "mis": "M6"
+   },
+   {
+    "t": "Raise the budget cap to match the estimate.",
+    "ok": false,
+    "why": "It is the sponsor's call, not an architectural fix.",
+    "mis": "M5"
+   },
+   {
+    "t": "Switch to the largest model for accuracy.",
+    "ok": false,
+    "why": "It increases cost.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: over-budget sizing.",
+    "分类：规模估算超预算。"
+   ],
+   [
+    "Rule: change architecture before code.",
+    "规则：写代码前改架构。"
+   ],
+   [
+    "Act: apply cost levers.",
+    "行动：使用成本杠杆。"
+   ]
+  ],
+  "takeaway": "Over budget: change the architecture before writing code.",
+  "takeawayZh": "超预算：先改架构，再写代码。"
+ },
+ {
+  "id": "D1.6-q3",
+  "scenario": "S2",
+  "tag": "D1 · Business Value and Sizing",
+  "stem": "A sponsor claims the claims assistant will save 70% of adjuster time. The ROI sheet uses an estimated baseline, assumes no human review remains, and computes run cost off the average request.",
+  "evidence": [
+   "baseline: estimated",
+   "human review: assumed zero",
+   "run cost: from the average"
+  ],
+  "ask": "Which TWO corrections matter most? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Add a larger model to improve savings.",
+    "ok": false,
+    "why": "It raises cost.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use the median cost to simplify.",
+    "ok": false,
+    "why": "The average problem is not solved by the median.",
+    "mis": "M10"
+   },
+   {
+    "t": "Replace the estimated baseline with a measured one from the owner's real data.",
+    "ok": true,
+    "why": "ROI needs a measured baseline."
+   },
+   {
+    "t": "Keep the residual human-in-the-loop labor in the expected state.",
+    "ok": true,
+    "why": "HITL designed in must be modeled."
+   },
+   {
+    "t": "Drop the sensitivity check to simplify the sheet.",
+    "ok": false,
+    "why": "Sensitivity is required.",
+    "mis": "M10"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: ROI mistakes.",
+    "分类：ROI 错误。"
+   ],
+   [
+    "Rule: measured baseline, residual HITL.",
+    "规则：实测基线、保留人工成本。"
+   ],
+   [
+    "Act: fix both.",
+    "行动：两项都修正。"
+   ]
+  ],
+  "takeaway": "Measure the baseline and keep HITL labor in the model.",
+  "takeawayZh": "实测基线并保留人工复核成本。"
+ },
+ {
+  "id": "D1.6-q4",
+  "scenario": "S10",
+  "tag": "D1 · Business Value and Sizing",
+  "stem": "A research assistant request: 50 reports a week, 24 hour delivery, $500 a month. Another: a trading advice assistant that must respond in 2 seconds using a live quote tool. A third: a carrier-email extractor, 5,000 a day, writing to the order system.",
+  "evidence": [
+   "A: 50 reports/week, $500/month, 24h",
+   "B: advice in 2 seconds with a live tool",
+   "C: 5,000/day writes to the order system"
+  ],
+  "ask": "Which feasibility conclusions fit best? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "B is feasible as scoped because a human gate can cover latency.",
+    "ok": false,
+    "why": "A human gate does not fit inside 2 seconds; a spike is needed first.",
+    "mis": "M1"
+   },
+   {
+    "t": "A is feasible as scoped with no binding constraint.",
+    "ok": true,
+    "why": "Volume and budget are comfortable for the stated scope."
+   },
+   {
+    "t": "C is feasible with constraints: extraction accuracy before a transactional write needs code-based eval and a human gate on low-confidence writes.",
+    "ok": true,
+    "why": "The load-bearing constraint is accuracy before a write."
+   },
+   {
+    "t": "A is not feasible because it lacks human review everywhere.",
+    "ok": false,
+    "why": "Full review is not the binding constraint.",
+    "mis": "M4"
+   },
+   {
+    "t": "C is feasible as scoped with no constraint.",
+    "ok": false,
+    "why": "Write-side errors with consequences need eval and a human gate.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: feasibility conclusions.",
+    "分类：可行性结论。"
+   ],
+   [
+    "Rule: name the load-bearing constraint.",
+    "规则：指出关键约束。"
+   ],
+   [
+    "Act: choose A and C.",
+    "行动：选 A 和 C。"
+   ]
+  ],
+  "takeaway": "Name the one load-bearing constraint to reach the conclusion.",
+  "takeawayZh": "指出唯一的关键约束才能得出结论。"
+ },
+ {
+  "id": "D1.6-q5",
+  "scenario": "S8",
+  "tag": "D1 · Business Value and Sizing",
+  "stem": "A team reports mean latency of 4.8 seconds against a 5 second SLA. The data show 90 requests at 2 seconds and 10 requests at 30 seconds.",
+  "evidence": [
+   "90 requests: 2 s",
+   "10 requests: 30 s",
+   "mean: 4.8 s",
+   "SLA: 5 s"
+  ],
+  "ask": "What is the correct assessment?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The SLA is met because the mean is under 5 seconds.",
+    "ok": false,
+    "why": "Average is the trap.",
+    "mis": "M10"
+   },
+   {
+    "t": "The SLA is met because most requests take 2 seconds.",
+    "ok": false,
+    "why": "The tail fails the SLA for one in ten users.",
+    "mis": "M10"
+   },
+   {
+    "t": "The SLA is not met: design to p95, which here is 30 seconds.",
+    "ok": true,
+    "why": "The average hides the slow tail."
+   },
+   {
+    "t": "The SLA cannot be assessed without more data.",
+    "ok": false,
+    "why": "The given distribution is enough to see p95 fails.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: latency distribution.",
+    "分类：延迟分布。"
+   ],
+   [
+    "Rule: design to p95.",
+    "规则：按 p95 设计。"
+   ],
+   [
+    "Act: reject the average.",
+    "行动：不用平均值。"
+   ]
+  ],
+  "takeaway": "Design to p95, not the median or the mean.",
+  "takeawayZh": "按 p95 设计，不是中位数或平均值。"
+ }
+]

@@ -1,0 +1,347 @@
+{
+ "id": "D2.2",
+ "domain": "D2",
+ "title": "Design System Prompts, Templates and Guardrails",
+ "zh": "设计系统提示词、模板与护栏",
+ "guide": "Design system prompts, templates, and guardrails.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "Four business units copy a reply-drafting prompt. The copies drift, and one loses the rule \"never promise a refund.\" An underspecified guardrail is worse than none, because it looks like a control.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "A prompt is a product, not a paragraph",
+   "body": [
+    "A reusable system prompt needs three things: **role and scope, must-do and must-not constraints, and an output contract.** Vagueness at scale is a defect repeated on every request.",
+    "A **template** is parameterized slots inside a fixed frame. Guardrails live in the frame, so filling slots cannot remove the constraint."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Structure beats sentences",
+   "body": [
+    "An underspecified guardrail is worse than none: it looks like a control. Prefer **structural enforcement** over prose: an output contract or schema, and a deterministic check on the output. Write the guardrail into the output contract as fields the reply must satisfy.",
+    "What actually ships is the **prompt-plus-model pair.** Any model swap requires re-evaluating the prompt.",
+    "**CLAUDE.md is not a system prompt.** Claude Code puts Anthropic's system prompt in the system field and inserts CLAUDE.md into messages. The system prompt is the published regulation, same for everyone. CLAUDE.md is your office's desk guide. Neither is enforced, so writing a never-allowed rule into CLAUDE.md is a distractor."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S1 and S4 support teams share a reply-drafting procedure. The fix packages it with the guardrail in its output contract, adds a deterministic output check so a promise of a refund fails validation, and distributes it centrally with rollback."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "When a stem has both a governance problem and a safety problem, look for the option that solves both with structure. Emailing the corrected prompt, adding the rule to each unit's CLAUDE.md, and copying from a shared spreadsheet are distractors: they repeat the drift."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "A reusable system prompt has role and scope, must-do and must-not constraints, and an output contract.",
+   "zh": "可复用的系统提示词包含角色与范围、必须做与不能做、输出契约。"
+  },
+  {
+   "en": "A template is parameterized slots inside a fixed frame. Guardrails live in the frame.",
+   "zh": "模板是固定框架里的参数化槽位，护栏放在框架里。"
+  },
+  {
+   "en": "Prefer structural enforcement over prose: an output contract or schema plus a deterministic check.",
+   "zh": "优先结构化强制而非文字：输出契约或 schema，加确定性检查。"
+  },
+  {
+   "en": "An underspecified guardrail is worse than none, because it looks like a control.",
+   "zh": "含糊的护栏比没有更糟，因为它看起来像一道控制。"
+  },
+  {
+   "en": "Any model swap requires re-evaluating the prompt. The pair ships, not the prompt alone.",
+   "zh": "任何换模型都要重新评测 prompt，上线的是 prompt 与模型的组合。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Email every unit the corrected prompt.",
+   "move": "Put the guardrail in a versioned structure with an output check.",
+   "why": "Copies drift again.",
+   "mis": "M2"
+  },
+  {
+   "trap": "Add the never-promise-refund rule to each unit's CLAUDE.md.",
+   "move": "Enforce it in the output contract and a deterministic check.",
+   "why": "CLAUDE.md is guidance, not enforcement.",
+   "mis": "M2"
+  },
+  {
+   "trap": "Store the prompt in a shared spreadsheet.",
+   "move": "Package it so it can be versioned and rolled back.",
+   "why": "A spreadsheet is still copy and paste.",
+   "mis": "M5"
+  },
+  {
+   "trap": "Write a vague rule like be careful with refunds.",
+   "move": "Specify the must-not and the check.",
+   "why": "It looks like a control and is not.",
+   "mis": "M2"
+  }
+ ],
+ "cues": [
+  "prompts copied across units",
+  "a guardrail written as prose",
+  "copies have drifted",
+  "must-not rule lost",
+  "a CLAUDE.md offered as enforcement"
+ ],
+ "scene": {
+  "title": "A guardrail in structure, not prose",
+  "nodes": [
+   {
+    "id": "lib",
+    "x": 114,
+    "y": 100,
+    "w": 200,
+    "label": "Copied prompts",
+    "sub": "four units, drifting",
+    "kind": "alert"
+   },
+   {
+    "id": "rule",
+    "x": 380,
+    "y": 100,
+    "w": 190,
+    "label": "Rule lost",
+    "sub": "never promise a refund",
+    "kind": "alert"
+   },
+   {
+    "id": "frame",
+    "x": 640,
+    "y": 100,
+    "w": 210,
+    "label": "Fixed frame",
+    "sub": "role, scope, constraints",
+    "kind": "box"
+   },
+   {
+    "id": "slot",
+    "x": 880,
+    "y": 100,
+    "w": 140,
+    "label": "Slots",
+    "sub": "ticket, section",
+    "kind": "tool"
+   },
+   {
+    "id": "out",
+    "x": 380,
+    "y": 300,
+    "w": 230,
+    "label": "Output contract",
+    "sub": "refund_promise = false",
+    "kind": "gate"
+   },
+   {
+    "id": "chk",
+    "x": 680,
+    "y": 300,
+    "w": 220,
+    "label": "Deterministic check",
+    "sub": "fails if promised",
+    "kind": "gate"
+   },
+   {
+    "id": "pkg",
+    "x": 420,
+    "y": 470,
+    "w": 280,
+    "label": "Versioned package",
+    "sub": "central, with rollback",
+    "kind": "store"
+   },
+   {
+    "id": "md",
+    "x": 120,
+    "y": 300,
+    "w": 180,
+    "label": "CLAUDE.md rule",
+    "sub": "guidance only",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "lib",
+    "to": "rule"
+   },
+   {
+    "id": "e2",
+    "from": "frame",
+    "to": "slot"
+   },
+   {
+    "id": "e3",
+    "from": "frame",
+    "to": "out"
+   },
+   {
+    "id": "e4",
+    "from": "out",
+    "to": "chk"
+   },
+   {
+    "id": "e5",
+    "from": "chk",
+    "to": "pkg"
+   },
+   {
+    "id": "e6",
+    "from": "lib",
+    "to": "md",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "lib"
+    ],
+    "hi": [
+     "lib"
+    ],
+    "caption": "Four copies"
+   },
+   {
+    "line": 1,
+    "show": [
+     "rule",
+     "e1"
+    ],
+    "bad": [
+     "rule"
+    ],
+    "caption": "A rule disappears"
+   },
+   {
+    "line": 3,
+    "show": [
+     "frame",
+     "slot",
+     "e2"
+    ],
+    "hi": [
+     "frame"
+    ],
+    "caption": "Guardrails live in the frame"
+   },
+   {
+    "line": 4,
+    "show": [
+     "out",
+     "e3"
+    ],
+    "ok": [
+     "out"
+    ],
+    "caption": "Contract fields"
+   },
+   {
+    "line": 5,
+    "show": [
+     "chk",
+     "e4"
+    ],
+    "ok": [
+     "chk"
+    ],
+    "caption": "Check the output"
+   },
+   {
+    "line": 6,
+    "show": [
+     "md",
+     "e6"
+    ],
+    "bad": [
+     "md"
+    ],
+    "caption": "Not enforcement"
+   },
+   {
+    "line": 7,
+    "show": [
+     "pkg",
+     "e5"
+    ],
+    "ok": [
+     "pkg"
+    ],
+    "caption": "Version and roll back"
+   }
+  ]
+ },
+ "narration": [
+  "Four business units each copy and paste a reply-drafting prompt.",
+  "The copies drift. One unit loses the rule: never promise a refund.",
+  "A reusable prompt needs role and scope, must-do and must-not constraints, and an output contract.",
+  "A template puts guardrails in a fixed frame, so filling the slots cannot remove them.",
+  "Write the guardrail into the output contract as fields the reply must satisfy.",
+  "Add a deterministic output check so a promised refund fails validation.",
+  "A rule in CLAUDE.md is guidance. It is not enforced.",
+  "Package the procedure, version it, and distribute it centrally with rollback.",
+  "When the model changes, re-evaluate the prompt. The pair ships."
+ ],
+ "narrationZh": [
+  "四个业务单元各自复制粘贴一份回复起草 prompt。",
+  "各份开始漂移，其中一个单元丢了\"绝不承诺退款\"这条规则。",
+  "可复用 prompt 需要角色与范围、必须做和不能做的约束、输出契约。",
+  "模板把护栏放在固定框架里，填槽位不会删掉护栏。",
+  "把护栏写进输出契约，变成回复必须满足的字段。",
+  "再加确定性输出检查，让承诺退款的回复通不过校验。",
+  "CLAUDE.md 里的规则只是指导，不是强制。",
+  "把流程打包、版本化、集中分发并支持回滚。",
+  "模型一换就要重新评测 prompt，上线的是二者的组合。"
+ ],
+ "cards": [
+  {
+   "q": "What does a reusable system prompt contain?",
+   "a": "Role and scope, must-do and must-not constraints, an output contract.",
+   "zh": "角色与范围、必须做与不能做、输出契约。"
+  },
+  {
+   "q": "Where do guardrails live in a template?",
+   "a": "In the fixed frame, so filling slots cannot remove them.",
+   "zh": "在固定框架里。"
+  },
+  {
+   "q": "Why is a vague guardrail worse than none?",
+   "a": "It looks like a control but does not enforce anything.",
+   "zh": "它看起来像控制，实际不起作用。"
+  },
+  {
+   "q": "Is CLAUDE.md a system prompt?",
+   "a": "No. It is inserted into messages. Neither is enforced.",
+   "zh": "不是，它被插入 messages，两者都不强制执行。"
+  },
+  {
+   "q": "What ships to production?",
+   "a": "The prompt-plus-model pair; a swap needs re-evaluation.",
+   "zh": "prompt 与模型的组合。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D2.5",
+  "D5.1",
+  "D3.2",
+  "D7.1"
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "id": "D6.5",
+ "domain": "D6",
+ "title": "Manage the Solution Lifecycle and Outcome Documentation",
+ "zh": "管理方案生命周期与成果文档",
+ "guide": "Manage the solution lifecycle from discovery through iteration, including outcome documentation.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "The outcome document is written from call volume, latency and error rate. Those prove the system ran, not that it changed anything. A CFO needs before and after business metrics backed by an auditable control.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Five outcome fields, in scope",
+   "body": [
+    "Lifecycle runs **discovery, design, handoff, monitoring, iteration.** The outcome document records what the solution changed. Five fields are in scope: **1. use case and scope boundary; 2. metric before** (a baseline captured at the start); **3. metric after** (the same metric, post-launch, same definition); **4. auditable control** (what makes the comparison credible, such as an authorization log); **5. measurement owner** (who keeps measuring after the project ends).",
+    "A sixth field, reuse potential, is Partner Track and out of scope for CCAR-P. **Selecting the reuse-potential field is always wrong on this exam.** Likewise demo design, joint scoping with Anthropic's Applied AI team and GTM partnership maps are out of scope."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Pick fields by the question",
+   "body": [
+    "Pick fields by the question asked. A reusable value story needs the before and after metrics. Compliance sign-off needs the control and the owner. Do not write the outcome document from easily exported technical metrics: call volume, latency and error rate prove the system ran.",
+    "**Phase gating:** the outcome document decides whether to expand. Early data is often insufficient, so name an owner, confirm the control is logging, and schedule completion at a milestone rather than publishing a premature conclusion.",
+    "Route selection ties into lifecycle decisions. Procurement and data residency decide the primary route first. Latency decides what the secondary route is for, never the primary. Write an entry-point responsibility map before integration code, so a route chosen for one job does not silently take another."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S3, the finance team records baseline invoice cycle time at the start, the same metric after launch, an authorization log as the control, and a named owner who keeps measuring. Where post-launch data is thin, the owner and a completion date are named instead of a conclusion."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Distractors choose the reuse-potential field, use technical metrics as outcomes, or publish a conclusion on thin data. The right answer picks before and after business metrics, an auditable control, and an owner."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Lifecycle: discovery, design, handoff, monitoring, iteration.",
+   "zh": "生命周期：调研、设计、交接、监控、迭代。"
+  },
+  {
+   "en": "Outcome doc fields: scope, metric before, metric after, auditable control, measurement owner.",
+   "zh": "成果文档字段：范围、改变前指标、改变后指标、可审计控制、度量负责人。"
+  },
+  {
+   "en": "Never select reuse potential. It is Partner Track and out of scope.",
+   "zh": "永远不要选 reuse potential，它属于 Partner Track，不在范围内。"
+  },
+  {
+   "en": "Technical metrics prove the system ran. They do not prove it changed anything.",
+   "zh": "技术指标只证明系统运行过，不证明带来了改变。"
+  },
+  {
+   "en": "Phase gate: if the data is thin, name an owner and a completion date.",
+   "zh": "阶段关卡：数据不足时，指定负责人和完成日期。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Fill the outcome doc with call volume and latency.",
+   "move": "Use before and after business metrics.",
+   "why": "They prove it ran, not that it changed anything.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Select the reuse-potential field.",
+   "move": "Use before, after, control, owner.",
+   "why": "Partner Track, always wrong."
+  },
+  {
+   "trap": "Publish a conclusion on early data.",
+   "move": "Name an owner and schedule a milestone.",
+   "why": "Early data is often insufficient.",
+   "mis": "M6"
+  },
+  {
+   "trap": "Pick the primary route for latency.",
+   "move": "Governance decides primary.",
+   "why": "Latency decides the secondary use.",
+   "mis": "M5"
+  }
+ ],
+ "cues": [
+  "an outcome document",
+  "technical metrics offered as value",
+  "a reuse-potential option",
+  "thin post-launch data",
+  "primary versus secondary route"
+ ],
+ "scene": {
+  "title": "Outcome document, five fields",
+  "nodes": [
+   {
+    "id": "scope",
+    "x": 124,
+    "y": 100,
+    "w": 220,
+    "label": "Use case and scope",
+    "sub": "what changed",
+    "kind": "box"
+   },
+   {
+    "id": "bef",
+    "x": 124,
+    "y": 240,
+    "w": 220,
+    "label": "Metric before",
+    "sub": "baseline at the start",
+    "kind": "store"
+   },
+   {
+    "id": "aft",
+    "x": 124,
+    "y": 380,
+    "w": 220,
+    "label": "Metric after",
+    "sub": "same definition",
+    "kind": "store"
+   },
+   {
+    "id": "ctl",
+    "x": 440,
+    "y": 170,
+    "w": 260,
+    "label": "Auditable control",
+    "sub": "e.g. authorization log",
+    "kind": "gate"
+   },
+   {
+    "id": "own",
+    "x": 440,
+    "y": 330,
+    "w": 250,
+    "label": "Measurement owner",
+    "sub": "keeps measuring",
+    "kind": "user"
+   },
+   {
+    "id": "tech",
+    "x": 780,
+    "y": 120,
+    "w": 230,
+    "label": "Technical metrics",
+    "sub": "prove it ran",
+    "kind": "alert"
+   },
+   {
+    "id": "reuse",
+    "x": 780,
+    "y": 280,
+    "w": 230,
+    "label": "Reuse potential",
+    "sub": "Partner Track, never",
+    "kind": "alert"
+   },
+   {
+    "id": "gate",
+    "x": 780,
+    "y": 430,
+    "w": 230,
+    "label": "Phase gate",
+    "sub": "thin data: owner and date",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "bef",
+    "to": "ctl"
+   },
+   {
+    "id": "e2",
+    "from": "aft",
+    "to": "ctl"
+   },
+   {
+    "id": "e3",
+    "from": "ctl",
+    "to": "own"
+   },
+   {
+    "id": "e4",
+    "from": "scope",
+    "to": "bef"
+   },
+   {
+    "id": "e5",
+    "from": "own",
+    "to": "gate"
+   },
+   {
+    "id": "e6",
+    "from": "tech",
+    "to": "ctl",
+    "dashed": true
+   },
+   {
+    "id": "e7",
+    "from": "reuse",
+    "to": "own",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "scope"
+    ],
+    "hi": [
+     "scope"
+    ],
+    "caption": "Scope boundary"
+   },
+   {
+    "line": 2,
+    "show": [
+     "bef",
+     "e4",
+     "aft"
+    ],
+    "hi": [
+     "bef",
+     "aft"
+    ],
+    "caption": "Before and after"
+   },
+   {
+    "line": 4,
+    "show": [
+     "ctl",
+     "e1",
+     "e2"
+    ],
+    "ok": [
+     "ctl"
+    ],
+    "caption": "A credible control"
+   },
+   {
+    "line": 5,
+    "show": [
+     "own",
+     "e3"
+    ],
+    "ok": [
+     "own"
+    ],
+    "caption": "An owner"
+   },
+   {
+    "line": 6,
+    "show": [
+     "tech",
+     "e6"
+    ],
+    "bad": [
+     "tech"
+    ],
+    "caption": "Not these metrics"
+   },
+   {
+    "line": 7,
+    "show": [
+     "reuse",
+     "e7"
+    ],
+    "bad": [
+     "reuse"
+    ],
+    "caption": "Never reuse potential"
+   },
+   {
+    "line": 8,
+    "show": [
+     "gate",
+     "e5"
+    ],
+    "ok": [
+     "gate"
+    ],
+    "caption": "Gate on thin data"
+   }
+  ]
+ },
+ "narration": [
+  "The outcome document is written from call volume, latency, and error rate.",
+  "Those prove the system ran. They do not prove it changed anything.",
+  "Five fields are in scope. First, the use case and scope boundary.",
+  "Second, the metric before, captured as a baseline at the start. Third, the same metric after launch.",
+  "Fourth, an auditable control that makes the comparison credible, such as an authorization log.",
+  "Fifth, a measurement owner who keeps measuring after the project ends.",
+  "Reuse potential is Partner Track. On this exam it is always wrong.",
+  "If post launch data is thin, name an owner and a milestone. Do not publish a premature conclusion.",
+  "For routes, governance picks the primary. Latency only decides the secondary."
+ ],
+ "narrationZh": [
+  "成果文档是用调用量、延迟和错误率写出来的。",
+  "这些只能证明系统运行过，不能证明它带来了改变。",
+  "五个字段在范围内。第一，用例与范围边界。",
+  "第二，改变前的指标，在开始时记录基线。第三，上线后同一个指标。",
+  "第四，让比较可信的可审计控制，比如授权日志。",
+  "第五，项目结束后继续度量的负责人。",
+  "reuse potential 属于 Partner Track，在这场考试里永远是错的。",
+  "如果上线后数据不足，指定负责人和里程碑，不要过早下结论。",
+  "路线上，治理决定主路线，延迟只决定次路线。"
+ ],
+ "cards": [
+  {
+   "q": "Five outcome fields?",
+   "a": "Use case and scope, metric before, metric after, auditable control, measurement owner.",
+   "zh": "范围、前、后、控制、负责人。"
+  },
+  {
+   "q": "Which field is always wrong?",
+   "a": "Reuse potential: Partner Track, out of scope.",
+   "zh": "reuse potential。"
+  },
+  {
+   "q": "What do technical metrics prove?",
+   "a": "That the system ran, not that it changed anything.",
+   "zh": "只证明运行过。"
+  },
+  {
+   "q": "What is a phase gate?",
+   "a": "Decide whether data is sufficient; if not, name an owner and a completion milestone.",
+   "zh": "数据不足就指定负责人和日期。"
+  },
+  {
+   "q": "Primary versus secondary route?",
+   "a": "Procurement and residency decide primary; latency decides what the secondary is used for.",
+   "zh": "治理定主路线，延迟定次路线用途。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D6.4",
+  "D6.3",
+  "D5.4",
+  "D1.6"
+ ]
+}

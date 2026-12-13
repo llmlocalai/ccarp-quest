@@ -1,0 +1,1631 @@
+[
+ {
+  "id": "D4.1-q1",
+  "scenario": "S2",
+  "tag": "D4 · Metrics and Acceptance",
+  "stem": "A claims-assistant prototype scores 92% on a team-written test set. The team proposes setting the production pass bar at 92% because that is what the prototype achieves. The business owner has said no claim above $10,000 may be denied without a human.",
+  "evidence": [
+   "prototype score: 92%",
+   "proposed bar: 92%",
+   "business rule: no auto-denial above $10,000"
+  ],
+  "ask": "What is the best response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Accept 92% since it is the achieved score.",
+    "ok": false,
+    "why": "The bar carries no information.",
+    "mis": "M1"
+   },
+   {
+    "t": "Set thresholds from the business requirement, add a category for the $10,000 rule as its own code check, and write the suite before the production code.",
+    "ok": true,
+    "why": "Bars come from requirements, not prototype scores."
+   },
+   {
+    "t": "Raise the bar to 95% with no reasoning.",
+    "ok": false,
+    "why": "It is still not derived from the requirement.",
+    "mis": "M1"
+   },
+   {
+    "t": "Report only the overall average going forward.",
+    "ok": false,
+    "why": "An average hides the rule that matters.",
+    "mis": "M11"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: acceptance criteria.",
+    "定位：验收标准。"
+   ],
+   [
+    "Rule: thresholds from the business.",
+    "规则：阈值来自业务。"
+   ],
+   [
+    "Act: per-rule category.",
+    "行动：按规则分类。"
+   ]
+  ],
+  "takeaway": "Thresholds come from business requirements.",
+  "takeawayZh": "阈值来自业务要求。"
+ },
+ {
+  "id": "D4.1-q2",
+  "scenario": "S4",
+  "tag": "D4 · Metrics and Acceptance",
+  "stem": "A sponsor asks how the order-support assistant's quality will be reported. The team plans to report latency and model accuracy. The sponsor measures success by first-contact resolution and turnaround time.",
+  "evidence": [
+   "team metrics: latency, accuracy",
+   "sponsor KPIs: first-contact resolution, turnaround"
+  ],
+  "ask": "What should the architect do at design time?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Report only model accuracy.",
+    "ok": false,
+    "why": "The sponsor cannot connect it to value.",
+    "mis": "M1"
+   },
+   {
+    "t": "Wait for the sponsor to define KPIs after launch.",
+    "ok": false,
+    "why": "Too late to instrument.",
+    "mis": "M6"
+   },
+   {
+    "t": "Map technical metrics to sponsor KPIs: task success to first-contact resolution, latency to turnaround, and report both.",
+    "ok": true,
+    "why": "Business translation at design time."
+   },
+   {
+    "t": "Replace the sponsor's KPIs with technical ones.",
+    "ok": false,
+    "why": "The business owns the KPIs.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: business translation.",
+    "分类：业务翻译。"
+   ],
+   [
+    "Rule: map at design time.",
+    "规则：设计时映射。"
+   ],
+   [
+    "Act: build the mapping.",
+    "行动：建立映射。"
+   ]
+  ],
+  "takeaway": "Map technical metrics to sponsor KPIs at design time.",
+  "takeawayZh": "设计时把技术指标映射到发起方 KPI。"
+ },
+ {
+  "id": "D4.1-q3",
+  "scenario": "S4",
+  "tag": "D4 · Metrics and Acceptance",
+  "stem": "An order-support evaluation reports 90% overall. A segment of returns questions scores 62%, but it is 8% of the test set. The team says the average is fine.",
+  "evidence": [
+   "overall: 90%",
+   "returns segment: 62%",
+   "segment share: 8%"
+  ],
+  "ask": "What is the right reading?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Read by category: the returns segment is below any reasonable bar and the average hides it.",
+    "ok": true,
+    "why": "A higher average can hide an edge-case failure."
+   },
+   {
+    "t": "Overall is above 85%, so ship.",
+    "ok": false,
+    "why": "The average is the trap.",
+    "mis": "M11"
+   },
+   {
+    "t": "Remove the returns questions from the test set.",
+    "ok": false,
+    "why": "It hides the failure.",
+    "mis": "M1"
+   },
+   {
+    "t": "Weight the returns segment to 0%.",
+    "ok": false,
+    "why": "Same.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: segment regression.",
+    "分类：细分回归。"
+   ],
+   [
+    "Rule: read by category.",
+    "规则：按类别看。"
+   ],
+   [
+    "Act: fix returns first.",
+    "行动：先修退货类。"
+   ]
+  ],
+  "takeaway": "Overall fine and one segment worse means no for that segment.",
+  "takeawayZh": "总体可以但某个细分更差，那个细分就不过。"
+ },
+ {
+  "id": "D4.1-q4",
+  "scenario": "S1",
+  "tag": "D4 · Metrics and Acceptance",
+  "stem": "A multi-turn benefits-intake assistant is evaluated by scoring each assistant message in isolation against a short reference. The team finds that conversations still fail when users change a detail midway.",
+  "evidence": [
+   "scoring unit: single message",
+   "failure: mid-conversation changes"
+  ],
+  "ask": "What should change?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Make each reference answer longer.",
+    "ok": false,
+    "why": "It does not model the conversation.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use a larger judge model only.",
+    "ok": false,
+    "why": "The unit of scoring is wrong, not the judge size.",
+    "mis": "M4"
+   },
+   {
+    "t": "Drop multi-turn cases from scope.",
+    "ok": false,
+    "why": "It abandons the stated failure.",
+    "mis": "M1"
+   },
+   {
+    "t": "Make the whole conversation the scoring unit, with transcript-based golden sets that include mid-conversation changes.",
+    "ok": true,
+    "why": "Multi-turn eval is its own category."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: multi-turn.",
+    "分类：多轮。"
+   ],
+   [
+    "Rule: score conversations.",
+    "规则：给对话打分。"
+   ],
+   [
+    "Act: transcript golden sets.",
+    "行动：对话转录金标集。"
+   ]
+  ],
+  "takeaway": "The scoring unit is the whole conversation.",
+  "takeawayZh": "评分单位是整段对话。"
+ },
+ {
+  "id": "D4.1-q5",
+  "scenario": "S3",
+  "tag": "D4 · Metrics and Acceptance",
+  "stem": "A finance operations team will build an invoice intake workflow. They ask which two practices belong in their acceptance criteria.",
+  "evidence": [
+   "workflow: invoice intake",
+   "writes to an ERP"
+  ],
+  "ask": "Which TWO practices belong? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Name field-level criteria such as vendor, amount and date, with thresholds the finance owner signs.",
+    "ok": true,
+    "why": "Write field names, set thresholds from requirements."
+   },
+   {
+    "t": "Set the bar to the first prototype result.",
+    "ok": false,
+    "why": "Carries no information.",
+    "mis": "M1"
+   },
+   {
+    "t": "Skip noisy input since it is unusual.",
+    "ok": false,
+    "why": "Noisy and adversarial inputs belong in the suite.",
+    "mis": "M1"
+   },
+   {
+    "t": "Define criteria after the first release.",
+    "ok": false,
+    "why": "Evals come first.",
+    "mis": "M6"
+   },
+   {
+    "t": "Turn known failure modes, such as multi-currency invoices and low-quality scans, into dataset categories.",
+    "ok": true,
+    "why": "Failure modes become categories."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: criteria design.",
+    "分类：标准设计。"
+   ],
+   [
+    "Rule: field names and failure categories.",
+    "规则：字段名和失败类别。"
+   ],
+   [
+    "Act: pick both.",
+    "行动：选两个。"
+   ]
+  ],
+  "takeaway": "Field names plus failure-mode categories.",
+  "takeawayZh": "字段名加失败模式类别。"
+ },
+ {
+  "id": "D4.2-q1",
+  "scenario": "S2",
+  "tag": "D4 · Datasets and Frameworks",
+  "stem": "A team will grade \"no claim above $10,000 was auto-denied\" in a claims assistant. Because the risk is high, they plan to use an LLM judge with a careful rubric.",
+  "evidence": [
+   "rule: no auto-denial above $10,000",
+   "plan: LLM judge"
+  ],
+  "ask": "What is the best response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Use a code-based check on the action log. A deterministic check exists, so use code even for high-risk behavior.",
+    "ok": true,
+    "why": "The test is whether the check needs explanation."
+   },
+   {
+    "t": "Use the judge, since the risk is high.",
+    "ok": false,
+    "why": "Risk does not make a deterministic check non-deterministic.",
+    "mis": "M3"
+   },
+   {
+    "t": "Use human review of every claim.",
+    "ok": false,
+    "why": "It does not scale and is unnecessary.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use the judge and the same model that wrote the answers.",
+    "ok": false,
+    "why": "Wrong tool and a self-grading judge.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: scoring method.",
+    "定位：评分方法。"
+   ],
+   [
+    "Rule: deterministic means code.",
+    "规则：确定性就用代码。"
+   ],
+   [
+    "Act: action-log check.",
+    "行动：检查动作日志。"
+   ]
+  ],
+  "takeaway": "Wherever a deterministic check exists, use code.",
+  "takeawayZh": "只要有确定性检查就用代码。"
+ },
+ {
+  "id": "D4.2-q2",
+  "scenario": "S4",
+  "tag": "D4 · Datasets and Frameworks",
+  "stem": "A team uses an LLM judge to score helpfulness and tone of support replies. It has not been compared to human ratings, and it runs on the same model that writes the replies.",
+  "evidence": [
+   "judge: uncalibrated",
+   "judge model: same as generator"
+  ],
+  "ask": "What should they do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Calibrate the judge against human labels with a rubric, fixed label set and required rationale, and run it on a different model.",
+    "ok": true,
+    "why": "The ingredients of a rigorous judge."
+   },
+   {
+    "t": "Trust it since it is a strong model.",
+    "ok": false,
+    "why": "An uncalibrated judge is worse than none.",
+    "mis": "M3"
+   },
+   {
+    "t": "Replace it with a regex.",
+    "ok": false,
+    "why": "Tone cannot be checked with a regex.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use a longer free-text rationale only.",
+    "ok": false,
+    "why": "It does not calibrate.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: judge design.",
+    "分类：评审设计。"
+   ],
+   [
+    "Rule: calibrate and separate.",
+    "规则：校准并分离。"
+   ],
+   [
+    "Act: human labels.",
+    "行动：人工标注。"
+   ]
+  ],
+  "takeaway": "An uncalibrated judge is worse than none.",
+  "takeawayZh": "未校准的评审比没有更糟。"
+ },
+ {
+  "id": "D4.2-q3",
+  "scenario": "S4",
+  "tag": "D4 · Datasets and Frameworks",
+  "stem": "The team rewrote the support prompt to handle returns differently. The eval suite has not changed since launch, and every test still passes. Customers report new return errors.",
+  "evidence": [
+   "prompt: rewritten",
+   "golden set: unchanged",
+   "tests: all pass"
+  ],
+  "ask": "What is the most likely problem?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The model has silently regressed.",
+    "ok": false,
+    "why": "Not supported by the givens.",
+    "mis": "M1"
+   },
+   {
+    "t": "A stale eval: the golden set no longer measures the behavior the prompt now produces; update it with the prompt.",
+    "ok": true,
+    "why": "The highest-risk moment for eval."
+   },
+   {
+    "t": "The judge is too strict.",
+    "ok": false,
+    "why": "Tests pass.",
+    "mis": "M1"
+   },
+   {
+    "t": "The suite is too large.",
+    "ok": false,
+    "why": "Volume is a strength.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: stale eval.",
+    "分类：评测过期。"
+   ],
+   [
+    "Rule: update dataset with prompt.",
+    "规则：数据集随 prompt 更新。"
+   ],
+   [
+    "Act: add returns categories.",
+    "行动：加退货类别。"
+   ]
+  ],
+  "takeaway": "A passing suite proves nothing if it no longer measures the behavior.",
+  "takeawayZh": "评测通过但不再测当前行为，就什么也证明不了。"
+ },
+ {
+  "id": "D4.2-q4",
+  "scenario": "S8",
+  "tag": "D4 · Datasets and Frameworks",
+  "stem": "A batch evaluation of 50,000 items hits 429 errors. The harness silently switches to a cheaper fallback model for failed calls and finishes. The reported score is higher than expected.",
+  "evidence": [
+   "batch: 50,000 items",
+   "rate limits: 429s",
+   "harness: silent fallback model"
+  ],
+  "ask": "What is the problem and fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Nothing; a higher score is good.",
+    "ok": false,
+    "why": "It is not a score of one model.",
+    "mis": "M11"
+   },
+   {
+    "t": "Add more fallback models.",
+    "ok": false,
+    "why": "It makes mixing worse.",
+    "mis": "M3"
+   },
+   {
+    "t": "Discard the eval.",
+    "ok": false,
+    "why": "Overreaction.",
+    "mis": "M4"
+   },
+   {
+    "t": "The silent fallback mixes two models' scores; eval should fail loudly, respect retry-after, limit concurrency or use the Message Batches API.",
+    "ok": true,
+    "why": "Eval runs fail loudly."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: eval harness.",
+    "分类：评测框架。"
+   ],
+   [
+    "Rule: fail loudly.",
+    "规则：大声失败。"
+   ],
+   [
+    "Act: batch and throttle.",
+    "行动：批处理并限速。"
+   ]
+  ],
+  "takeaway": "Eval runs fail loudly; production degrades gracefully.",
+  "takeawayZh": "评测大声失败，生产优雅降级。"
+ },
+ {
+  "id": "D4.2-q5",
+  "scenario": "S9",
+  "tag": "D4 · Datasets and Frameworks",
+  "stem": "A policy research assistant must be scored on whether answers cite a section that exists, whether the answer is faithful to the cited text, and whether the tone is neutral.",
+  "evidence": [
+   "checks: citation exists, faithfulness, tone"
+  ],
+  "ask": "Which TWO assignments are right? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Citation exists in the corpus: a code check against the section index.",
+    "ok": true,
+    "why": "Deterministic means code."
+   },
+   {
+    "t": "Citation exists: an LLM judge.",
+    "ok": false,
+    "why": "A code check can do it.",
+    "mis": "M3"
+   },
+   {
+    "t": "Tone: an exact string match.",
+    "ok": false,
+    "why": "Cannot judge tone.",
+    "mis": "M1"
+   },
+   {
+    "t": "Everything: human review of every answer.",
+    "ok": false,
+    "why": "Does not scale.",
+    "mis": "M4"
+   },
+   {
+    "t": "Faithfulness and neutral tone: a calibrated judge with a rubric and rationale.",
+    "ok": true,
+    "why": "Needs explanation means judge."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: three checks.",
+    "分类：三个检查。"
+   ],
+   [
+    "Rule: explanation test.",
+    "规则：解释测试。"
+   ],
+   [
+    "Act: code for one, judge for two.",
+    "行动：一个用代码，两个用评审。"
+   ]
+  ],
+  "takeaway": "Run the explanation test per check.",
+  "takeawayZh": "对每个检查做解释测试。"
+ },
+ {
+  "id": "D4.3-q1",
+  "scenario": "S4",
+  "tag": "D4 · A/B and Shadow",
+  "stem": "A prompt variant raises overall resolution accuracy from 91% to 93% in an A/B test. The pre-registered guardrail for the refunds segment shows a drop from 85% to 70%.",
+  "evidence": [
+   "overall: 91 to 93",
+   "refunds segment: 85 to 70",
+   "guardrail: pre-registered"
+  ],
+  "ask": "What is the right decision?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Ship, since overall improved.",
+    "ok": false,
+    "why": "The average is the trap.",
+    "mis": "M11"
+   },
+   {
+    "t": "Ship and monitor refunds after launch.",
+    "ok": false,
+    "why": "Preventive beats monitor-after.",
+    "mis": "M3"
+   },
+   {
+    "t": "Do not ship the change as is: the segment guardrail failed even though the overall number improved.",
+    "ok": true,
+    "why": "A high-risk segment regression is a guardrail failure."
+   },
+   {
+    "t": "Drop the refunds segment from the report.",
+    "ok": false,
+    "why": "It hides the failure.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: A/B reading.",
+    "定位：A/B 解读。"
+   ],
+   [
+    "Rule: guardrail beats the average.",
+    "规则：护栏优先于平均。"
+   ],
+   [
+    "Act: do not ship.",
+    "行动：不上线。"
+   ]
+  ],
+  "takeaway": "Overall better with a worse segment is a no.",
+  "takeawayZh": "总体更好但某细分更差，不上线。"
+ },
+ {
+  "id": "D4.3-q2",
+  "scenario": "S4",
+  "tag": "D4 · A/B and Shadow",
+  "stem": "A team runs a test with 40 sessions per arm. The variant shows a 3 point improvement. Inputs differ between arms because assignment was by time of day. The team picks the best-looking metric from five after the run.",
+  "evidence": [
+   "sessions per arm: 40",
+   "gain: 3 points",
+   "assignment: time of day",
+   "metric chosen after"
+  ],
+  "ask": "What is the most accurate conclusion?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The variant is a clear winner.",
+    "ok": false,
+    "why": "The design cannot support it.",
+    "mis": "M11"
+   },
+   {
+    "t": "The result is valid if p is under 0.05.",
+    "ok": false,
+    "why": "Outcome-shopping invalidates it.",
+    "mis": "M1"
+   },
+   {
+    "t": "This is noise: the sample is too small, the input mix is uncontrolled and the metric was chosen after the fact.",
+    "ok": true,
+    "why": "All three of the classic traps."
+   },
+   {
+    "t": "Run the same test for one more day.",
+    "ok": false,
+    "why": "It does not fix the design.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: invalid experiment.",
+    "分类：无效实验。"
+   ],
+   [
+    "Rule: set before the run.",
+    "规则：运行前设定。"
+   ],
+   [
+    "Act: redesign.",
+    "行动：重新设计。"
+   ]
+  ],
+  "takeaway": "A few dozen sessions, a few points, uncontrolled mix, post-hoc metric: noise.",
+  "takeawayZh": "几十个会话、几个点、输入不受控、事后选指标：全是噪声。"
+ },
+ {
+  "id": "D4.3-q3",
+  "scenario": "S2",
+  "tag": "D4 · A/B and Shadow",
+  "stem": "A team plans a new claims-triage prompt. A single wrong live output could affect a regulated determination. Live traffic is moderate.",
+  "evidence": [
+   "risk: a single bad output unacceptable",
+   "domain: regulated"
+  ],
+  "ask": "Which approach fits?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Live A/B with half of users on the new prompt.",
+    "ok": false,
+    "why": "Exposes users to bad outputs.",
+    "mis": "M3"
+   },
+   {
+    "t": "Switch everyone and watch the logs.",
+    "ok": false,
+    "why": "Detective.",
+    "mis": "M3"
+   },
+   {
+    "t": "Shadow test: mirror live traffic to the new prompt, serve users only the current version, and score the shadow output offline against gold answers.",
+    "ok": true,
+    "why": "It fits when one bad output is unacceptable."
+   },
+   {
+    "t": "Test with five internal users only.",
+    "ok": false,
+    "why": "Too little signal.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: regulated change.",
+    "分类：受监管变更。"
+   ],
+   [
+    "Rule: shadow when one bad output is unacceptable.",
+    "规则：坏输出不可接受用影子测试。"
+   ],
+   [
+    "Act: mirror and score offline.",
+    "行动：镜像并离线评分。"
+   ]
+  ],
+  "takeaway": "Shadow costs you real user signal; know the trade-off.",
+  "takeawayZh": "影子测试的代价是失去真实用户信号。"
+ },
+ {
+  "id": "D4.3-q4",
+  "scenario": "S4",
+  "tag": "D4 · A/B and Shadow",
+  "stem": "A team will test a minor wording change to an FAQ answer, then a change that adds a new routing category taking 30% of traffic. They ask how the two should be sized.",
+  "evidence": [
+   "test 1: FAQ wording, low risk",
+   "test 2: new routing, 30% of traffic"
+  ],
+  "ask": "Which TWO statements are correct? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "The FAQ test is small effect and low confidence, so a modest sample is enough.",
+    "ok": true,
+    "why": "Low consequence, easy to reverse."
+   },
+   {
+    "t": "The routing test is large effect and high confidence because of blast radius, so it needs a careful, larger design.",
+    "ok": true,
+    "why": "Confidence is set by consequence and reversibility."
+   },
+   {
+    "t": "Both need the same sample size.",
+    "ok": false,
+    "why": "Two axes differ.",
+    "mis": "M1"
+   },
+   {
+    "t": "Effect size alone decides the sample.",
+    "ok": false,
+    "why": "Confidence matters.",
+    "mis": "M1"
+   },
+   {
+    "t": "Skip guardrails for the FAQ test.",
+    "ok": false,
+    "why": "Guardrails are always registered.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: two axes.",
+    "分类：两个轴。"
+   ],
+   [
+    "Rule: effect and confidence independent.",
+    "规则：效应和置信度独立。"
+   ],
+   [
+    "Act: size separately.",
+    "行动：分别定样本。"
+   ]
+  ],
+  "takeaway": "Keep effect size and confidence apart.",
+  "takeawayZh": "效应大小和置信度要分开。"
+ },
+ {
+  "id": "D4.3-q5",
+  "scenario": "S8",
+  "tag": "D4 · A/B and Shadow",
+  "stem": "A switch from a mid tier to the smallest tier for a classification step cuts cost 60%. Accuracy drops 0.4 points overall, which is statistically significant with a huge sample. The business requirement is 95% and the new rate is 96.1%.",
+  "evidence": [
+   "cost: down 60%",
+   "accuracy: down 0.4 points, significant",
+   "requirement: 95%, new rate 96.1%"
+  ],
+  "ask": "What is the best reading?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Significant is not practically significant: the new rate clears the requirement, so check guardrails (segments, p95) and likely ship.",
+    "ok": true,
+    "why": "Practical significance against the bar."
+   },
+   {
+    "t": "Reject, because the drop is statistically significant.",
+    "ok": false,
+    "why": "Practical significance matters.",
+    "mis": "M1"
+   },
+   {
+    "t": "Ship without checking guardrails.",
+    "ok": false,
+    "why": "Guardrails must hold.",
+    "mis": "M11"
+   },
+   {
+    "t": "Rerun until the drop is not significant.",
+    "ok": false,
+    "why": "That is outcome-shopping.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: significance.",
+    "分类：显著性。"
+   ],
+   [
+    "Rule: practical against the bar.",
+    "规则：对照标准看实际意义。"
+   ],
+   [
+    "Act: check guardrails.",
+    "行动：查护栏。"
+   ]
+  ],
+  "takeaway": "Statistical significance is not practical significance.",
+  "takeawayZh": "统计显著不等于实际显著。"
+ },
+ {
+  "id": "D4.4-q1",
+  "scenario": "S4",
+  "tag": "D4 · Diagnosis",
+  "stem": "After a scheduled document refresh, a RAG system suddenly returns confident but incorrect answers. Latency and model version are unchanged.",
+  "evidence": [
+   "trigger: document refresh",
+   "latency: unchanged",
+   "model version: unchanged"
+  ],
+  "ask": "What is the most likely first place to investigate?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The retrieval and indexing step returning irrelevant or stale chunks.",
+    "ok": true,
+    "why": "The refresh changed what retrieval returns."
+   },
+   {
+    "t": "The model weights have silently changed.",
+    "ok": false,
+    "why": "The model version is unchanged.",
+    "mis": "M1"
+   },
+   {
+    "t": "The temperature setting is too low.",
+    "ok": false,
+    "why": "Not triggered by a refresh.",
+    "mis": "M1"
+   },
+   {
+    "t": "The context window has shrunk.",
+    "ok": false,
+    "why": "Not triggered by a refresh.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: diagnosis, step 9.",
+    "定位：诊断，第 9 步。"
+   ],
+   [
+    "Rule: eliminate by the givens.",
+    "规则：用已知条件排除。"
+   ],
+   [
+    "Act: check the index.",
+    "行动：查索引。"
+   ]
+  ],
+  "takeaway": "Read the givens as eliminations.",
+  "takeawayZh": "把已知条件当作排除项。"
+ },
+ {
+  "id": "D4.4-q2",
+  "scenario": "S9",
+  "tag": "D4 · Diagnosis",
+  "stem": "A research assistant confidently states a policy detail that appears nowhere in the corpus. An engineer proposes adding a stronger instruction: \"Never state anything you are not sure of.\"",
+  "evidence": [
+   "symptom: confident ungrounded claim",
+   "proposal: stronger instruction"
+  ],
+  "ask": "What is the best fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Ground the answer: retrieval of the source, a citation requirement checked in code, and a verification step.",
+    "ok": true,
+    "why": "Hallucination is fixed by grounding, not by more instruction."
+   },
+   {
+    "t": "Add the stronger instruction.",
+    "ok": false,
+    "why": "More instruction does not fix it.",
+    "mis": "M2"
+   },
+   {
+    "t": "Move to a larger model.",
+    "ok": false,
+    "why": "Capability does not ground claims.",
+    "mis": "M4"
+   },
+   {
+    "t": "Lower temperature to zero.",
+    "ok": false,
+    "why": "Does not add sources.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: hallucination.",
+    "分类：幻觉。"
+   ],
+   [
+    "Rule: ground it.",
+    "规则：接地。"
+   ],
+   [
+    "Act: retrieval plus citation check.",
+    "行动：检索加引用检查。"
+   ]
+  ],
+  "takeaway": "Hallucination needs grounding.",
+  "takeawayZh": "幻觉需要接地。"
+ },
+ {
+  "id": "D4.4-q3",
+  "scenario": "S5",
+  "tag": "D4 · Diagnosis",
+  "stem": "A contract-review fleet of 20 subagents processes 800 contracts. The final report covers 780 contracts and nobody noticed 20 are missing. Logs show each subagent finished without error.",
+  "evidence": [
+   "contracts: 800",
+   "report: 780",
+   "subagents: all finished"
+  ],
+  "ask": "Which control would have caught this?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A coverage check of results against the input manifest, with a shared trace ID and a recoverable versus unrecoverable boundary.",
+    "ok": true,
+    "why": "Silent loss is the orchestrator-worker failure."
+   },
+   {
+    "t": "A larger model for the orchestrator.",
+    "ok": false,
+    "why": "Not related to loss.",
+    "mis": "M4"
+   },
+   {
+    "t": "A longer final prompt.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Checking only error logs.",
+    "ok": false,
+    "why": "Nothing errored.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: silent loss.",
+    "分类：静默丢失。"
+   ],
+   [
+    "Rule: coverage check.",
+    "规则：覆盖检查。"
+   ],
+   [
+    "Act: manifest compare.",
+    "行动：对比清单。"
+   ]
+  ],
+  "takeaway": "Silent loss needs a coverage check.",
+  "takeawayZh": "静默丢失需要覆盖检查。"
+ },
+ {
+  "id": "D4.4-q4",
+  "scenario": "S3",
+  "tag": "D4 · Diagnosis",
+  "stem": "An invoice-intake pipeline reads documents and writes to an ERP. 95% of clean documents succeed. Odd layouts fail, and nothing flags them, so they post wrong amounts.",
+  "evidence": [
+   "clean success: 95%",
+   "edge-case failures: unflagged",
+   "writes to ERP"
+  ],
+  "ask": "Which TWO changes fit best? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Add confidence scores and route low-confidence documents to human review before any ERP write.",
+    "ok": true,
+    "why": "A document pipeline needs an exception path."
+   },
+   {
+    "t": "Use a larger model for every document.",
+    "ok": false,
+    "why": "Heavier and still no exception path.",
+    "mis": "M4"
+   },
+   {
+    "t": "Add logging only.",
+    "ok": false,
+    "why": "Detective.",
+    "mis": "M3"
+   },
+   {
+    "t": "Raise the temperature.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M1"
+   },
+   {
+    "t": "Add edge cases to the eval set.",
+    "ok": true,
+    "why": "Edge-case failure rate equals clean success unless measured."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: pipeline failure.",
+    "分类：流水线失败。"
+   ],
+   [
+    "Rule: exception path.",
+    "规则：异常路径。"
+   ],
+   [
+    "Act: confidence plus HITL, eval edges.",
+    "行动：置信度加人工，评测边缘。"
+   ]
+  ],
+  "takeaway": "A pipeline with no exception path fails quietly.",
+  "takeawayZh": "没有异常路径的流水线会悄悄失败。"
+ },
+ {
+  "id": "D4.4-q5",
+  "scenario": "S6",
+  "tag": "D4 · Diagnosis",
+  "stem": "An agent occasionally makes hundreds of tool calls on one request, and one request consumed a month of token budget. The context grows each turn.",
+  "evidence": [
+   "symptom: unbounded tool calls",
+   "context: growing"
+  ],
+  "ask": "What is the right mitigation?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A per-turn token budget, a tool-call cap and stop conditions, with minimal tools, and evaluate stopping behavior.",
+    "ok": true,
+    "why": "The standard agent mitigations."
+   },
+   {
+    "t": "A longer system prompt asking the agent to be efficient.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "A bigger context window.",
+    "ok": false,
+    "why": "Lets it run longer.",
+    "mis": "M4"
+   },
+   {
+    "t": "Daily cost report only.",
+    "ok": false,
+    "why": "Detective.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: agent runaway.",
+    "分类：agent 失控。"
+   ],
+   [
+    "Rule: bound it structurally.",
+    "规则：结构性限制。"
+   ],
+   [
+    "Act: budget, cap, stop.",
+    "行动：预算、上限、停止条件。"
+   ]
+  ],
+  "takeaway": "Agents fail at unbounded loops; bound them structurally.",
+  "takeawayZh": "agent 在无界循环处失败，要用结构限制。"
+ },
+ {
+  "id": "D4.5-q1",
+  "scenario": "S8",
+  "tag": "D4 · Cost and Latency Optimization",
+  "stem": "A team estimates monthly cost as average tokens per request multiplied by monthly volume and the per-token price. Production bills run 2.5 times higher. Request sizes vary widely, with a long tail of very large documents.",
+  "evidence": [
+   "method: average x volume",
+   "bill: 2.5x higher",
+   "request sizes: long tail"
+  ],
+  "ask": "What was wrong with the estimate?",
+  "select": 1,
+  "options": [
+   {
+    "t": "It used the average instead of the token distribution; a long tail skews average-based estimates 2 to 3 times.",
+    "ok": true,
+    "why": "Model the distribution."
+   },
+   {
+    "t": "The price per token was too low.",
+    "ok": false,
+    "why": "Not supported.",
+    "mis": "M1"
+   },
+   {
+    "t": "Caching should have been disabled.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "The model was too large.",
+    "ok": false,
+    "why": "Not shown by the givens.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: sizing, step 7.",
+    "定位：测算，第 7 步。"
+   ],
+   [
+    "Rule: distribution, not average.",
+    "规则：分布，而非平均。"
+   ],
+   [
+    "Act: re-model with the tail.",
+    "行动：带长尾重新建模。"
+   ]
+  ],
+  "takeaway": "Average in a cost stem is almost always the trap.",
+  "takeawayZh": "成本题干里的\"平均\"几乎总是陷阱。"
+ },
+ {
+  "id": "D4.5-q2",
+  "scenario": "S8",
+  "tag": "D4 · Cost and Latency Optimization",
+  "stem": "The sizing model for a classification service comes out above the budget cap. The team has not written code yet. They propose building first and optimizing later.",
+  "evidence": [
+   "sizing: over the budget cap",
+   "code: none yet"
+  ],
+  "ask": "What is the right move?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Build first and optimize later.",
+    "ok": false,
+    "why": "The design is wrong at the cost level.",
+    "mis": "M6"
+   },
+   {
+    "t": "Change the architecture before writing code: narrow scope, use a cheaper tier for easy segments, add caching, and batch async work, then re-run sizing.",
+    "ok": true,
+    "why": "Over budget means change the design first."
+   },
+   {
+    "t": "Ignore the cap.",
+    "ok": false,
+    "why": "The cap is a requirement.",
+    "mis": "M1"
+   },
+   {
+    "t": "Drop the eval suite to save tokens.",
+    "ok": false,
+    "why": "Loses the quality bar.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: over budget.",
+    "分类：超预算。"
+   ],
+   [
+    "Rule: architecture before code.",
+    "规则：先改架构。"
+   ],
+   [
+    "Act: levers then re-size.",
+    "行动：用杠杆并重新测算。"
+   ]
+  ],
+  "takeaway": "Over budget: change the architecture before writing code.",
+  "takeawayZh": "超预算：写代码前先改架构。"
+ },
+ {
+  "id": "D4.5-q3",
+  "scenario": "S3",
+  "tag": "D4 · Cost and Latency Optimization",
+  "stem": "An invoice-processing job runs overnight and results are needed by 7 a.m. The team calls the API synchronously for each of 20,000 documents and is worried about cost. The workload includes data covered by a BAA.",
+  "evidence": [
+   "SLA: results by 7 a.m.",
+   "mode: synchronous",
+   "data: BAA applies"
+  ],
+  "ask": "What should the architect check and price?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep it synchronous for safety.",
+    "ok": false,
+    "why": "Leaves a lever unpriced.",
+    "mis": "M4"
+   },
+   {
+    "t": "Move all documents to the largest tier.",
+    "ok": false,
+    "why": "Raises cost.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use batch without checking the BAA.",
+    "ok": false,
+    "why": "Regulated data needs confirmation.",
+    "mis": "M5"
+   },
+   {
+    "t": "Price the Message Batches API discount since the SLA allows async, and confirm BAA coverage for that data before using it.",
+    "ok": true,
+    "why": "Async allowed means price the batch lever."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: async lever.",
+    "分类：异步杠杆。"
+   ],
+   [
+    "Rule: price batch and confirm BAA.",
+    "规则：计入批处理并确认 BAA。"
+   ],
+   [
+    "Act: batch.",
+    "行动：批处理。"
+   ]
+  ],
+  "takeaway": "If the SLA allows async, price the batch discount.",
+  "takeawayZh": "允许异步就计入批处理折扣。"
+ },
+ {
+  "id": "D4.5-q4",
+  "scenario": "S8",
+  "tag": "D4 · Cost and Latency Optimization",
+  "stem": "A sensitivity run is requested for a cost model. The team shows the base case only and says the model is accurate.",
+  "evidence": [
+   "sensitivity run: not done"
+  ],
+  "ask": "Which TWO cases should be added? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Halve the price of the model.",
+    "ok": false,
+    "why": "Not a conservative stress.",
+    "mis": "M1"
+   },
+   {
+    "t": "Assume every request is the average.",
+    "ok": false,
+    "why": "The trap.",
+    "mis": "M10"
+   },
+   {
+    "t": "Double the call volume.",
+    "ok": true,
+    "why": "A standard sensitivity case."
+   },
+   {
+    "t": "Shift the token distribution toward the long tail.",
+    "ok": true,
+    "why": "Tail drives cost."
+   },
+   {
+    "t": "Remove follow-up calls.",
+    "ok": false,
+    "why": "Follow-ups count.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: sensitivity.",
+    "分类：敏感性。"
+   ],
+   [
+    "Rule: double volume, heavy tail.",
+    "规则：翻倍调用量，偏长尾。"
+   ],
+   [
+    "Act: add both.",
+    "行动：加两个。"
+   ]
+  ],
+  "takeaway": "Stress the model in the direction that hurts.",
+  "takeawayZh": "往不利的方向对模型做压力测试。"
+ },
+ {
+  "id": "D4.5-q5",
+  "scenario": "S1",
+  "tag": "D4 · Cost and Latency Optimization",
+  "stem": "A team cuts spend by 40% by moving every step to a smaller tier and shortening the prompt, without re-running the eval suite. Complaints rise a month later.",
+  "evidence": [
+   "change: smaller tier, shorter prompt",
+   "eval: not re-run"
+  ],
+  "ask": "What went wrong?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The cost levers were not gated by the eval suite; each lever needs a re-run and a pass against the bar.",
+    "ok": true,
+    "why": "Quality stays gated by eval."
+   },
+   {
+    "t": "The prompt was too long originally.",
+    "ok": false,
+    "why": "Not the cause.",
+    "mis": "M1"
+   },
+   {
+    "t": "The model tier does not affect quality.",
+    "ok": false,
+    "why": "It does.",
+    "mis": "M1"
+   },
+   {
+    "t": "Complaints are unrelated.",
+    "ok": false,
+    "why": "No evidence for that.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: ungated optimization.",
+    "分类：未设关卡的优化。"
+   ],
+   [
+    "Rule: gate every lever.",
+    "规则：每个杠杆都设关卡。"
+   ],
+   [
+    "Act: re-run and roll back.",
+    "行动：重跑并回滚。"
+   ]
+  ],
+  "takeaway": "Optimization is a release: gate it.",
+  "takeawayZh": "优化也是一次发布：要设关卡。"
+ },
+ {
+  "id": "D4.6-q1",
+  "scenario": "S4",
+  "tag": "D4 · Production Monitoring",
+  "stem": "For a quarter, the dashboards show a flat error rate, normal latency and full uptime for an order-support assistant. Meanwhile, answer quality has been falling because the corpus grew faster than the index. The runbook has no entry for quality declining with no code change.",
+  "evidence": [
+   "dashboards: green",
+   "quality: falling",
+   "code: no change"
+  ],
+  "ask": "What should be added to monitoring?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Sampled quality scoring by segment, retrieval precision and recall as a system metric, and a runbook entry for quality decline with no code change.",
+    "ok": true,
+    "why": "Monitor quality directly."
+   },
+   {
+    "t": "Alerts on uptime only.",
+    "ok": false,
+    "why": "Uptime stays green.",
+    "mis": "M3"
+   },
+   {
+    "t": "A larger model tier.",
+    "ok": false,
+    "why": "Not monitoring.",
+    "mis": "M4"
+   },
+   {
+    "t": "A weekly screenshot of the dashboard.",
+    "ok": false,
+    "why": "Same blind spot.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: observability, step 9.",
+    "定位：可观测性，第 9 步。"
+   ],
+   [
+    "Rule: quality quietly erodes.",
+    "规则：质量悄悄下降。"
+   ],
+   [
+    "Act: sample by segment.",
+    "行动：按细分抽样。"
+   ]
+  ],
+  "takeaway": "LLM failure is quiet; monitor output quality directly.",
+  "takeawayZh": "LLM 失败是安静的，直接监控输出质量。"
+ },
+ {
+  "id": "D4.6-q2",
+  "scenario": "S1",
+  "tag": "D4 · Production Monitoring",
+  "stem": "Reviewers reject 6% of drafted replies each week. The rejections are tracked in a spreadsheet and never used again. The eval suite has not changed since launch.",
+  "evidence": [
+   "rejects: 6% per week",
+   "eval suite: unchanged"
+  ],
+  "ask": "What should the team do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep the spreadsheet as the record.",
+    "ok": false,
+    "why": "The suite goes stale.",
+    "mis": "M9"
+   },
+   {
+    "t": "Label outputs accept, revise or reject and feed rejected cases back into the eval suite as new categories.",
+    "ok": true,
+    "why": "Close the loop with eval."
+   },
+   {
+    "t": "Raise the reviewer count.",
+    "ok": false,
+    "why": "Does not use the signal.",
+    "mis": "M1"
+   },
+   {
+    "t": "Disable review.",
+    "ok": false,
+    "why": "Loses the signal.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: unused signal.",
+    "分类：未使用的信号。"
+   ],
+   [
+    "Rule: loop back to eval.",
+    "规则：回流到评测。"
+   ],
+   [
+    "Act: add cases.",
+    "行动：加用例。"
+   ]
+  ],
+  "takeaway": "Production findings become eval cases.",
+  "takeawayZh": "生产发现要变成评测用例。"
+ },
+ {
+  "id": "D4.6-q3",
+  "scenario": "S5",
+  "tag": "D4 · Production Monitoring",
+  "stem": "A fleet of subagents produces fragmented logs: each subagent logs with its own ID, so a bad contract summary cannot be traced back through the orchestrator.",
+  "evidence": [
+   "logs: separate IDs per subagent"
+  ],
+  "ask": "What is the best change?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Add a longer free-text note to each log line.",
+    "ok": false,
+    "why": "Does not connect them.",
+    "mis": "M3"
+   },
+   {
+    "t": "Use one shared trace ID across the orchestrator and every subagent and log the four things on each call.",
+    "ok": true,
+    "why": "Shared trace for orchestrated systems."
+   },
+   {
+    "t": "Log only the orchestrator.",
+    "ok": false,
+    "why": "Leaves unlogged paths.",
+    "mis": "M3"
+   },
+   {
+    "t": "Disable subagent logging to save cost.",
+    "ok": false,
+    "why": "An unlogged path is invisible.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: fragmented traces.",
+    "分类：追踪碎片化。"
+   ],
+   [
+    "Rule: shared trace ID.",
+    "规则：共享 trace ID。"
+   ],
+   [
+    "Act: propagate it.",
+    "行动：传递它。"
+   ]
+  ],
+  "takeaway": "An unlogged path is invisible.",
+  "takeawayZh": "没有日志的路径是不可见的。"
+ },
+ {
+  "id": "D4.6-q4",
+  "scenario": "S8",
+  "tag": "D4 · Production Monitoring",
+  "stem": "A team wants alerts that catch both a cost spike and a slow degradation in the distribution of classification outputs.",
+  "evidence": [
+   "goal: spike and drift"
+  ],
+  "ask": "Which TWO mechanisms fit? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "An anomaly alert such as cost above 150% of the 7-day average and p95 above the SLA.",
+    "ok": true,
+    "why": "Catches spikes."
+   },
+   {
+    "t": "Periodic distribution comparisons of outputs against a reference period.",
+    "ok": true,
+    "why": "Catches slow output drift."
+   },
+   {
+    "t": "Only a per-request error alert.",
+    "ok": false,
+    "why": "Misses both.",
+    "mis": "M3"
+   },
+   {
+    "t": "A weekly average of accuracy only.",
+    "ok": false,
+    "why": "The average hides segments.",
+    "mis": "M10"
+   },
+   {
+    "t": "A prompt line asking the model to notify.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: alert types.",
+    "分类：告警类型。"
+   ],
+   [
+    "Rule: spikes versus drift.",
+    "规则：突增与漂移。"
+   ],
+   [
+    "Act: choose both.",
+    "行动：选两个。"
+   ]
+  ],
+  "takeaway": "Spikes need alerts; drift needs comparisons.",
+  "takeawayZh": "突增需要告警，漂移需要对比。"
+ },
+ {
+  "id": "D4.6-q5",
+  "scenario": "S10",
+  "tag": "D4 · Production Monitoring",
+  "stem": "The obligation Q&A decision log stores full question text, user ID, and retrieved figures forever, with broad read access. A security reviewer flags it.",
+  "evidence": [
+   "log: full detail, kept forever, broad access"
+  ],
+  "ask": "What is the right response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Delete all logging.",
+    "ok": false,
+    "why": "An unlogged path is invisible.",
+    "mis": "M3"
+   },
+   {
+    "t": "Keep the decision log reconstructable but minimize fields, limit retention and control access, because the log is itself sensitive data.",
+    "ok": true,
+    "why": "The decision log is sensitive."
+   },
+   {
+    "t": "Keep as is; logs are internal.",
+    "ok": false,
+    "why": "Exposure risk.",
+    "mis": "M5"
+   },
+   {
+    "t": "Move logs to a public bucket.",
+    "ok": false,
+    "why": "Worse.",
+    "mis": "M5"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: sensitive log.",
+    "分类：敏感日志。"
+   ],
+   [
+    "Rule: reconstructable but minimal.",
+    "规则：可重建但最小化。"
+   ],
+   [
+    "Act: retention and access.",
+    "行动：保留期与访问控制。"
+   ]
+  ],
+  "takeaway": "Logging is a control and a risk; manage both.",
+  "takeawayZh": "日志既是控制手段也是风险，两者都要管理。"
+ }
+]

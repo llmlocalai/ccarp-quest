@@ -1,0 +1,399 @@
+{
+ "id": "D1.2",
+ "domain": "D1",
+ "title": "Design End-to-End Architectures",
+ "zh": "设计端到端架构",
+ "guide": "Design end-to-end architectures (input to processing to output to feedback loops).",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "A retail assistant answers where is my order from a vector index refreshed every six hours. Customers see wrong delivery dates. The model is fine. The architecture is wrong. This mission is about choosing the reference architecture and giving it a feedback loop.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "The right shape, and its typical failure",
+   "body": [
+    "Mature architectures come in a few shapes: **agent**, **RAG**, **document pipeline** (evaluator-optimizer), **ticket triage** (routing), and **coding agent**. Each does one thing well and has one typical failure. RAG is for a stable corpus. Used for live state such as order status, inventory, a queue or a balance, it fails in a recognizable way: stale chunks, answers that change on every reindex, answers that contradict the database.",
+    "The number one mistake is letting retrieval do a tool call's job. A better embedding model, a faster refresh or a tuned similarity threshold will not fix it. Call the system of record. Similar is not the same as true."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Input, processing, output, feedback",
+   "body": [
+    "**Input:** the entry point and the data it brings, with PII minimized before the call. **Processing:** the pattern, the tools and the retrieval, each matched to its data shape. **Output:** a contract or schema, plus a validator where a wrong figure is costly. **Feedback:** logged outcomes, labeled failures, and an eval set that grows from production.",
+    "**Combine two architectures only when their failure modes differ,** and give each its own eval set. A healthy overall score can hide one failing component.",
+    "In a ticket-triage design, intent detection routes each request to documentation retrieval, a transactional API, or human approval. The typical failures are retrieval used for live state, no human escalation, and an agent shipped before measuring a routed workflow."
+   ],
+   "table": {
+    "head": [
+     "Architecture",
+     "Done well",
+     "Typical failure"
+    ],
+    "rows": [
+     [
+      "Agent",
+      "Goal, bounded tools, turn budget, success criteria",
+      "State-changing tools, unbounded autonomy"
+     ],
+     [
+      "RAG",
+      "Stable corpus, chunked and indexed",
+      "Used for live state"
+     ],
+     [
+      "Document pipeline",
+      "OCR, schema extraction, validation, exception routing",
+      "No exception path"
+     ],
+     [
+      "Ticket triage",
+      "Intent, then docs, API or human",
+      "Retrieval for live state"
+     ],
+     [
+      "Coding agent",
+      "Exploration, then deterministic edit, test, review",
+      "No review gate"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S4 answers order status from a vector index refreshed every six hours, and policy questions from documents. The fix keeps retrieval for policy and replaces order status with a call to the order-management API. The feedback loop logs which route each question took and scores routing accuracy separately."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Look for status, inventory, balance or queue plus retrieval. The answer is a defect in the architecture, so fix the architecture, not the index. Refreshing faster, a stronger embedding model and a decline threshold are all distractors."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Match the data shape to the architecture: stable knowledge to retrieval, live state to a tool call.",
+   "zh": "数据形态匹配架构：稳定知识用检索，实时状态用工具调用。"
+  },
+  {
+   "en": "Every reference architecture has a typical failure. Name it.",
+   "zh": "每种参考架构都有典型失败，要说出来。"
+  },
+  {
+   "en": "Combine two architectures only when their failure modes differ, and evaluate each separately.",
+   "zh": "只有失败模式不同才组合两种架构，并分别评测。"
+  },
+  {
+   "en": "Design the feedback loop: log outcomes, label failures, grow the eval set.",
+   "zh": "设计反馈回路：记录结果、标注失败、扩充评测集。"
+  },
+  {
+   "en": "Put a validator or human gate where a wrong output is costly.",
+   "zh": "错误代价高的地方加校验或人工关卡。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Refresh the index every 15 minutes to fix stale order status.",
+   "move": "Call the order-management API for live state.",
+   "why": "Status data fails in retrieval by design.",
+   "mis": "M9"
+  },
+  {
+   "trap": "Switch to a stronger embedding model.",
+   "move": "Change the architecture, not the index.",
+   "why": "Similar is not the same as true.",
+   "mis": "M9"
+  },
+  {
+   "trap": "Add a similarity threshold that declines low-score answers.",
+   "move": "Route live questions to a tool.",
+   "why": "A threshold hides the symptom and leaves stale chunks.",
+   "mis": "M9"
+  },
+  {
+   "trap": "Judge a combined system on one overall score.",
+   "move": "Give each component its own eval set.",
+   "why": "A healthy average can hide a failing component.",
+   "mis": "M11"
+  }
+ ],
+ "cues": [
+  "order status, inventory, balance, queue",
+  "index refreshed every few hours",
+  "wrong dates or stale numbers",
+  "a system that mixes policy documents and live data"
+ ],
+ "scene": {
+  "title": "A routed architecture with a feedback loop",
+  "nodes": [
+   {
+    "id": "in",
+    "x": 90,
+    "y": 100,
+    "w": 150,
+    "label": "Question",
+    "sub": "order status or policy",
+    "kind": "user"
+   },
+   {
+    "id": "rt",
+    "x": 300,
+    "y": 100,
+    "w": 160,
+    "label": "Router",
+    "sub": "classify intent",
+    "kind": "gate"
+   },
+   {
+    "id": "tool",
+    "x": 560,
+    "y": 40,
+    "w": 200,
+    "label": "Order API tool",
+    "sub": "live state",
+    "kind": "tool"
+   },
+   {
+    "id": "rag",
+    "x": 560,
+    "y": 170,
+    "w": 200,
+    "label": "Policy retrieval",
+    "sub": "stable documents",
+    "kind": "store"
+   },
+   {
+    "id": "bad",
+    "x": 330,
+    "y": 330,
+    "w": 210,
+    "label": "Vector index of orders",
+    "sub": "refreshed every 6 hours",
+    "kind": "alert"
+   },
+   {
+    "id": "out",
+    "x": 800,
+    "y": 100,
+    "w": 170,
+    "label": "Answer",
+    "sub": "with source and date",
+    "kind": "box"
+   },
+   {
+    "id": "val",
+    "x": 800,
+    "y": 290,
+    "w": 180,
+    "label": "Validator",
+    "sub": "figure matches source",
+    "kind": "gate"
+   },
+   {
+    "id": "fb",
+    "x": 520,
+    "y": 470,
+    "w": 330,
+    "label": "Feedback loop",
+    "sub": "routing log, labeled failures, eval set",
+    "kind": "store"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "in",
+    "to": "rt"
+   },
+   {
+    "id": "e2",
+    "from": "rt",
+    "to": "tool"
+   },
+   {
+    "id": "e3",
+    "from": "rt",
+    "to": "rag"
+   },
+   {
+    "id": "e4",
+    "from": "tool",
+    "to": "out"
+   },
+   {
+    "id": "e5",
+    "from": "rag",
+    "to": "out"
+   },
+   {
+    "id": "e6",
+    "from": "rt",
+    "to": "bad",
+    "dashed": true
+   },
+   {
+    "id": "e7",
+    "from": "out",
+    "to": "val"
+   },
+   {
+    "id": "e8",
+    "from": "val",
+    "to": "fb"
+   },
+   {
+    "id": "e9",
+    "from": "fb",
+    "to": "rt",
+    "label": "new cases",
+    "curve": -50
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "in",
+     "rt",
+     "e1"
+    ],
+    "hi": [
+     "in"
+    ],
+    "caption": "Two kinds of question"
+   },
+   {
+    "line": 1,
+    "show": [
+     "bad",
+     "e6"
+    ],
+    "bad": [
+     "bad"
+    ],
+    "caption": "Stale index serves wrong dates"
+   },
+   {
+    "line": 4,
+    "show": [
+     "tool",
+     "e2",
+     "out",
+     "e4"
+    ],
+    "ok": [
+     "tool"
+    ],
+    "strike": [
+     "bad",
+     "e6"
+    ],
+    "caption": "Live state: call the API"
+   },
+   {
+    "line": 5,
+    "show": [
+     "rag",
+     "e3",
+     "e5"
+    ],
+    "hi": [
+     "rag"
+    ],
+    "caption": "Stable policy: retrieval"
+   },
+   {
+    "line": 8,
+    "show": [
+     "val",
+     "e7"
+    ],
+    "hi": [
+     "val"
+    ],
+    "caption": "Validate before output"
+   },
+   {
+    "line": 10,
+    "show": [
+     "fb",
+     "e8",
+     "e9"
+    ],
+    "ok": [
+     "fb"
+    ],
+    "caption": "Feedback grows the eval set"
+   }
+  ]
+ },
+ "narration": [
+  "A retail assistant answers where is my order from a vector index refreshed every six hours.",
+  "Customers see wrong delivery dates. The model is fine. The architecture is wrong.",
+  "Retrieval is for a stable corpus. Order status is live state.",
+  "Symptoms are stale chunks, answers that change on every reindex, and answers that contradict the database.",
+  "The fix is to call the order-management API and keep retrieval for policy documents.",
+  "A router in front decides which path each question takes.",
+  "A faster refresh, a stronger embedding model, or a similarity threshold will not fix it. Similar is not the same as true.",
+  "Each architecture has one typical failure: agent, unbounded tools; document pipeline, no exception path; triage, retrieval for live state.",
+  "Output goes through a validator where a wrong figure is costly.",
+  "Then close the loop: log the route, label failures, and grow the eval set.",
+  "Combine two architectures only when their failure modes differ, and score each separately."
+ ],
+ "narrationZh": [
+  "零售助手用每六小时刷新一次的向量索引回答\"我的订单在哪\"。",
+  "客户看到错误的送达日期。模型没问题，错的是架构。",
+  "检索适合稳定语料，订单状态是实时状态。",
+  "症状是过期的块、每次重建索引答案都变、答案与数据库矛盾。",
+  "解决办法是调用订单管理 API，检索只留给政策文档。",
+  "前面的路由器决定每个问题走哪条路。",
+  "更快的刷新、更强的嵌入模型或相似度阈值都修不好。相似不等于真实。",
+  "每种架构有一个典型失败：agent 是工具无界，文档流水线是没有异常路径，分诊是用检索查实时状态。",
+  "输出在错误代价高的地方要过校验器。",
+  "然后闭环：记录路由、标注失败、扩充评测集。",
+  "只有失败模式不同才组合两种架构，并分别打分。"
+ ],
+ "cards": [
+  {
+   "q": "What is the number one architecture mistake?",
+   "a": "Letting retrieval do a tool call's job: RAG used for live state.",
+   "zh": "用检索去做工具调用该做的事：用 RAG 查实时状态。"
+  },
+  {
+   "q": "Name three symptoms of RAG used for live state.",
+   "a": "Stale chunks, answers that change on every reindex, answers that contradict the database.",
+   "zh": "过期块、每次重建答案都变、与数据库矛盾。"
+  },
+  {
+   "q": "Typical failure of a document pipeline?",
+   "a": "No exception path; low-confidence extractions with no human gate.",
+   "zh": "没有异常路径，低置信度抽取没有人工关卡。"
+  },
+  {
+   "q": "When may you combine two architectures?",
+   "a": "Only when their failure modes differ; give each its own eval set.",
+   "zh": "失败模式不同时才组合，各有各的评测集。"
+  },
+  {
+   "q": "What goes in the feedback loop?",
+   "a": "Logged outcomes, labeled failures, and an eval set that grows from production.",
+   "zh": "记录结果、标注失败、从生产扩充评测集。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D3.5",
+  "D3.6",
+  "D4.6",
+  "D1.3"
+ ]
+}

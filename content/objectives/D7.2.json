@@ -1,0 +1,343 @@
+{
+ "id": "D7.2",
+ "domain": "D7",
+ "title": "Improve Developer Workflows",
+ "zh": "改进开发者工作流",
+ "guide": "Improve developer workflows with Claude-assisted tooling.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "Tests are green and review is approved, but the author cannot explain how one input is handled. Pause the merge. The missing control is the checklist's understanding and security dimensions, not a faster model.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Assistance inside the workflow",
+   "body": [
+    "Put assistance **inside the existing workflow** (editor, code review, test loop), not in a side chat window. Encode conventions and repeated processes as Skills and project configuration.",
+    "By stage: when writing code, Claude helps with boilerplate, tests and a first implementation from a clear spec, and the author must understand what was generated. When reviewing code, Claude summarizes diffs, flags possible issues and explains unfamiliar code, and **the human decides; an AI flag is input, not a conclusion.** When debugging, Claude proposes hypotheses from symptoms and traces, and you verify with evidence before acting."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "The four-dimension checklist",
+   "body": [
+    "Diligence is a verification checklist across **four dimensions: correctness, security, maintainability and human understanding** (the person merging can explain what the code does, including on untested inputs). Automate checklist items into tests and evals that every change must pass.",
+    "Two adoption failures. **Uneven adoption:** a few heavy users and many non-users, fixed with the champion and wave rollout. **Staying at simple chat:** never progressing to tool use, codebase-aware help and Skills; having permission is not real adoption.",
+    "Match review discipline to risk. Generated code gets the same scrutiny as hand-written code, and the author owns it. Do not accept a green test run as proof of understanding."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S5, a developer uses Claude to build the fleet orchestrator. Tests pass and review approves, but the developer cannot say how one contract with an empty clause list is handled. The merge pauses until the developer can explain it, and a test is added for the input."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Distractors add a linter, switch to a faster model or approve because tests are green. The right answer names the missing checklist dimension and automates what can be automated."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Put assistance inside the existing workflow, not in a side chat.",
+   "zh": "把辅助放进现有工作流，而不是旁边的聊天窗口。"
+  },
+  {
+   "en": "An AI flag is input, not a conclusion. The human decides.",
+   "zh": "AI 的标记是输入，不是结论，由人决定。"
+  },
+  {
+   "en": "Four checklist dimensions: correctness, security, maintainability, human understanding.",
+   "zh": "四个清单维度：正确性、安全性、可维护性、人是否理解。"
+  },
+  {
+   "en": "Automate checklist items into tests and evals every change must pass.",
+   "zh": "把清单项自动化成每次改动都要通过的测试和评测。"
+  },
+  {
+   "en": "Two adoption failures: uneven adoption and staying at simple chat.",
+   "zh": "两种采用失败：采用不均和停留在简单聊天。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Approve because tests are green.",
+   "move": "Check the understanding and security dimensions.",
+   "why": "Green tests do not prove understanding.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Fix a gap in understanding with a faster model.",
+   "move": "Pause until the author can explain the input.",
+   "why": "Not a model problem.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Add a linter for a security question.",
+   "move": "Use the checklist dimension.",
+   "why": "A linter is a narrow control.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Treat having a license as adoption.",
+   "move": "Move beyond simple chat to tools and Skills.",
+   "why": "Permission is not adoption."
+  }
+ ],
+ "cues": [
+  "tests green and review approved",
+  "an author who cannot explain an input",
+  "a few heavy users and many non-users",
+  "chat-only usage",
+  "generated code merged without a checklist"
+ ],
+ "scene": {
+  "title": "Four checks before merge",
+  "nodes": [
+   {
+    "id": "gen",
+    "x": 114,
+    "y": 110,
+    "w": 200,
+    "label": "Generated change",
+    "sub": "tests green, review approved",
+    "kind": "box"
+   },
+   {
+    "id": "cor",
+    "x": 400,
+    "y": 40,
+    "w": 200,
+    "label": "Correctness",
+    "sub": "tests, evals",
+    "kind": "gate"
+   },
+   {
+    "id": "sec",
+    "x": 400,
+    "y": 150,
+    "w": 200,
+    "label": "Security",
+    "sub": "review, scans",
+    "kind": "gate"
+   },
+   {
+    "id": "mai",
+    "x": 400,
+    "y": 260,
+    "w": 200,
+    "label": "Maintainability",
+    "sub": "conventions",
+    "kind": "gate"
+   },
+   {
+    "id": "hum",
+    "x": 400,
+    "y": 370,
+    "w": 280,
+    "label": "Human understanding",
+    "sub": "author can explain it",
+    "kind": "gate"
+   },
+   {
+    "id": "pause",
+    "x": 740,
+    "y": 370,
+    "w": 230,
+    "label": "Pause the merge",
+    "sub": "until explained",
+    "kind": "alert"
+   },
+   {
+    "id": "auto",
+    "x": 740,
+    "y": 150,
+    "w": 250,
+    "label": "Automate what you can",
+    "sub": "tests and evals",
+    "kind": "tool"
+   },
+   {
+    "id": "flag",
+    "x": 134,
+    "y": 330,
+    "w": 240,
+    "label": "AI flag",
+    "sub": "input, not conclusion",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "gen",
+    "to": "cor"
+   },
+   {
+    "id": "e2",
+    "from": "gen",
+    "to": "sec"
+   },
+   {
+    "id": "e3",
+    "from": "gen",
+    "to": "mai"
+   },
+   {
+    "id": "e4",
+    "from": "gen",
+    "to": "hum"
+   },
+   {
+    "id": "e5",
+    "from": "hum",
+    "to": "pause"
+   },
+   {
+    "id": "e6",
+    "from": "cor",
+    "to": "auto"
+   },
+   {
+    "id": "e7",
+    "from": "flag",
+    "to": "hum",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "gen"
+    ],
+    "hi": [
+     "gen"
+    ],
+    "caption": "Green and approved"
+   },
+   {
+    "line": 2,
+    "show": [
+     "cor",
+     "e1",
+     "sec",
+     "e2",
+     "mai",
+     "e3"
+    ],
+    "hi": [
+     "cor",
+     "sec",
+     "mai"
+    ],
+    "caption": "Three checks pass"
+   },
+   {
+    "line": 3,
+    "show": [
+     "hum",
+     "e4"
+    ],
+    "bad": [
+     "hum"
+    ],
+    "caption": "Nobody can explain it"
+   },
+   {
+    "line": 4,
+    "show": [
+     "pause",
+     "e5"
+    ],
+    "bad": [
+     "pause"
+    ],
+    "caption": "Pause the merge"
+   },
+   {
+    "line": 5,
+    "show": [
+     "auto",
+     "e6"
+    ],
+    "ok": [
+     "auto"
+    ],
+    "caption": "Automate the rest"
+   },
+   {
+    "line": 6,
+    "show": [
+     "flag",
+     "e7"
+    ],
+    "hi": [
+     "flag"
+    ],
+    "caption": "Flags are input"
+   }
+  ]
+ },
+ "narration": [
+  "Tests are green and review is approved.",
+  "But the author cannot explain how one input is handled.",
+  "Pause the merge. A linter or a faster model is not the missing control.",
+  "The checklist has four dimensions: correctness, security, maintainability, and human understanding.",
+  "Human understanding means the person merging can explain the code, including untested inputs.",
+  "Automate checklist items into tests and evals every change must pass.",
+  "An AI flag in a review is input, not a conclusion. The human decides.",
+  "Watch for uneven adoption and for teams staying at simple chat."
+ ],
+ "narrationZh": [
+  "测试是绿的，评审也通过了。",
+  "但作者说不清楚某个输入是怎么处理的。",
+  "暂停合并。缺的控制不是 linter，也不是更快的模型。",
+  "清单有四个维度：正确性、安全性、可维护性和人的理解。",
+  "人的理解指合并的人能解释代码，包括未测试的输入。",
+  "把清单项自动化成每次改动都必须通过的测试和评测。",
+  "评审中 AI 的标记是输入，不是结论，由人决定。",
+  "留意采用不均，以及团队停留在简单聊天。"
+ ],
+ "cards": [
+  {
+   "q": "Where should assistance sit?",
+   "a": "Inside the existing workflow: editor, review, test loop.",
+   "zh": "放在现有工作流里。"
+  },
+  {
+   "q": "Four checklist dimensions?",
+   "a": "Correctness, security, maintainability, human understanding.",
+   "zh": "正确性、安全性、可维护性、人的理解。"
+  },
+  {
+   "q": "What catches no one can explain this code?",
+   "a": "The human-understanding dimension (with security).",
+   "zh": "人的理解维度。"
+  },
+  {
+   "q": "Role of an AI review flag?",
+   "a": "Input, not a conclusion; the human decides.",
+   "zh": "输入，不是结论。"
+  },
+  {
+   "q": "Two adoption failures?",
+   "a": "Uneven adoption; staying at simple chat.",
+   "zh": "采用不均；停留在简单聊天。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D7.1",
+  "D7.3",
+  "D4.2",
+  "D3.1"
+ ]
+}

@@ -1,0 +1,341 @@
+{
+ "id": "D6.4",
+ "domain": "D6",
+ "title": "Document for Handoff and Audit",
+ "zh": "为交接与审计撰写文档",
+ "guide": "Document solution architectures and provide implementation guidance.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "A detailed architecture diagram shows what the system is. A successor changes the context strategy for performance and silently breaks a data-residency constraint, because the diagram never said why.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Three readers, one completeness test",
+   "body": [
+    "Different readers need different things. The **incoming engineer** needs decisions plus rejected options and why, or they will reopen a load-bearing choice. The **compliance reviewer** needs obligation, control, owner, evidence, and accepts no verbal assertions. A **future architect returning later** needs dated decisions, labeled assumptions, and open items with owners.",
+    "**Completeness test:** could a competent architect who was not present safely modify the system after reading this? Checklist fields: decision (dated), rejected alternatives, trade-off (get, cost, reversal), owner, evidence, audit readiness."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Placing artifacts",
+   "body": [
+    "Two tests place an artifact. **Who is the primary reader, a successor or a reviewer? Does it record reasoning and intent, or proof of what happened?**",
+    "Handoff and intent: the architecture diagram, the assumptions register and the decision log with rationale (a successor reads this first to avoid reopening a settled decision). Handoff and evidence: the deployment runbook. Compliance and evidence: the control register with evidence links and the test-result summary. Compliance and intent: empty. Not every quadrant needs an entry.",
+    "In FIAR practice a documented management rationale counts as audit evidence, which pulls the decision log toward compliance. This course classifies by primary reader and function instead, so the decision log is handoff and intent. A diagram shows what, not why."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S10, a decision-log entry records explicit in-region routing, names the rejected global endpoint and why, gives the trade-off, and the owner. The control register links the evidence. The runbook says what to do when quality declines with no code change."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The wrong answer is a more detailed diagram, or filing the decision log as a compliance record. The right answer adds the rationale and rejected alternatives, and classifies artifacts by reader and function."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Completeness test: could a competent architect who was absent safely modify the system?",
+   "zh": "完整性测试：一位没参与的合格架构师读完能否安全地修改系统？"
+  },
+  {
+   "en": "Record dated decisions, rejected alternatives, trade-offs, owners, evidence, audit readiness.",
+   "zh": "记录带日期的决策、被否决的方案、取舍、负责人、证据、审计就绪度。"
+  },
+  {
+   "en": "Classify by primary reader and function: handoff or compliance, intent or evidence.",
+   "zh": "按主要读者和功能分类：交接还是合规，意图还是证据。"
+  },
+  {
+   "en": "The decision log is handoff and intent. The control register is compliance and evidence.",
+   "zh": "决策日志属于交接/意图，控制登记表属于合规/证据。"
+  },
+  {
+   "en": "A diagram shows what, not why. Never rely on it alone.",
+   "zh": "图只说明是什么，不说明为什么，不能只靠它。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Hand over only a detailed diagram.",
+   "move": "Add the decision log with rejected options.",
+   "why": "A successor will reopen a load-bearing choice."
+  },
+  {
+   "trap": "File the decision log as compliance evidence.",
+   "move": "Classify it as handoff and intent.",
+   "why": "The course classifies by primary reader."
+  },
+  {
+   "trap": "Document assumptions as facts.",
+   "move": "Label them with owners.",
+   "why": "Future architects cannot tell them apart.",
+   "mis": "M6"
+  },
+  {
+   "trap": "Accept a verbal assurance as evidence.",
+   "move": "Link written evidence.",
+   "why": "No verbal assertions accepted.",
+   "mis": "M5"
+  }
+ ],
+ "cues": [
+  "a diagram with no rationale",
+  "a successor changing a constraint",
+  "a compliance reviewer",
+  "a decision log",
+  "a control register"
+ ],
+ "scene": {
+  "title": "Place the artifact",
+  "nodes": [
+   {
+    "id": "rd",
+    "x": 109,
+    "y": 110,
+    "w": 190,
+    "label": "Primary reader?",
+    "sub": "successor or reviewer",
+    "kind": "gate"
+   },
+   {
+    "id": "suc",
+    "x": 360,
+    "y": 40,
+    "w": 200,
+    "label": "Handoff",
+    "sub": "successor",
+    "kind": "user"
+   },
+   {
+    "id": "rev",
+    "x": 360,
+    "y": 300,
+    "w": 200,
+    "label": "Compliance",
+    "sub": "reviewer",
+    "kind": "user"
+   },
+   {
+    "id": "hi",
+    "x": 650,
+    "y": 20,
+    "w": 280,
+    "label": "Intent: diagram, assumptions, decision log",
+    "sub": "",
+    "kind": "store"
+   },
+   {
+    "id": "he",
+    "x": 650,
+    "y": 120,
+    "w": 280,
+    "label": "Evidence: deployment runbook",
+    "sub": "",
+    "kind": "store"
+   },
+   {
+    "id": "ce",
+    "x": 650,
+    "y": 300,
+    "w": 290,
+    "label": "Evidence: control register, test summary",
+    "sub": "",
+    "kind": "store"
+   },
+   {
+    "id": "ci",
+    "x": 650,
+    "y": 400,
+    "w": 280,
+    "label": "Intent: empty",
+    "sub": "not every cell filled",
+    "kind": "box"
+   },
+   {
+    "id": "why",
+    "x": 124,
+    "y": 330,
+    "w": 220,
+    "label": "Diagram: what, not why",
+    "sub": "add rationale",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "rd",
+    "to": "suc"
+   },
+   {
+    "id": "e2",
+    "from": "rd",
+    "to": "rev"
+   },
+   {
+    "id": "e3",
+    "from": "suc",
+    "to": "hi"
+   },
+   {
+    "id": "e4",
+    "from": "suc",
+    "to": "he"
+   },
+   {
+    "id": "e5",
+    "from": "rev",
+    "to": "ce"
+   },
+   {
+    "id": "e6",
+    "from": "rev",
+    "to": "ci",
+    "dashed": true
+   },
+   {
+    "id": "e7",
+    "from": "why",
+    "to": "hi",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "rd"
+    ],
+    "hi": [
+     "rd"
+    ],
+    "caption": "Who reads it?"
+   },
+   {
+    "line": 2,
+    "show": [
+     "suc",
+     "e1",
+     "hi",
+     "e3"
+    ],
+    "ok": [
+     "hi"
+    ],
+    "caption": "Successor: intent"
+   },
+   {
+    "line": 3,
+    "show": [
+     "he",
+     "e4"
+    ],
+    "hi": [
+     "he"
+    ],
+    "caption": "Runbook is evidence"
+   },
+   {
+    "line": 4,
+    "show": [
+     "rev",
+     "e2",
+     "ce",
+     "e5"
+    ],
+    "ok": [
+     "ce"
+    ],
+    "caption": "Reviewer: evidence"
+   },
+   {
+    "line": 5,
+    "show": [
+     "ci",
+     "e6"
+    ],
+    "hi": [
+     "ci"
+    ],
+    "caption": "One empty cell"
+   },
+   {
+    "line": 7,
+    "show": [
+     "why",
+     "e7"
+    ],
+    "bad": [
+     "why"
+    ],
+    "caption": "A diagram shows what"
+   }
+  ]
+ },
+ "narration": [
+  "A detailed diagram shows what the system is. It does not say why.",
+  "A successor changes the context strategy and silently breaks a residency constraint.",
+  "Different readers need different things. A successor needs decisions and the rejected options.",
+  "A compliance reviewer needs obligation, control, owner and evidence. No verbal assertions.",
+  "The completeness test: could a competent architect who was not present safely modify the system?",
+  "Place each artifact by primary reader and by intent or evidence.",
+  "The decision log is handoff and intent. The control register is compliance and evidence.",
+  "Not every cell needs an entry. Compliance and intent can stay empty."
+ ],
+ "narrationZh": [
+  "一张详细的图说明系统是什么，但不说明为什么。",
+  "接手的人为了性能改了上下文策略，悄悄破坏了数据驻留约束。",
+  "不同读者需要不同内容。接手人需要决策和被否决的方案。",
+  "合规审核者需要义务、控制、负责人和证据，口头保证不算。",
+  "完整性测试：一位没参与的合格架构师能否安全地修改系统？",
+  "按主要读者和意图或证据来给文档归类。",
+  "决策日志是交接和意图，控制登记表是合规和证据。",
+  "不是每格都要填，合规加意图可以为空。"
+ ],
+ "cards": [
+  {
+   "q": "What does a successor need?",
+   "a": "Decisions plus rejected options and why.",
+   "zh": "决策和被否决的方案及原因。"
+  },
+  {
+   "q": "What does a compliance reviewer need?",
+   "a": "Obligation, control, owner, evidence; no verbal assertions.",
+   "zh": "义务、控制、负责人、证据。"
+  },
+  {
+   "q": "What is the completeness test?",
+   "a": "Could a competent architect who was not present safely modify the system?",
+   "zh": "缺席的架构师能否安全修改系统。"
+  },
+  {
+   "q": "Two placement tests?",
+   "a": "Primary reader (successor or reviewer) and intent versus evidence.",
+   "zh": "主要读者和意图或证据。"
+  },
+  {
+   "q": "Where does the decision log go?",
+   "a": "Handoff and intent, even though FIAR may treat rationale as evidence.",
+   "zh": "交接与意图。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D6.2",
+  "D6.5",
+  "D5.4",
+  "D6.1"
+ ]
+}

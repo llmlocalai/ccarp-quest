@@ -1,0 +1,331 @@
+{
+ "id": "D7.1",
+ "domain": "D7",
+ "title": "Configure Claude Tools and Environments for Teams",
+ "zh": "为团队配置 Claude 工具与环境",
+ "guide": "Configure Claude tools and environments for team use.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "A shared Skill is pushed to every team as a flat package with no version and no rollback. One bad edit reaches everyone, and bad output continues while the team fixes it by hand. Any shared asset needs a version, an owner and a rollback path.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Environment is shared configuration",
+   "body": [
+    "For Claude Code, the environment is **one project-level baseline:** a shared CLAUDE.md, agreed tools and MCP servers, and agreed permission settings. Review, version and improve it once instead of reconciling dozens of drifting personal configs.",
+    "Roll out with **a champion first, then waves.** One champion per department migrates a real workflow first, absorbs early friction, builds local examples, tunes the shared CLAUDE.md and becomes frontline support. Then roll out in small peer batches. Turning everyone on at once creates confusion and a retreat to old habits.",
+    "Set a **cost policy before the first bill:** default model, model allowlist, effort guidance and per-person cost or rate caps. Ungoverned model choice multiplies across every member and every request."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Skill distribution, by decision order",
+   "body": [
+    "Four methods. **Org-provisioned Skill:** everyone in the org should have it; the owner controls availability, but you cannot pin a version and there is no native rollback, so it has the weakest rollback. **Plugin assigned to a user group or the org:** group targeting, install preference (required, default-install, optional, unavailable) and version-controlled updates from a repo; the strongest people-facing governance. **Claude Code project Skill (.claude/skills/):** one team's coding convention across its own repos, versioned and rolled back through git. **API Skill (Messages API container):** a partner's own product calling it programmatically, with an explicit pinned version.",
+    "Decision order. **Is the caller a program, not a person? API Skill.** Does the artifact live in a repo as a coding asset? Project Skill, with rollback inherited from git. Otherwise, for people teams: does it need centralized versioning and rollback, whatever the audience size? Yes: plugin. No, and it genuinely applies to everyone: org-provisioned Skill. **Audience size alone never decides step 3.** Centrally managed Claude Code settings are a separate settings channel, not a Skill-distribution path, and a common distractor.",
+    "Remember the relationship between CLAUDE.md and the system prompt. The system prompt is Anthropic's, in the system field, like published regulation. CLAUDE.md is your repo's desk procedure, inserted into messages. Neither is enforced; both are guidance."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S6, an HR-policy procedure must reach several departments with the option to roll back a bad edit fast. The architect chooses a plugin assigned to a user group with required install and version-controlled updates, after a champion in each department pilots it."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Two questions about everyone can have opposite answers. The plugin is right when versioning and rollback matter, even org-wide. The org-provisioned Skill is right only when it genuinely applies to everyone and fast rollback is not required."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Environment is one shared baseline: CLAUDE.md, tools, MCP servers, permissions.",
+   "zh": "环境是一份共享基线：CLAUDE.md、工具、MCP 服务器、权限。"
+  },
+  {
+   "en": "Roll out with a champion per department first, then small waves.",
+   "zh": "先每个部门一个 champion，再分小批推广。"
+  },
+  {
+   "en": "Set a cost policy before the first bill: default model, allowlist, effort guidance, per-person caps.",
+   "zh": "在第一张账单之前设好成本策略：默认模型、允许名单、effort 指引、个人上限。"
+  },
+  {
+   "en": "Skill decision order: program caller means API Skill, repo asset means project Skill, versioning and rollback means plugin, otherwise org Skill.",
+   "zh": "Skill 分发顺序：程序调用用 API Skill，仓库资产用项目 Skill，需要版本与回滚用 plugin，否则用组织级 Skill。"
+  },
+  {
+   "en": "Any shared asset needs a version, an owner and a rollback path.",
+   "zh": "任何共享资产都需要版本、负责人和回滚路径。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Push a shared Skill as a flat package.",
+   "move": "Use a versioned plugin with rollback.",
+   "why": "One bad edit reaches every team.",
+   "mis": "M5"
+  },
+  {
+   "trap": "Decide by audience size alone.",
+   "move": "Ask whether versioning and rollback are needed.",
+   "why": "Audience size does not decide step 3."
+  },
+  {
+   "trap": "Use centrally managed settings as Skill distribution.",
+   "move": "Treat it as a separate settings channel.",
+   "why": "A common distractor."
+  },
+  {
+   "trap": "Turn everyone on at once.",
+   "move": "Champion first, then waves.",
+   "why": "It creates confusion and retreat."
+  }
+ ],
+ "cues": [
+  "a Skill for the whole org",
+  "fast rollback required",
+  "a program calling a Skill",
+  "a coding convention in a repo",
+  "cost policy not set"
+ ],
+ "scene": {
+  "title": "Skill distribution order",
+  "nodes": [
+   {
+    "id": "q1",
+    "x": 129,
+    "y": 100,
+    "w": 230,
+    "label": "Caller is a program?",
+    "sub": "",
+    "kind": "gate"
+   },
+   {
+    "id": "api",
+    "x": 420,
+    "y": 40,
+    "w": 210,
+    "label": "API Skill",
+    "sub": "pinned version",
+    "kind": "tool"
+   },
+   {
+    "id": "q2",
+    "x": 129,
+    "y": 250,
+    "w": 230,
+    "label": "Lives in a repo?",
+    "sub": "coding asset",
+    "kind": "gate"
+   },
+   {
+    "id": "pr",
+    "x": 420,
+    "y": 170,
+    "w": 230,
+    "label": "Project Skill",
+    "sub": "rollback via git",
+    "kind": "tool"
+   },
+   {
+    "id": "q3",
+    "x": 144,
+    "y": 400,
+    "w": 260,
+    "label": "Needs versioning and rollback?",
+    "sub": "any audience size",
+    "kind": "gate"
+   },
+   {
+    "id": "pl",
+    "x": 440,
+    "y": 300,
+    "w": 240,
+    "label": "Plugin",
+    "sub": "group targeting, versions",
+    "kind": "store"
+   },
+   {
+    "id": "org",
+    "x": 440,
+    "y": 430,
+    "w": 260,
+    "label": "Org-provisioned Skill",
+    "sub": "no version pin, weakest rollback",
+    "kind": "alert"
+   },
+   {
+    "id": "ch",
+    "x": 780,
+    "y": 200,
+    "w": 210,
+    "label": "Champion, then waves",
+    "sub": "cost policy first",
+    "kind": "user"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "q1",
+    "to": "api"
+   },
+   {
+    "id": "e2",
+    "from": "q1",
+    "to": "q2"
+   },
+   {
+    "id": "e3",
+    "from": "q2",
+    "to": "pr"
+   },
+   {
+    "id": "e4",
+    "from": "q2",
+    "to": "q3"
+   },
+   {
+    "id": "e5",
+    "from": "q3",
+    "to": "pl"
+   },
+   {
+    "id": "e6",
+    "from": "q3",
+    "to": "org",
+    "dashed": true
+   },
+   {
+    "id": "e7",
+    "from": "pl",
+    "to": "ch"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "q1",
+     "api",
+     "e1"
+    ],
+    "hi": [
+     "q1"
+    ],
+    "caption": "Program caller? API Skill"
+   },
+   {
+    "line": 3,
+    "show": [
+     "q2",
+     "pr",
+     "e2",
+     "e3"
+    ],
+    "hi": [
+     "q2"
+    ],
+    "caption": "Repo asset? Project Skill"
+   },
+   {
+    "line": 4,
+    "show": [
+     "q3",
+     "e4",
+     "pl",
+     "e5"
+    ],
+    "ok": [
+     "pl"
+    ],
+    "caption": "Rollback needed? Plugin"
+   },
+   {
+    "line": 5,
+    "show": [
+     "org",
+     "e6"
+    ],
+    "warn": [
+     "org"
+    ],
+    "caption": "Org Skill: weakest rollback"
+   },
+   {
+    "line": 7,
+    "show": [
+     "ch",
+     "e7"
+    ],
+    "hi": [
+     "ch"
+    ],
+    "caption": "Roll out in waves"
+   }
+  ]
+ },
+ "narration": [
+  "A shared Skill is pushed to every team as a flat package, with no version and no rollback.",
+  "One bad edit reaches everyone, and bad output continues during a manual fix.",
+  "Any shared asset needs a version, an owner, and a rollback path.",
+  "Follow a decision order. If the caller is a program, use an API Skill.",
+  "If it is a coding asset in a repo, use a project Skill. Git gives you rollback.",
+  "For people teams, ask if you need centralized versioning and rollback. If yes, use a plugin.",
+  "Audience size alone never decides. An org provisioned Skill has the weakest rollback.",
+  "Roll out with one champion per department first, then small waves. Set cost policy before the first bill."
+ ],
+ "narrationZh": [
+  "一个共享 Skill 以扁平包的形式推给所有团队，没有版本也没有回滚。",
+  "一次错误修改会波及所有人，手动修复期间坏输出持续产生。",
+  "任何共享资产都需要版本、负责人和回滚路径。",
+  "按顺序决策。调用方是程序，就用 API Skill。",
+  "如果是仓库里的编码资产，用项目 Skill，git 提供回滚。",
+  "对人的团队，问是否需要集中版本和回滚，需要就用 plugin。",
+  "只看受众规模从来不是依据。组织级 Skill 的回滚能力最弱。",
+  "先每个部门一个 champion，再分小批推广，并在第一张账单前设好成本策略。"
+ ],
+ "cards": [
+  {
+   "q": "Shared environment baseline?",
+   "a": "Shared CLAUDE.md, agreed tools and MCP servers, agreed permissions, reviewed and versioned.",
+   "zh": "共享 CLAUDE.md、工具、权限。"
+  },
+  {
+   "q": "Rollout method?",
+   "a": "A champion per department first, then small peer waves.",
+   "zh": "先 champion，后分批。"
+  },
+  {
+   "q": "Cost policy parts?",
+   "a": "Default model, model allowlist, effort guidance, per-person cost or rate caps.",
+   "zh": "默认模型、允许名单、effort 指引、上限。"
+  },
+  {
+   "q": "Skill decision order?",
+   "a": "Program caller: API Skill. Repo asset: project Skill. Needs versioning and rollback: plugin. Otherwise, everyone: org Skill.",
+   "zh": "四步。"
+  },
+  {
+   "q": "CLAUDE.md versus system prompt?",
+   "a": "System prompt is Anthropic's in the system field; CLAUDE.md is inserted into messages; neither is enforced.",
+   "zh": "都是指导，不强制。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D2.5",
+  "D3.7",
+  "D7.2",
+  "D5.1"
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "id": "D1.4",
+ "domain": "D1",
+ "title": "Design Multi-Agent Systems and Orchestration",
+ "zh": "设计多 agent 系统与编排",
+ "guide": "Design multi-agent systems and orchestration strategies.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "An orchestrator splits 800 vendor contracts across 20 subagents. Two time out. The final report says all 800 were reviewed and 12 are high risk. The most dangerous failure is a confident, complete-looking summary built on missing units.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "The report that looked complete",
+   "body": [
+    "In the contract review fleet, two of twenty subagents time out. The orchestrator synthesizes what it has and writes a clean report: all 800 contracts reviewed, 12 high risk. Nobody sees a gap because nothing failed loudly. This is the signature multi-agent failure: **a confident, complete-looking summary built on missing units.**",
+    "The control that prevents it is not a shared trace ID and not a bigger model. It is a **coverage check at synthesis** that compares returned units to dispatched units, retries the missing ones, and flags any remaining gap."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Design the roles, the schema and the gaps",
+   "body": [
+    "The **orchestrator** owns the goal, decomposition, delegation and aggregation. It does not do the subtask work. Each **subagent** owns one scoped unit, runs in a clean context and returns a structured result. Design explicitly how you decompose, the result schema, the conflict rules, and the gap rules.",
+    "**Failure asymmetry:** a subagent failure is usually recoverable, an orchestrator failure usually is not. Make subagent work idempotent and retryable using unit IDs so retries do not duplicate writes. Checkpoint the orchestrator state.",
+    "**Cost:** every subagent carries its own context and the orchestrator pays again to aggregate. Use multi-agent only when the work truly exceeds one context."
+   ],
+   "table": {
+    "head": [
+     "Failure",
+     "Lands in",
+     "Design response"
+    ],
+    "rows": [
+     [
+      "Malformed or empty result",
+      "Subagent boundary (recoverable)",
+      "Validate every result, retry or reassign, log the gap"
+     ],
+     [
+      "Two subagents conflict",
+      "Aggregation (recoverable)",
+      "Explicit conflict rule or escalate"
+     ],
+     [
+      "Orchestrator loses state",
+      "Orchestrator (usually unrecoverable)",
+      "Checkpoint so a failure can resume"
+     ],
+     [
+      "Fragmented trace",
+      "Observability",
+      "One shared trace ID"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S5 dispatches 800 contracts across 20 subagents. At synthesis the orchestrator compares units returned to units dispatched, retries the missing ones, and writes the gap in the report (\"780 of 800 reviewed, 20 pending\") rather than a false total. A human gate sits before anything irreversible."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "A stem reports a total that does not match the work done. Ask whether the option stops the wrong output from shipping or only helps find it later. A trace ID helps find it later. A coverage check stops it. Fix where the failure happened; do not paper over it upstream."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Add a coverage check at synthesis: returned units must equal dispatched units, and gaps are stated.",
+   "zh": "在汇总时做覆盖检查：返回单元数必须等于分发单元数，缺口要写明。"
+  },
+  {
+   "en": "The orchestrator coordinates and does not do subtask work. Subagents own one scoped unit and return a structured result.",
+   "zh": "协调者负责协调，不做子任务；subagent 负责一个范围明确的单元并返回结构化结果。"
+  },
+  {
+   "en": "Make subagent work idempotent and retryable with unit IDs. Checkpoint the orchestrator.",
+   "zh": "让 subagent 工作幂等可重试（用单元 ID），并为协调者做检查点。"
+  },
+  {
+   "en": "Set an explicit conflict rule, or escalate to a human.",
+   "zh": "设明确的冲突规则，或升级给人。"
+  },
+  {
+   "en": "Use one shared trace ID, and put a human gate before anything irreversible.",
+   "zh": "使用统一 trace ID，不可逆操作前设人工关卡。"
+  },
+  {
+   "en": "Use multi-agent only when the work truly exceeds one context.",
+   "zh": "只有工作确实超出一个上下文时才用多 agent。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Add a shared trace ID and call it covered.",
+   "move": "Add a coverage check that stops a false total.",
+   "why": "A trace ID helps find the problem later; it does not stop it.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Retry the entire run when any subagent fails.",
+   "move": "Retry only the missing units.",
+   "why": "Whole-run retry multiplies cost and duplicates writes.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Upgrade the orchestrator to the largest model.",
+   "move": "Fix the control, not the model size.",
+   "why": "A bigger model does not know which units never returned.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Hide upstream failures in the final summary.",
+   "move": "Fix where the failure happened.",
+   "why": "Papering over upstream hides the gap.",
+   "mis": "M1"
+  }
+ ],
+ "cues": [
+  "orchestrator and subagents",
+  "two subagents time out",
+  "report claims complete coverage",
+  "conflicting subagent results",
+  "fragmented traces"
+ ],
+ "scene": {
+  "title": "Coverage check at synthesis",
+  "nodes": [
+   {
+    "id": "orc",
+    "x": 120,
+    "y": 100,
+    "w": 170,
+    "label": "Orchestrator",
+    "sub": "goal, delegate, aggregate",
+    "kind": "model"
+   },
+   {
+    "id": "sub",
+    "x": 400,
+    "y": 100,
+    "w": 220,
+    "label": "Subagents x20",
+    "sub": "one scoped unit each",
+    "kind": "tool"
+   },
+   {
+    "id": "t",
+    "x": 680,
+    "y": 40,
+    "w": 190,
+    "label": "Two time out",
+    "sub": "780 of 800 return",
+    "kind": "alert"
+   },
+   {
+    "id": "syn",
+    "x": 480,
+    "y": 300,
+    "w": 200,
+    "label": "Synthesis",
+    "sub": "compare returned to dispatched",
+    "kind": "gate"
+   },
+   {
+    "id": "bad",
+    "x": 130,
+    "y": 300,
+    "w": 200,
+    "label": "False report",
+    "sub": "all 800 reviewed",
+    "kind": "alert"
+   },
+   {
+    "id": "retry",
+    "x": 740,
+    "y": 300,
+    "w": 190,
+    "label": "Retry missing units",
+    "sub": "unit IDs, idempotent",
+    "kind": "tool"
+   },
+   {
+    "id": "gap",
+    "x": 480,
+    "y": 470,
+    "w": 270,
+    "label": "Honest report",
+    "sub": "780 reviewed, 20 flagged",
+    "kind": "box"
+   },
+   {
+    "id": "hum",
+    "x": 840,
+    "y": 470,
+    "w": 170,
+    "label": "Human gate",
+    "sub": "before irreversible",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "orc",
+    "to": "sub"
+   },
+   {
+    "id": "e2",
+    "from": "sub",
+    "to": "t"
+   },
+   {
+    "id": "e3",
+    "from": "sub",
+    "to": "syn"
+   },
+   {
+    "id": "e4",
+    "from": "syn",
+    "to": "bad",
+    "dashed": true
+   },
+   {
+    "id": "e5",
+    "from": "syn",
+    "to": "retry"
+   },
+   {
+    "id": "e6",
+    "from": "syn",
+    "to": "gap"
+   },
+   {
+    "id": "e7",
+    "from": "gap",
+    "to": "hum"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "orc",
+     "sub",
+     "e1"
+    ],
+    "hi": [
+     "sub"
+    ],
+    "caption": "800 contracts, 20 subagents"
+   },
+   {
+    "line": 1,
+    "show": [
+     "t",
+     "e2"
+    ],
+    "bad": [
+     "t"
+    ],
+    "caption": "Two time out"
+   },
+   {
+    "line": 2,
+    "show": [
+     "bad",
+     "e4"
+    ],
+    "bad": [
+     "bad"
+    ],
+    "caption": "All 800 reviewed?"
+   },
+   {
+    "line": 4,
+    "show": [
+     "syn",
+     "e3"
+    ],
+    "hi": [
+     "syn"
+    ],
+    "caption": "Coverage check"
+   },
+   {
+    "line": 5,
+    "show": [
+     "retry",
+     "e5"
+    ],
+    "ok": [
+     "retry"
+    ],
+    "caption": "Retry missing units"
+   },
+   {
+    "line": 6,
+    "show": [
+     "gap",
+     "e6"
+    ],
+    "ok": [
+     "gap"
+    ],
+    "caption": "State the gap"
+   },
+   {
+    "line": 8,
+    "show": [
+     "hum",
+     "e7"
+    ],
+    "hi": [
+     "hum"
+    ],
+    "caption": "Human gate"
+   }
+  ]
+ },
+ "narration": [
+  "An orchestrator splits 800 vendor contracts across 20 subagents.",
+  "Two subagents time out.",
+  "The final report says all 800 contracts were reviewed, and 12 are high risk.",
+  "That is the most dangerous failure: a confident, complete-looking summary built on missing units.",
+  "The control is a coverage check at synthesis.",
+  "Compare units returned to units dispatched, retry the missing ones, and flag any gap that remains.",
+  "A shared trace ID helps you find the problem later. It does not stop the wrong report.",
+  "The orchestrator owns the goal and does not do the subtask work. Each subagent owns one scoped unit.",
+  "Subagent failures are usually recoverable. Orchestrator failures usually are not, so checkpoint its state.",
+  "Use unit IDs so retries do not duplicate writes.",
+  "Every subagent carries its own context, so use multi-agent only when the work exceeds one context.",
+  "Put a human gate before anything irreversible."
+ ],
+ "narrationZh": [
+  "协调者把 800 份合同分给 20 个 subagent。",
+  "有两个 subagent 超时。",
+  "最终报告说 800 份全部审完，12 份高风险。",
+  "这是最危险的失败：基于缺失单元的、看起来完整而自信的总结。",
+  "控制手段是汇总时的覆盖检查。",
+  "比较返回的单元和分发的单元，重试缺失的，剩余缺口要标出。",
+  "共享 trace ID 帮你事后找问题，不能阻止错误报告。",
+  "协调者负责目标，不做子任务；每个 subagent 负责一个范围明确的单元。",
+  "subagent 失败通常可恢复，协调者失败通常不可恢复，所以要给它做检查点。",
+  "用单元 ID 让重试不重复写入。",
+  "每个 subagent 都带自己的上下文，只有工作超出单个上下文时才用多 agent。",
+  "不可逆操作之前设人工关卡。"
+ ],
+ "cards": [
+  {
+   "q": "Most dangerous multi-agent failure?",
+   "a": "A confident, complete-looking summary built on missing units.",
+   "zh": "基于缺失单元的完整而自信的总结。"
+  },
+  {
+   "q": "Which control prevents a false total?",
+   "a": "A coverage check at synthesis: returned units versus dispatched units, retry missing, flag remaining gaps.",
+   "zh": "汇总时的覆盖检查。"
+  },
+  {
+   "q": "Failure asymmetry?",
+   "a": "Subagent failures are usually recoverable; orchestrator failures usually are not. Checkpoint the orchestrator.",
+   "zh": "子 agent 失败可恢复，协调者失败通常不可恢复。"
+  },
+  {
+   "q": "How do you keep retries safe?",
+   "a": "Idempotent subagent work with unit IDs so retries do not duplicate writes.",
+   "zh": "幂等的子任务加单元 ID。"
+  },
+  {
+   "q": "What does a shared trace ID give you?",
+   "a": "One trace across orchestrator and subagents for finding failures later. It does not prevent them.",
+   "zh": "事后定位，不能预防。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D1.3",
+  "D1.5",
+  "D4.6",
+  "D7.3"
+ ]
+}

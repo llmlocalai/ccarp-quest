@@ -1,0 +1,362 @@
+{
+ "id": "D6.1",
+ "domain": "D6",
+ "title": "Run Discovery as Structured Elicitation",
+ "zh": "把需求调研做成结构化的信息获取",
+ "guide": "Conduct discovery and translate business needs into technical requirements.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "The architect proposes a design mid-call. The stakeholder agrees, the questions stop, and a hidden constraint surfaces weeks later. Do not propose a solution before all four question categories are asked.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Listen, translate, write down",
+   "body": [
+    "Discovery has three steps: listen to the business goal, translate it into requirements, assumptions and open constraints, and **write each one down before the conversation moves on.** Lifecycle runs discovery, design, handoff, monitoring, iteration, and knowing the phase tells you when it may close.",
+    "Ask four categories of question. **Must do:** capabilities stated as business outcomes, which is where you split Claude, system and human. **Must not do:** prohibited actions and cases that must go to a human; stakeholders rarely volunteer this, so ask for it. **Must cost:** latency targets, a per-interaction cost ceiling and a call-volume forecast. **Must prove:** evidence obligations, especially in regulated settings."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Translation is the core skill",
+   "body": [
+    "Experience words such as \"seamless,\" \"fast,\" \"simple\" and \"just a quick check\" are a signal to dig deeper. Ask what would break that experience and what must still hold when something goes wrong. The answers become testable constraints: a p95 target, a handoff rule, a safe failure state.",
+    "Output a **translation table**, one row per item: their words, the implied constraint, the architecture decision, and the assumption to confirm. \"It just reads the form and routes it\" suggests a deterministic routing rule. \"The reviewer will check it anyway\" suggests a mandatory authorization gate. \"We're healthcare, handle data carefully\" is a formal evidence obligation from day one.",
+    "**A requirement traces to something a stakeholder said. An assumption traces to nothing, and an untraceable assumption is the most dangerous kind.** Do not record a casual remark as a confirmed requirement."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S2, the sponsor says \"claims should be fast and simple.\" The architect asks what would break that, and records a p95 target, a rule that denials above $10,000 go to a human, and a must-prove requirement for an audit trail. Each is a row in the translation table with an assumption to confirm."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The right answer in a discovery stem is usually another question, in the bucket not yet asked. Proposing a design before all four buckets are asked is the trap. Another trap is treating an offhand remark as a requirement."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Four question categories: must do, must not do, must cost, must prove.",
+   "zh": "四类问题：必须做、不能做、成本、必须证明。"
+  },
+  {
+   "en": "Stakeholders rarely volunteer the must-not-do. Ask for it.",
+   "zh": "干系人很少主动说不能做什么，要主动问。"
+  },
+  {
+   "en": "Experience words are a signal to dig deeper. Ask what would break it.",
+   "zh": "体验类词汇是追问信号，问：什么会破坏它。"
+  },
+  {
+   "en": "Translation table: their words, implied constraint, architecture decision, assumption to confirm.",
+   "zh": "翻译表：他们的话、隐含约束、架构决策、待确认的假设。"
+  },
+  {
+   "en": "A requirement traces to a stakeholder statement. An untraceable assumption is the most dangerous kind.",
+   "zh": "需求能追溯到干系人的话，无法追溯的假设最危险。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Propose a design mid-call once the sponsor agrees.",
+   "move": "Keep asking until all four categories are covered.",
+   "why": "A hidden constraint will surface later.",
+   "mis": "M6"
+  },
+  {
+   "trap": "Record a casual remark as a confirmed requirement.",
+   "move": "Label it an assumption to confirm.",
+   "why": "It traces to nothing solid.",
+   "mis": "M6"
+  },
+  {
+   "trap": "Skip the must-not-do bucket.",
+   "move": "Ask for prohibited actions and human-only cases.",
+   "why": "Stakeholders rarely volunteer it."
+  },
+  {
+   "trap": "Accept \"fast and simple\" as written.",
+   "move": "Translate into p95 and handoff rules.",
+   "why": "Experience words hide constraints."
+  }
+ ],
+ "cues": [
+  "a stakeholder who agrees too quickly",
+  "words like seamless or just a quick check",
+  "a regulated setting",
+  "a missing cost ceiling",
+  "an offhand remark"
+ ],
+ "scene": {
+  "title": "Four buckets before a design",
+  "nodes": [
+   {
+    "id": "say",
+    "x": 114,
+    "y": 110,
+    "w": 200,
+    "label": "Stakeholder says",
+    "sub": "fast, simple, quick check",
+    "kind": "user"
+   },
+   {
+    "id": "do",
+    "x": 380,
+    "y": 40,
+    "w": 190,
+    "label": "Must do",
+    "sub": "outcomes",
+    "kind": "box"
+   },
+   {
+    "id": "not",
+    "x": 380,
+    "y": 150,
+    "w": 190,
+    "label": "Must not do",
+    "sub": "ask, they rarely say",
+    "kind": "gate"
+   },
+   {
+    "id": "cost",
+    "x": 380,
+    "y": 260,
+    "w": 190,
+    "label": "Must cost",
+    "sub": "latency, ceiling, volume",
+    "kind": "box"
+   },
+   {
+    "id": "prove",
+    "x": 380,
+    "y": 370,
+    "w": 190,
+    "label": "Must prove",
+    "sub": "evidence obligations",
+    "kind": "box"
+   },
+   {
+    "id": "tab",
+    "x": 700,
+    "y": 200,
+    "w": 250,
+    "label": "Translation table",
+    "sub": "words, constraint, decision",
+    "kind": "store"
+   },
+   {
+    "id": "early",
+    "x": 124,
+    "y": 330,
+    "w": 220,
+    "label": "Early design proposal",
+    "sub": "questions stop",
+    "kind": "alert"
+   },
+   {
+    "id": "ass",
+    "x": 700,
+    "y": 380,
+    "w": 260,
+    "label": "Assumption to confirm",
+    "sub": "traces to nothing",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "say",
+    "to": "do"
+   },
+   {
+    "id": "e2",
+    "from": "say",
+    "to": "not"
+   },
+   {
+    "id": "e3",
+    "from": "say",
+    "to": "cost"
+   },
+   {
+    "id": "e4",
+    "from": "say",
+    "to": "prove"
+   },
+   {
+    "id": "e5",
+    "from": "do",
+    "to": "tab"
+   },
+   {
+    "id": "e6",
+    "from": "not",
+    "to": "tab"
+   },
+   {
+    "id": "e7",
+    "from": "cost",
+    "to": "tab"
+   },
+   {
+    "id": "e8",
+    "from": "prove",
+    "to": "tab"
+   },
+   {
+    "id": "e9",
+    "from": "early",
+    "to": "tab",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "say"
+    ],
+    "hi": [
+     "say"
+    ],
+    "caption": "Experience words"
+   },
+   {
+    "line": 2,
+    "show": [
+     "do",
+     "e1"
+    ],
+    "hi": [
+     "do"
+    ],
+    "caption": "Must do"
+   },
+   {
+    "line": 3,
+    "show": [
+     "not",
+     "e2"
+    ],
+    "warn": [
+     "not"
+    ],
+    "caption": "Ask for the must-not"
+   },
+   {
+    "line": 4,
+    "show": [
+     "cost",
+     "e3",
+     "prove",
+     "e4"
+    ],
+    "hi": [
+     "cost",
+     "prove"
+    ],
+    "caption": "Cost and proof"
+   },
+   {
+    "line": 5,
+    "show": [
+     "tab",
+     "e5",
+     "e6",
+     "e7",
+     "e8"
+    ],
+    "ok": [
+     "tab"
+    ],
+    "caption": "Write it down"
+   },
+   {
+    "line": 6,
+    "show": [
+     "ass"
+    ],
+    "bad": [
+     "ass"
+    ],
+    "caption": "Untraceable assumptions"
+   },
+   {
+    "line": 7,
+    "show": [
+     "early",
+     "e9"
+    ],
+    "bad": [
+     "early"
+    ],
+    "caption": "No design yet"
+   }
+  ]
+ },
+ "narration": [
+  "The architect proposes a design mid call. The stakeholder agrees, and the questions stop.",
+  "Weeks later a hidden constraint surfaces. That is the trap.",
+  "Discovery has three steps: listen, translate, and write each item down before moving on.",
+  "Ask four kinds of question: must do, must not do, must cost, must prove.",
+  "Stakeholders rarely volunteer the must not do. Ask for it.",
+  "Experience words like seamless and quick check are a signal. Ask what would break it.",
+  "Build a translation table: their words, the constraint, the decision, the assumption to confirm.",
+  "A requirement traces to something said. An untraceable assumption is the most dangerous kind."
+ ],
+ "narrationZh": [
+  "架构师在会议中途提出方案，干系人同意，提问就此停止。",
+  "几周后隐藏的约束出现了，这就是陷阱。",
+  "调研分三步：倾听、翻译、在继续之前把每一项写下来。",
+  "问四类问题：必须做、不能做、成本、必须证明。",
+  "干系人很少主动说不能做什么，要主动问。",
+  "\"无缝\"\"快速检查\"这样的体验词是信号，要问什么会破坏它。",
+  "建立翻译表：他们的话、约束、决策、待确认的假设。",
+  "需求可追溯到干系人的话，无法追溯的假设最危险。"
+ ],
+ "cards": [
+  {
+   "q": "Four discovery question categories?",
+   "a": "Must do, must not do, must cost, must prove.",
+   "zh": "必须做、不能做、成本、必须证明。"
+  },
+  {
+   "q": "Which category is rarely volunteered?",
+   "a": "Must not do: prohibited actions and cases that must go to a human.",
+   "zh": "不能做。"
+  },
+  {
+   "q": "How to handle experience words?",
+   "a": "Ask what would break the experience and what must hold on failure; turn answers into testable constraints.",
+   "zh": "追问并转成可测试的约束。"
+  },
+  {
+   "q": "Translation table columns?",
+   "a": "Their words, implied constraint, architecture decision, assumption to confirm.",
+   "zh": "四列。"
+  },
+  {
+   "q": "Requirement versus assumption?",
+   "a": "A requirement traces to a stakeholder statement; an untraceable assumption is the most dangerous.",
+   "zh": "能否追溯。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D6.2",
+  "D1.1",
+  "D6.4",
+  "D1.6"
+ ]
+}

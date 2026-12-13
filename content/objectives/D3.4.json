@@ -1,0 +1,358 @@
+{
+ "id": "D3.4",
+ "domain": "D3",
+ "title": "Select Observability and Monitoring at Scale",
+ "zh": "选择规模化可观测性与监控策略",
+ "guide": "Analyze observability challenges and select monitoring strategies at scale.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "Error rate, latency and uptime stay green while quality erodes. LLM failure is quiet, not a crash. Monitor output quality directly, split by segment, and log four things on every call.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Quiet failure",
+   "body": [
+    "LLM failure is quiet. A conventional dashboard of error rate, latency and uptime can stay green while answer quality erodes. A system with an unlogged path is invisible, and security will not allow an agent to act where it cannot be reconstructed.",
+    "Log four things on every request: **request** (model version, input tokens, prompt ID), **response** (output tokens, latency, stop reason), **context** (user role, session ID, cache hit) and **outcome** (did the downstream accept it, any rejection signal)."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Four observability layers",
+   "body": [
+    "**Request tracing:** model and version, tokens, latency, stop reason, tool calls. **Aggregate metrics:** cost per request, p50 and p95, task success from downstream acceptance, error rate by type. Break these down per request, because an average hides a few costly or wrong requests. **Anomaly alerts:** for example cost over 150% of a 7-day average, or p95 above the SLA. Output drift needs periodic distribution comparisons. **Change attribution:** model drift (same input, different behavior), data drift (input changed), or a model-update effect (version changed). Each has a different fix.",
+    "Monitor quality directly with sampled scoring, split by segment. Map technical metrics to sponsor KPIs at design time: task success to first-contact resolution, latency to turnaround. Label outputs accept, revise or reject, and feed the labels back into eval.",
+    "For multi-agent systems use one shared trace ID across the orchestrator and subagents."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S10, the figures are traced from question to tool call to answer with the data-as-of date. A nightly job compares the distribution of outputs and scores a sample against a reference set, split by question shape."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Dashboards green all quarter while quality drops. The distractors raise the model tier, disable the cache or roll back the last deploy. Check model, prompt and retrieval drift first, and monitor quality by segment."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "LLM failure is quiet. Green error rate, latency and uptime do not prove quality.",
+   "zh": "LLM 失败是悄悄发生的。错误率、延迟、可用性都绿不代表质量好。"
+  },
+  {
+   "en": "Log four things per call: request, response, context, outcome.",
+   "zh": "每次调用记录四类信息：请求、响应、上下文、结果。"
+  },
+  {
+   "en": "Break metrics down per request and by segment. An average hides costly or wrong requests.",
+   "zh": "指标要按请求和细分拆开看，平均值会掩盖昂贵或错误的请求。"
+  },
+  {
+   "en": "Use alerts for anomalies and periodic comparisons for output drift.",
+   "zh": "用告警发现异常，用定期对比发现输出漂移。"
+  },
+  {
+   "en": "Attribute change: model drift, data drift, or a model-update effect.",
+   "zh": "变化归因：模型漂移、数据漂移、模型更新影响。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Trust a green dashboard as proof of quality.",
+   "move": "Score sampled outputs by segment.",
+   "why": "Failures are quiet.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Raise the model tier when quality declines slowly.",
+   "move": "Check model, prompt and retrieval drift first.",
+   "why": "The cause is not yet known.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Disable caching to simplify troubleshooting.",
+   "move": "Trace the slowest link and check cache hits.",
+   "why": "Disabling hides the cause.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Look only at overall averages.",
+   "move": "Split by request and segment.",
+   "why": "Averages hide a few bad requests.",
+   "mis": "M10"
+  }
+ ],
+ "cues": [
+  "dashboards green, quality falling",
+  "no code change but behavior changed",
+  "cost doubled with flat volume",
+  "an unlogged path",
+  "multi-agent traces fragmented"
+ ],
+ "scene": {
+  "title": "Four things on every call",
+  "nodes": [
+   {
+    "id": "call",
+    "x": 100,
+    "y": 110,
+    "w": 150,
+    "label": "Every call",
+    "sub": "",
+    "kind": "user"
+   },
+   {
+    "id": "req",
+    "x": 330,
+    "y": 40,
+    "w": 200,
+    "label": "Request",
+    "sub": "model, tokens, prompt ID",
+    "kind": "store"
+   },
+   {
+    "id": "res",
+    "x": 330,
+    "y": 160,
+    "w": 200,
+    "label": "Response",
+    "sub": "tokens, latency, stop",
+    "kind": "store"
+   },
+   {
+    "id": "ctx",
+    "x": 330,
+    "y": 280,
+    "w": 200,
+    "label": "Context",
+    "sub": "role, session, cache hit",
+    "kind": "store"
+   },
+   {
+    "id": "out",
+    "x": 330,
+    "y": 400,
+    "w": 200,
+    "label": "Outcome",
+    "sub": "accepted? rejected?",
+    "kind": "store"
+   },
+   {
+    "id": "agg",
+    "x": 650,
+    "y": 160,
+    "w": 220,
+    "label": "Aggregates by segment",
+    "sub": "p50, p95, cost, success",
+    "kind": "gate"
+   },
+   {
+    "id": "drift",
+    "x": 650,
+    "y": 330,
+    "w": 230,
+    "label": "Attribution",
+    "sub": "model, data, update",
+    "kind": "tool"
+   },
+   {
+    "id": "green",
+    "x": 880,
+    "y": 110,
+    "w": 150,
+    "label": "Dashboard green",
+    "sub": "quality eroding",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "call",
+    "to": "req"
+   },
+   {
+    "id": "e2",
+    "from": "call",
+    "to": "res"
+   },
+   {
+    "id": "e3",
+    "from": "call",
+    "to": "ctx"
+   },
+   {
+    "id": "e4",
+    "from": "call",
+    "to": "out"
+   },
+   {
+    "id": "e5",
+    "from": "res",
+    "to": "agg"
+   },
+   {
+    "id": "e6",
+    "from": "out",
+    "to": "agg"
+   },
+   {
+    "id": "e7",
+    "from": "agg",
+    "to": "drift"
+   },
+   {
+    "id": "e8",
+    "from": "agg",
+    "to": "green",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "green",
+     "call"
+    ],
+    "bad": [
+     "green"
+    ],
+    "caption": "Green but wrong"
+   },
+   {
+    "line": 2,
+    "show": [
+     "req",
+     "e1"
+    ],
+    "hi": [
+     "req"
+    ],
+    "caption": "Request"
+   },
+   {
+    "line": 3,
+    "show": [
+     "res",
+     "e2"
+    ],
+    "hi": [
+     "res"
+    ],
+    "caption": "Response"
+   },
+   {
+    "line": 4,
+    "show": [
+     "ctx",
+     "e3"
+    ],
+    "hi": [
+     "ctx"
+    ],
+    "caption": "Context"
+   },
+   {
+    "line": 5,
+    "show": [
+     "out",
+     "e4"
+    ],
+    "hi": [
+     "out"
+    ],
+    "caption": "Outcome"
+   },
+   {
+    "line": 6,
+    "show": [
+     "agg",
+     "e5",
+     "e6"
+    ],
+    "ok": [
+     "agg"
+    ],
+    "caption": "Aggregate by segment"
+   },
+   {
+    "line": 8,
+    "show": [
+     "drift",
+     "e7"
+    ],
+    "ok": [
+     "drift"
+    ],
+    "caption": "Attribute the change"
+   }
+  ]
+ },
+ "narration": [
+  "Error rate, latency, and uptime can all stay green while answer quality erodes.",
+  "LLM failure is quiet. It is not a crash.",
+  "Log four things on every call. First, the request: model version, input tokens, prompt ID.",
+  "Second, the response: output tokens, latency, stop reason.",
+  "Third, the context: user role, session ID, cache hit.",
+  "Fourth, the outcome: did the downstream accept it?",
+  "Aggregate by request and segment. An average hides a few costly or wrong requests.",
+  "Alert on anomalies, such as cost over one fifty percent of the seven day average.",
+  "When behavior changes, attribute it: model drift, data drift, or a model update."
+ ],
+ "narrationZh": [
+  "错误率、延迟和可用性都可以保持绿色，而答案质量在下降。",
+  "LLM 的失败是悄悄的，不是崩溃。",
+  "每次调用记录四类信息。第一，请求：模型版本、输入 token、prompt ID。",
+  "第二，响应：输出 token、延迟、停止原因。",
+  "第三，上下文：用户角色、会话 ID、缓存命中。",
+  "第四，结果：下游接受了吗？",
+  "按请求和细分聚合。平均值会掩盖少数昂贵或错误的请求。",
+  "对异常告警，比如成本超过七日平均的百分之一百五十。",
+  "行为变化时要归因：模型漂移、数据漂移或模型更新。"
+ ],
+ "cards": [
+  {
+   "q": "Four things to log per call?",
+   "a": "Request, response, context, outcome.",
+   "zh": "请求、响应、上下文、结果。"
+  },
+  {
+   "q": "Why is a green dashboard not enough?",
+   "a": "LLM failure is quiet: quality can erode while error rate, latency and uptime stay green.",
+   "zh": "失败是悄悄的。"
+  },
+  {
+   "q": "Four observability layers?",
+   "a": "Request tracing, aggregate metrics, anomaly alerts, change attribution.",
+   "zh": "请求追踪、聚合指标、异常告警、变化归因。"
+  },
+  {
+   "q": "Three causes of changed behavior?",
+   "a": "Model drift, data drift, model-update effect.",
+   "zh": "模型漂移、数据漂移、模型更新。"
+  },
+  {
+   "q": "Multi-agent tracing rule?",
+   "a": "One shared trace ID across the orchestrator and subagents.",
+   "zh": "统一 trace ID。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D4.6",
+  "D3.3",
+  "D4.4",
+  "D7.3"
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "id": "D6",
+ "order": 6,
+ "weight": 14,
+ "minutes": 4,
+ "title": "Chapter 6 · Stakeholder Alignment & Lifecycle",
+ "zh": "第6章 · 干系人对齐与生命周期",
+ "intro": "Stakeholder Alignment & Lifecycle carries 14 percent of the exam. This chapter walks each mission in order.",
+ "introZh": "干系人对齐与生命周期占考试的百分之14。本章按顺序讲每个任务。",
+ "paras": [
+  {
+   "h": true,
+   "en": "Chapter 6. Stakeholder Alignment & Lifecycle.",
+   "zh": "第6章。干系人对齐与生命周期。"
+  },
+  {
+   "h": true,
+   "en": "D6.1. Run Discovery as Structured Elicitation.",
+   "zh": "D6.1。把需求调研做成结构化的信息获取。",
+   "links": []
+  },
+  {
+   "en": "The architect proposes a design mid call. The stakeholder agrees, and the questions stop.",
+   "zh": "架构师在会议中途提出方案，干系人同意，提问就此停止。"
+  },
+  {
+   "en": "Weeks later a hidden constraint surfaces. That is the trap.",
+   "zh": "几周后隐藏的约束出现了，这就是陷阱。"
+  },
+  {
+   "en": "Discovery has three steps: listen, translate, and write each item down before moving on.",
+   "zh": "调研分三步：倾听、翻译、在继续之前把每一项写下来。"
+  },
+  {
+   "en": "Ask four kinds of question: must do, must not do, must cost, must prove.",
+   "zh": "问四类问题：必须做、不能做、成本、必须证明。"
+  },
+  {
+   "en": "Stakeholders rarely volunteer the must not do. Ask for it.",
+   "zh": "干系人很少主动说不能做什么，要主动问。"
+  },
+  {
+   "en": "Experience words like seamless and quick check are a signal. Ask what would break it.",
+   "zh": "\"无缝\"\"快速检查\"这样的体验词是信号，要问什么会破坏它。"
+  },
+  {
+   "en": "Build a translation table: their words, the constraint, the decision, the assumption to confirm.",
+   "zh": "建立翻译表：他们的话、约束、决策、待确认的假设。"
+  },
+  {
+   "en": "A requirement traces to something said. An untraceable assumption is the most dangerous kind.",
+   "zh": "需求可追溯到干系人的话，无法追溯的假设最危险。"
+  },
+  {
+   "h": true,
+   "en": "D6.2. Frame Trade-offs for an Informed Decision.",
+   "zh": "D6.2。为知情决策说明取舍。",
+   "links": []
+  },
+  {
+   "en": "A readout answers the question asked: the cost per call.",
+   "zh": "汇报回答了被问到的问题：每次调用的成本。"
+  },
+  {
+   "en": "Nobody converted it to monthly cost at production scale.",
+   "zh": "没有人把它换算成生产规模下的月成本。"
+  },
+  {
+   "en": "Nobody explained the cost of reversing the choice. A correct answer is not an informed approval.",
+   "zh": "也没有人解释反悔的代价。正确回答不等于知情批准。"
+  },
+  {
+   "en": "Every trade off states what we get and what we give up.",
+   "zh": "每个取舍都说明得到什么、放弃什么。"
+  },
+  {
+   "en": "It also states the cost to reverse once the system is built, which most readouts skip.",
+   "zh": "还要说明系统建成后反悔的代价，这是多数汇报漏掉的。"
+  },
+  {
+   "en": "In regulated settings, add the effect on compliance posture.",
+   "zh": "在受监管场景里，加上对合规状况的影响。"
+  },
+  {
+   "en": "Deliver a decision package: options, criteria, recommendation, residual risk.",
+   "zh": "交付决策包：选项、标准、建议、剩余风险。"
+  },
+  {
+   "en": "The stakeholder will defend it to their own leadership. State limitations honestly.",
+   "zh": "干系人要向自己的领导层辩护这个决定，所以要坦诚说明局限。"
+  },
+  {
+   "h": true,
+   "en": "D6.3. Build Feedback Loops and SLAs.",
+   "zh": "D6.3。建立反馈闭环与 SLA。",
+   "links": []
+  },
+  {
+   "en": "An eval score has declined for six weeks. No alert fired.",
+   "zh": "评测分数已经下降了六周，没有告警触发。"
+  },
+  {
+   "en": "Errors did not change, so an error rate alert stays quiet.",
+   "zh": "错误率没变，所以错误率告警不会响。"
+  },
+  {
+   "en": "A feedback loop is a decision layer on top of observability: signals, triage, decide, act, review.",
+   "zh": "反馈闭环是建立在可观测性之上的决策层：信号、分诊、决策、行动、复盘。"
+  },
+  {
+   "en": "Triage into four categories. Noise means nothing really changed.",
+   "zh": "分成四类。噪声表示没有真正的变化。"
+  },
+  {
+   "en": "A persistent trend that raises a design question goes to architect review.",
+   "zh": "引出设计问题的持续趋势，交给架构师复核。"
+  },
+  {
+   "en": "Something that crosses a line the stakeholder owns, such as the cost ceiling, goes to the stakeholder.",
+   "zh": "越过干系人拥有的底线，比如成本上限，就交给干系人。"
+  },
+  {
+   "en": "An SLA states what is measured, what is a breach, and what a breach triggers.",
+   "zh": "SLA 说明测什么、什么算违约、违约触发什么。"
+  },
+  {
+   "en": "Regulated deployments add calendar checkpoints that run even when every metric is green.",
+   "zh": "受监管部署要加按日历运行的检查点，即使所有指标都是绿的。"
+  },
+  {
+   "h": true,
+   "en": "D6.4. Document for Handoff and Audit.",
+   "zh": "D6.4。为交接与审计撰写文档。",
+   "links": []
+  },
+  {
+   "en": "A detailed diagram shows what the system is. It does not say why.",
+   "zh": "一张详细的图说明系统是什么，但不说明为什么。"
+  },
+  {
+   "en": "A successor changes the context strategy and silently breaks a residency constraint.",
+   "zh": "接手的人为了性能改了上下文策略，悄悄破坏了数据驻留约束。"
+  },
+  {
+   "en": "Different readers need different things. A successor needs decisions and the rejected options.",
+   "zh": "不同读者需要不同内容。接手人需要决策和被否决的方案。"
+  },
+  {
+   "en": "A compliance reviewer needs obligation, control, owner and evidence. No verbal assertions.",
+   "zh": "合规审核者需要义务、控制、负责人和证据，口头保证不算。"
+  },
+  {
+   "en": "The completeness test: could a competent architect who was not present safely modify the system?",
+   "zh": "完整性测试：一位没参与的合格架构师能否安全地修改系统？"
+  },
+  {
+   "en": "Place each artifact by primary reader and by intent or evidence.",
+   "zh": "按主要读者和意图或证据来给文档归类。"
+  },
+  {
+   "en": "The decision log is handoff and intent. The control register is compliance and evidence.",
+   "zh": "决策日志是交接和意图，控制登记表是合规和证据。"
+  },
+  {
+   "en": "Not every cell needs an entry. Compliance and intent can stay empty.",
+   "zh": "不是每格都要填，合规加意图可以为空。"
+  },
+  {
+   "h": true,
+   "en": "D6.5. Manage the Solution Lifecycle and Outcome Documentation.",
+   "zh": "D6.5。管理方案生命周期与成果文档。",
+   "links": []
+  },
+  {
+   "en": "The outcome document is written from call volume, latency, and error rate.",
+   "zh": "成果文档是用调用量、延迟和错误率写出来的。"
+  },
+  {
+   "en": "Those prove the system ran. They do not prove it changed anything.",
+   "zh": "这些只能证明系统运行过，不能证明它带来了改变。"
+  },
+  {
+   "en": "Five fields are in scope. First, the use case and scope boundary.",
+   "zh": "五个字段在范围内。第一，用例与范围边界。"
+  },
+  {
+   "en": "Second, the metric before, captured as a baseline at the start. Third, the same metric after launch.",
+   "zh": "第二，改变前的指标，在开始时记录基线。第三，上线后同一个指标。"
+  },
+  {
+   "en": "Fourth, an auditable control that makes the comparison credible, such as an authorization log.",
+   "zh": "第四，让比较可信的可审计控制，比如授权日志。"
+  },
+  {
+   "en": "Fifth, a measurement owner who keeps measuring after the project ends.",
+   "zh": "第五，项目结束后继续度量的负责人。"
+  },
+  {
+   "en": "Reuse potential is Partner Track. On this exam it is always wrong.",
+   "zh": "reuse potential 属于 Partner Track，在这场考试里永远是错的。"
+  },
+  {
+   "en": "If post launch data is thin, name an owner and a milestone. Do not publish a premature conclusion.",
+   "zh": "如果上线后数据不足，指定负责人和里程碑，不要过早下结论。"
+  },
+  {
+   "en": "For routes, governance picks the primary. Latency only decides the secondary.",
+   "zh": "路线上，治理决定主路线，延迟只决定次路线。"
+  }
+ ]
+}

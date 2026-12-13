@@ -1,0 +1,339 @@
+{
+ "id": "D1.5",
+ "domain": "D1",
+ "title": "Apply Decomposition to Complex Problems",
+ "zh": "用分解解决复杂问题",
+ "guide": "Apply decomposition techniques for complex problem solving.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "A claims assistant must read adjuster notes, test a $10,000 auto-approval threshold, draft a letter, and release payments above the threshold. Claude could attempt every step. That is never the test.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Who owns each step",
+   "body": [
+    "Decomposition splits a goal into steps and assigns each to one of three owners. **Claude** owns language understanding, summarizing, drafting, planning, acting through tools and perception. The **existing system** owns anything already reliable: a rules engine, a system-of-record database, a policy table, a computation. A **human** owns judgment, exceptions, approvals, safety decisions and unrecoverable money.",
+    "The reframe: do not ask where Claude can help. Ask where the four model properties make Claude more suitable than a system that already does this correctly."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "The three-question sort",
+   "body": [
+    "For each step ask: is it a **system-of-record fact, a calculation, or an eligibility rule?** Then the existing system owns it, and Claude can call it as a tool and narrate the result. Is it **high-consequence, irreversible, over a threshold or safety-related?** Then a human owns it and Claude can draft or flag. Is it **language or perception work with a human or system checking the next step?** Then Claude owns it.",
+    "Use three ownership tests: **reversibility, stakes, accountability.** The output is a delegation map: AI owns, human owns, or Claude drafts and a human decides.",
+    "Split compound steps. \"Tell the engineer whether warranty applies\" means the system decides and Claude narrates. \"Issue the refund\" means the system determines eligibility and a human approves payment."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S2, step 1 (read free-text notes) is Claude. Step 2 (is the claim over $10,000) is the rules engine. Step 3 (draft a letter) is Claude. Step 4 (release payment above the threshold) is a human. The threshold is a published rule, so it stays in code."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The trap is to stuff a deterministic business rule (threshold, eligibility, priority, coverage) into the prompt to simplify the design. It works in a demo and fails quietly on messy input, surfacing later through an audit rather than monitoring. Rules stay in code. Claude extracts and the system decides."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "For each step ask: rule or fact, stakes, or language?",
+   "zh": "对每一步问：是规则或事实、是高风险、还是语言工作？"
+  },
+  {
+   "en": "Rules, calculations and system-of-record facts go to the existing system. Claude calls them as tools.",
+   "zh": "规则、计算和记录系统事实交给现有系统，Claude 把它们当工具调用。"
+  },
+  {
+   "en": "High-consequence, irreversible or over-threshold decisions go to a human. Claude drafts or flags.",
+   "zh": "高后果、不可逆或超阈值的决定交给人，Claude 起草或标记。"
+  },
+  {
+   "en": "Test ownership by reversibility, stakes and accountability. Produce a delegation map.",
+   "zh": "用可逆性、风险和问责来判断归属，产出分工图。"
+  },
+  {
+   "en": "Split compound steps: the system decides and Claude narrates; the system determines eligibility and a human approves payment.",
+   "zh": "拆分复合步骤：系统决定、Claude 叙述；系统判定资格、人批准付款。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Assign all four steps to Claude with a confirmation prompt before payment.",
+   "move": "Give the rule to the rules engine and the payment to a human.",
+   "why": "A confirmation prompt is a weak control for unrecoverable money.",
+   "mis": "M7"
+  },
+  {
+   "trap": "Put the $10,000 threshold in the system prompt.",
+   "move": "Keep the threshold in code.",
+   "why": "It works in a demo and fails quietly on messy input.",
+   "mis": "M2"
+  },
+  {
+   "trap": "Let Claude decide eligibility because it is good at reading rules.",
+   "move": "Have the system decide and Claude narrate.",
+   "why": "Claude can attempt every step; that is never the test.",
+   "mis": "M7"
+  },
+  {
+   "trap": "Ask only where Claude can help.",
+   "move": "Ask where Claude is more suitable than a system that already works.",
+   "why": "The test is suitability, not possibility.",
+   "mis": "M7"
+  }
+ ],
+ "cues": [
+  "a published threshold",
+  "eligibility or coverage rules",
+  "releasing payments",
+  "free-text notes to read",
+  "a letter to draft"
+ ],
+ "scene": {
+  "title": "Delegation map for a claim",
+  "nodes": [
+   {
+    "id": "s1",
+    "x": 110,
+    "y": 100,
+    "w": 190,
+    "label": "Read adjuster notes",
+    "sub": "language",
+    "kind": "model"
+   },
+   {
+    "id": "s2",
+    "x": 380,
+    "y": 100,
+    "w": 220,
+    "label": "Over $10,000?",
+    "sub": "published rule",
+    "kind": "gate"
+   },
+   {
+    "id": "s3",
+    "x": 650,
+    "y": 100,
+    "w": 190,
+    "label": "Draft letter",
+    "sub": "language",
+    "kind": "model"
+   },
+   {
+    "id": "s4",
+    "x": 880,
+    "y": 100,
+    "w": 170,
+    "label": "Release payment",
+    "sub": "unrecoverable money",
+    "kind": "alert"
+   },
+   {
+    "id": "ow1",
+    "x": 110,
+    "y": 300,
+    "w": 170,
+    "label": "Owner: Claude",
+    "sub": "extract, draft",
+    "kind": "box"
+   },
+   {
+    "id": "ow2",
+    "x": 380,
+    "y": 300,
+    "w": 220,
+    "label": "Owner: rules engine",
+    "sub": "threshold in code",
+    "kind": "store"
+   },
+   {
+    "id": "ow4",
+    "x": 880,
+    "y": 300,
+    "w": 170,
+    "label": "Owner: human",
+    "sub": "approves payment",
+    "kind": "user"
+   },
+   {
+    "id": "bad",
+    "x": 450,
+    "y": 470,
+    "w": 300,
+    "label": "Threshold in the prompt",
+    "sub": "quiet failure, found at audit",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "s1",
+    "to": "s2"
+   },
+   {
+    "id": "e2",
+    "from": "s2",
+    "to": "s3"
+   },
+   {
+    "id": "e3",
+    "from": "s3",
+    "to": "s4"
+   },
+   {
+    "id": "e4",
+    "from": "s1",
+    "to": "ow1"
+   },
+   {
+    "id": "e5",
+    "from": "s2",
+    "to": "ow2"
+   },
+   {
+    "id": "e6",
+    "from": "s4",
+    "to": "ow4"
+   },
+   {
+    "id": "e7",
+    "from": "s2",
+    "to": "bad",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "e1",
+     "e2",
+     "e3"
+    ],
+    "hi": [
+     "s1"
+    ],
+    "caption": "Four steps"
+   },
+   {
+    "line": 3,
+    "show": [
+     "ow1",
+     "e4"
+    ],
+    "ok": [
+     "ow1"
+    ],
+    "caption": "Language: Claude"
+   },
+   {
+    "line": 4,
+    "show": [
+     "ow2",
+     "e5"
+    ],
+    "ok": [
+     "ow2"
+    ],
+    "caption": "Rule: existing system"
+   },
+   {
+    "line": 5,
+    "show": [
+     "ow4",
+     "e6"
+    ],
+    "ok": [
+     "ow4"
+    ],
+    "caption": "Money: human"
+   },
+   {
+    "line": 7,
+    "show": [
+     "bad",
+     "e7"
+    ],
+    "bad": [
+     "bad"
+    ],
+    "caption": "Do not put rules in prompts"
+   }
+  ]
+ },
+ "narration": [
+  "A claims assistant has four jobs: read adjuster notes, test a ten thousand dollar threshold, draft a letter, and release payments.",
+  "Claude could attempt all four. That is never the test.",
+  "Ask three questions of each step. Is it a rule or a fact? Is it high stakes? Is it language?",
+  "Reading free-text notes is language work. Claude owns it.",
+  "Whether a claim is over the published threshold is a rule. The rules engine owns it.",
+  "Drafting the letter is language work again. Claude owns it.",
+  "Releasing payment above the threshold is unrecoverable money. A human owns it.",
+  "So the best assignment is Claude on one and three, the rules engine on two, a human on four.",
+  "Do not put the threshold in the prompt. It works in a demo and fails quietly on messy input.",
+  "Test ownership with reversibility, stakes, and accountability.",
+  "Split compound steps. The system decides eligibility. A human approves payment."
+ ],
+ "narrationZh": [
+  "理赔助手有四项工作：读理算员备注、检查一万美元门槛、起草信件、放行付款。",
+  "Claude 四项都能尝试，但这从来不是判断标准。",
+  "对每一步问三个问题：是规则或事实吗？是高风险吗？是语言工作吗？",
+  "读自由文本备注是语言工作，归 Claude。",
+  "判断是否超过公布的门槛是规则，归规则引擎。",
+  "起草信件又是语言工作，归 Claude。",
+  "放行超门槛的付款是不可挽回的资金，归人。",
+  "所以最佳分配是：Claude 做一和三，规则引擎做二，人做四。",
+  "不要把门槛写进 prompt。演示里能用，遇到杂乱输入会悄悄出错。",
+  "用可逆性、风险和问责来判断归属。",
+  "拆分复合步骤：系统判定资格，人批准付款。"
+ ],
+ "cards": [
+  {
+   "q": "What does each owner take?",
+   "a": "Claude: language and perception. Existing system: rules, calculations, system-of-record facts. Human: judgment, exceptions, approvals, safety, unrecoverable money.",
+   "zh": "Claude 管语言与感知；系统管规则、计算、记录；人管判断、例外、审批、安全、不可挽回的钱。"
+  },
+  {
+   "q": "The three-question sort?",
+   "a": "Fact, calculation or rule: system. High-consequence or irreversible: human. Language or perception with checking: Claude.",
+   "zh": "事实、计算、规则归系统；高后果归人；有检查的语言工作归 Claude。"
+  },
+  {
+   "q": "Three ownership tests?",
+   "a": "Reversibility, stakes, accountability.",
+   "zh": "可逆性、风险、问责。"
+  },
+  {
+   "q": "Why not put a threshold in the prompt?",
+   "a": "It fails quietly on messy input and surfaces through audit, not monitoring. Rules stay in code.",
+   "zh": "它在杂乱输入上悄悄出错，靠审计才发现。规则放在代码里。"
+  },
+  {
+   "q": "What is the output of decomposition?",
+   "a": "A delegation map: AI owns, human owns, or Claude drafts and human decides.",
+   "zh": "分工图。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D1.1",
+  "D1.3",
+  "D5.3",
+  "D3.2"
+ ]
+}

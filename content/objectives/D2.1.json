@@ -1,0 +1,333 @@
+{
+ "id": "D2.1",
+ "domain": "D2",
+ "title": "Select the Right Claude Model",
+ "zh": "选择合适的 Claude 模型",
+ "guide": "Select appropriate Claude models based on trade-offs.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "A classification step runs 50,000 times a day. The smallest tier scores 94%, the mid tier 96%, and the requirement is 95%. Not choosing a tier means you chose the most expensive one. The answer comes from the numbers, not from instinct.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Smallest tier that clears the bar",
+   "body": [
+    "The model-tier rule is short. **Default to Sonnet.** Move up to Opus only when eval shows Sonnet falls short. Move down to Haiku only when eval shows the loss is acceptable. Not choosing a tier means you chose the most expensive one.",
+    "Per-step model selection is the standard fix for cost and latency overruns: Haiku for classification, Sonnet for summarization, Opus only where it is proven necessary."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "How to decide and how to swap",
+   "body": [
+    "\"Smallest tier\" means the smallest tier that clears the bar. Check the numbers against the requirement before choosing. In the classification case, 94% fails a 95% bar and 96% passes, so the mid tier is the choice for that step, with the eval set kept as the gate for future swaps.",
+    "**Swapping models is a release.** Gate every swap with a curated, tiered test set, a scoring function, and a pass or fail threshold set before the run. Segment-level thresholds enable partial migration: easy segments move to the cheaper model and hard segments stay on the strong one.",
+    "**Extended thinking** uses separate thinking tokens that bill as output tokens and add latency. Current models use adaptive thinking steered by an effort level (low, medium, high, xhigh, max), and max_tokens caps thinking plus answer together. Raise effort only when eval shows a gap the prompt cannot close, and never turn it on for a routing classifier. Verify the current docs before stating exact settings."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S8 classifies documents 50,000 times a day. The mid tier clears the 95% requirement and the smallest does not. The architect picks the mid tier, keeps the labeled eval set as the future gate, and checks whether easy segments can move to the smaller tier."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Distractors say close enough, use the largest tier for margin, or add chain-of-thought to the smallest tier without re-running the eval. What ships is the prompt-plus-model pair, so any swap needs a re-evaluation."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Default to Sonnet. Move up only on eval evidence. Move down only when the loss is acceptable.",
+   "zh": "默认 Sonnet。有评测证据才升级，损失可接受才降级。"
+  },
+  {
+   "en": "Choose the smallest tier that clears the bar. Compare the numbers to the requirement.",
+   "zh": "选能达标的最小档。先把数字和要求比。"
+  },
+  {
+   "en": "Select per step: small tier for classification, mid for summarization, top only where proven.",
+   "zh": "按步骤选模型：分类用小档，摘要用中档，只有证明必要才用顶档。"
+  },
+  {
+   "en": "A model swap is a release: curated test set, scoring function, and a threshold set before the run.",
+   "zh": "换模型是一次发布：精选测试集、评分函数、事先定好的阈值。"
+  },
+  {
+   "en": "Raise effort only when eval shows a gap prompting cannot close. Never for a routing classifier.",
+   "zh": "只有评测显示 prompt 弥补不了的差距才提高 effort，路由分类器永远不要。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Use the smallest tier because 94% is close enough.",
+   "move": "Compare to the 95% requirement; use the tier that clears it.",
+   "why": "Smallest means smallest that clears the bar.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Use the largest tier to add a safety margin.",
+   "move": "Use the lightest tier that passes eval.",
+   "why": "Not choosing a tier chooses the most expensive one.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Add chain-of-thought to the small tier without re-running the eval.",
+   "move": "Re-run the eval after any prompt or model change.",
+   "why": "What ships is the prompt-plus-model pair.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Swap models in one change for all traffic.",
+   "move": "Migrate by segment behind thresholds set in advance.",
+   "why": "Easy segments can move while hard segments stay."
+  }
+ ],
+ "cues": [
+  "a tier choice with eval scores given",
+  "requirement stated as a percent",
+  "latency SLA met by both tiers",
+  "high volume per day",
+  "a proposal to use the largest model for safety"
+ ],
+ "scene": {
+  "title": "Choose the tier by the numbers",
+  "nodes": [
+   {
+    "id": "req",
+    "x": 110,
+    "y": 100,
+    "w": 170,
+    "label": "Requirement",
+    "sub": "95% on eval",
+    "kind": "gate"
+   },
+   {
+    "id": "s",
+    "x": 360,
+    "y": 40,
+    "w": 200,
+    "label": "Smallest tier",
+    "sub": "94%, fails",
+    "kind": "alert"
+   },
+   {
+    "id": "m",
+    "x": 360,
+    "y": 190,
+    "w": 200,
+    "label": "Mid tier",
+    "sub": "96%, clears",
+    "kind": "model"
+   },
+   {
+    "id": "l",
+    "x": 360,
+    "y": 340,
+    "w": 200,
+    "label": "Largest tier",
+    "sub": "margin nobody asked for",
+    "kind": "alert"
+   },
+   {
+    "id": "eval",
+    "x": 650,
+    "y": 190,
+    "w": 220,
+    "label": "Eval set as gate",
+    "sub": "threshold set before run",
+    "kind": "store"
+   },
+   {
+    "id": "seg",
+    "x": 650,
+    "y": 360,
+    "w": 230,
+    "label": "Segment routing",
+    "sub": "easy segments to smaller tier",
+    "kind": "tool"
+   },
+   {
+    "id": "rel",
+    "x": 880,
+    "y": 190,
+    "w": 140,
+    "label": "Swap = release",
+    "sub": "",
+    "kind": "box"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "req",
+    "to": "s",
+    "dashed": true
+   },
+   {
+    "id": "e2",
+    "from": "req",
+    "to": "m"
+   },
+   {
+    "id": "e3",
+    "from": "req",
+    "to": "l",
+    "dashed": true
+   },
+   {
+    "id": "e4",
+    "from": "m",
+    "to": "eval"
+   },
+   {
+    "id": "e5",
+    "from": "eval",
+    "to": "seg"
+   },
+   {
+    "id": "e6",
+    "from": "eval",
+    "to": "rel"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "req",
+     "s",
+     "m",
+     "e1",
+     "e2"
+    ],
+    "hi": [
+     "req"
+    ],
+    "caption": "50,000 runs a day"
+   },
+   {
+    "line": 1,
+    "bad": [
+     "s"
+    ],
+    "caption": "94% misses 95%"
+   },
+   {
+    "line": 2,
+    "ok": [
+     "m"
+    ],
+    "caption": "96% clears"
+   },
+   {
+    "line": 3,
+    "show": [
+     "l",
+     "e3"
+    ],
+    "bad": [
+     "l"
+    ],
+    "caption": "No safety margin by size"
+   },
+   {
+    "line": 4,
+    "show": [
+     "eval",
+     "e4"
+    ],
+    "hi": [
+     "eval"
+    ],
+    "caption": "Keep the eval set as the gate"
+   },
+   {
+    "line": 5,
+    "show": [
+     "rel",
+     "e6"
+    ],
+    "hi": [
+     "rel"
+    ],
+    "caption": "A swap is a release"
+   },
+   {
+    "line": 6,
+    "show": [
+     "seg",
+     "e5"
+    ],
+    "ok": [
+     "seg"
+    ],
+    "caption": "Move easy segments down"
+   }
+  ]
+ },
+ "narration": [
+  "A classification step runs fifty thousand times a day.",
+  "On a labeled eval set the smallest tier scores ninety four percent, and the mid tier scores ninety six.",
+  "The requirement is ninety five.",
+  "Smallest tier means smallest that clears the bar. Here that is the mid tier.",
+  "Do not add a safety margin by buying the largest tier. Not choosing a tier chooses the most expensive one.",
+  "Keep the eval set as the gate for every future swap.",
+  "A model swap is a release. Set the threshold before the run.",
+  "Then check whether easy segments can move to the smaller tier. Segment thresholds allow a partial migration.",
+  "Thinking effort is a knob too. Raise it only when eval shows a gap prompting cannot close, and never for a routing classifier."
+ ],
+ "narrationZh": [
+  "一个分类步骤每天运行五万次。",
+  "在带标签的评测集上，最小档得 94%，中档得 96%。",
+  "要求是 95%。",
+  "\"最小档\"指能达标的最小档，这里是中档。",
+  "不要为了留余量买最大档。不选档就等于选了最贵的。",
+  "把评测集留作以后每次换模型的关卡。",
+  "换模型是一次发布，阈值要在运行前定好。",
+  "然后看简单的细分能否降到小档。分段阈值允许部分迁移。",
+  "thinking effort 也是旋钮。只有评测显示 prompt 弥补不了的差距时才提高，路由分类器永远不要。"
+ ],
+ "cards": [
+  {
+   "q": "What is the model-tier rule?",
+   "a": "Default Sonnet. Move up to Opus only when eval shows Sonnet falls short. Move down to Haiku only when eval shows the loss is acceptable.",
+   "zh": "默认 Sonnet；评测显示不足才上 Opus；损失可接受才下 Haiku。"
+  },
+  {
+   "q": "What does smallest tier mean?",
+   "a": "The smallest tier that clears the bar, checked against the requirement with numbers.",
+   "zh": "能达到要求的最小档。"
+  },
+  {
+   "q": "What gates a model swap?",
+   "a": "A curated tiered test set, a scoring function, and a threshold set before the run.",
+   "zh": "精选分层测试集、评分函数、事先设定的阈值。"
+  },
+  {
+   "q": "How do you migrate partially?",
+   "a": "Segment-level thresholds: easy segments move to the cheaper model, hard ones stay.",
+   "zh": "分段阈值。"
+  },
+  {
+   "q": "When should effort be raised?",
+   "a": "Only when eval shows a gap the prompt cannot close; never for a routing classifier.",
+   "zh": "评测显示 prompt 弥补不了差距时；路由分类器不要。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D2.2",
+  "D4.5",
+  "D4.2",
+  "D1.6"
+ ]
+}

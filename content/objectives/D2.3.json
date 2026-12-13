@@ -1,0 +1,337 @@
+{
+ "id": "D2.3",
+ "domain": "D2",
+ "title": "Apply Prompt Engineering Techniques",
+ "zh": "运用提示词工程技巧",
+ "guide": "Apply prompt engineering techniques (zero-shot, few-shot, chain-of-thought).",
+ "level": "untested",
+ "minutes": 35,
+ "hook": "A liability call depends on three interacting conditions. A receipt parser sees ten layouts. A category list is already written. Three techniques, three signals, and every step up costs tokens and latency.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Use the lightest technique that works",
+   "body": [
+    "**Zero-shot** fits a clear, scoped task, and you try it first. **Few-shot** fits when the format or the judgment criteria are easier to show than to describe. **Chain-of-thought** fits when the answer depends on a reasoning path with several interacting conditions.",
+    "Every tier up adds tokens and latency. Few-shot examples need maintenance and can introduce bias if they are unbalanced."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Read the stem signal",
+   "body": [
+    "Categories already listed, or a standard summary: zero-shot. Receipts in varying layouts: few-shot. A liability call with three interacting conditions: chain-of-thought. The distractor is adding examples or chain-of-thought to a simple task.",
+    "When a prompt change is made, it is a release: evaluate before and after on the same test set. Extended thinking is the platform version of reasoning and is governed by effort, not by adding words."
+   ],
+   "table": {
+    "head": [
+     "Technique",
+     "Use when",
+     "Stem signal"
+    ],
+    "rows": [
+     [
+      "Zero-shot",
+      "Clear, scoped task; try first",
+      "Categories already listed; standard summarization"
+     ],
+     [
+      "Few-shot",
+      "Format or judgment easier shown than described",
+      "Receipts in varying layouts"
+     ],
+     [
+      "Chain-of-thought",
+      "Answer depends on a reasoning path with several interacting conditions",
+      "A liability call with three interacting conditions"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S2, classifying a claim into a published list of types is zero-shot. Extracting fields from notes in many styles benefits from a few balanced examples. Deciding a liability call with interacting conditions justifies reasoning."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Pick the lightest technique that the stem justifies. Wrong options add few-shot or chain-of-thought to a simple task, or ignore that examples drawn from the eval set contaminate the eval."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Try zero-shot first for a clear, scoped task.",
+   "zh": "清晰、范围明确的任务先试 zero-shot。"
+  },
+  {
+   "en": "Use few-shot when the format or the criteria are easier to show than describe.",
+   "zh": "格式或标准展示比描述更容易时用 few-shot。"
+  },
+  {
+   "en": "Use chain-of-thought when the answer depends on several interacting conditions.",
+   "zh": "答案依赖多个相互作用的条件时用 chain-of-thought。"
+  },
+  {
+   "en": "Every tier up adds tokens and latency. Balance and maintain few-shot examples.",
+   "zh": "每升一档都增加 token 和延迟，few-shot 示例要平衡并维护。"
+  },
+  {
+   "en": "Keep eval cases out of the prompt. Examples taken from the eval set contaminate it.",
+   "zh": "评测用例不要放进 prompt，从评测集取示例会污染评测。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Add few-shot examples to a task with categories already listed.",
+   "move": "Use zero-shot and measure.",
+   "why": "More technique adds tokens and latency with no gain.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Add chain-of-thought to a simple classification.",
+   "move": "Reserve it for interacting conditions.",
+   "why": "Heavier than needed.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Use unbalanced few-shot examples.",
+   "move": "Balance the examples and maintain them.",
+   "why": "They can introduce bias."
+  },
+  {
+   "trap": "Copy eval cases into the prompt as examples.",
+   "move": "Keep the eval set separate.",
+   "why": "The suite stops measuring anything new.",
+   "mis": "M11"
+  }
+ ],
+ "cues": [
+  "categories already listed",
+  "receipts in varying layouts",
+  "three interacting conditions",
+  "a task described as simple",
+  "examples taken from an eval set"
+ ],
+ "scene": {
+  "title": "Pick the lightest technique",
+  "nodes": [
+   {
+    "id": "t",
+    "x": 114,
+    "y": 100,
+    "w": 200,
+    "label": "Task",
+    "sub": "read the stem signal",
+    "kind": "user"
+   },
+   {
+    "id": "zs",
+    "x": 400,
+    "y": 40,
+    "w": 200,
+    "label": "Zero-shot",
+    "sub": "categories listed",
+    "kind": "model"
+   },
+   {
+    "id": "fs",
+    "x": 400,
+    "y": 190,
+    "w": 200,
+    "label": "Few-shot",
+    "sub": "layouts vary",
+    "kind": "model"
+   },
+   {
+    "id": "cot",
+    "x": 400,
+    "y": 340,
+    "w": 230,
+    "label": "Chain-of-thought",
+    "sub": "interacting conditions",
+    "kind": "model"
+   },
+   {
+    "id": "cost",
+    "x": 700,
+    "y": 190,
+    "w": 240,
+    "label": "Cost",
+    "sub": "tokens and latency rise",
+    "kind": "alert"
+   },
+   {
+    "id": "eval",
+    "x": 700,
+    "y": 360,
+    "w": 240,
+    "label": "Eval before and after",
+    "sub": "same test set",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "t",
+    "to": "zs"
+   },
+   {
+    "id": "e2",
+    "from": "t",
+    "to": "fs"
+   },
+   {
+    "id": "e3",
+    "from": "t",
+    "to": "cot"
+   },
+   {
+    "id": "e4",
+    "from": "fs",
+    "to": "cost"
+   },
+   {
+    "id": "e5",
+    "from": "cot",
+    "to": "cost"
+   },
+   {
+    "id": "e6",
+    "from": "cost",
+    "to": "eval"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "t"
+    ],
+    "hi": [
+     "t"
+    ],
+    "caption": "Read the signal"
+   },
+   {
+    "line": 1,
+    "show": [
+     "zs",
+     "e1"
+    ],
+    "ok": [
+     "zs"
+    ],
+    "caption": "Try zero-shot first"
+   },
+   {
+    "line": 3,
+    "show": [
+     "fs",
+     "e2"
+    ],
+    "hi": [
+     "fs"
+    ],
+    "caption": "Show, do not describe"
+   },
+   {
+    "line": 4,
+    "show": [
+     "cot",
+     "e3"
+    ],
+    "hi": [
+     "cot"
+    ],
+    "caption": "Interacting conditions"
+   },
+   {
+    "line": 5,
+    "show": [
+     "cost",
+     "e4",
+     "e5"
+    ],
+    "warn": [
+     "cost"
+    ],
+    "caption": "Each step costs"
+   },
+   {
+    "line": 7,
+    "show": [
+     "eval",
+     "e6"
+    ],
+    "ok": [
+     "eval"
+    ],
+    "caption": "Measure before and after"
+   }
+  ]
+ },
+ "narration": [
+  "Three techniques, three signals.",
+  "Zero-shot fits a clear, scoped task. Categories already listed is the signal. Try it first.",
+  "Few-shot fits when the format or judgment is easier to show than describe. Receipts in varying layouts is the signal.",
+  "Chain-of-thought fits when the answer depends on several interacting conditions, like a liability call with three of them.",
+  "Every step up adds tokens and latency.",
+  "Few-shot examples need upkeep and can add bias if they are unbalanced.",
+  "Never take examples from your eval set. That contaminates the suite.",
+  "Evaluate before and after any prompt change on the same test set."
+ ],
+ "narrationZh": [
+  "三种技巧，三个信号。",
+  "zero-shot 适合清晰、范围明确的任务，信号是类别已经列好。先试它。",
+  "格式或判断用展示比描述更容易时用 few-shot，信号是版式各异的收据。",
+  "答案依赖多个相互作用的条件时用 chain-of-thought，比如有三个条件的责任判定。",
+  "每升一档都增加 token 和延迟。",
+  "few-shot 示例需要维护，不平衡会带来偏差。",
+  "永远不要从评测集取示例，那会污染评测。",
+  "任何 prompt 改动前后都在同一测试集上评测。"
+ ],
+ "cards": [
+  {
+   "q": "When is zero-shot enough?",
+   "a": "A clear, scoped task, with categories already listed or a standard summary.",
+   "zh": "类别已列出或标准摘要。"
+  },
+  {
+   "q": "When does few-shot fit?",
+   "a": "When the format or the criteria are easier to show than describe, such as receipts in varying layouts.",
+   "zh": "展示比描述更容易。"
+  },
+  {
+   "q": "When does chain-of-thought fit?",
+   "a": "When the answer depends on a reasoning path with several interacting conditions.",
+   "zh": "多个相互作用的条件。"
+  },
+  {
+   "q": "What does each step up cost?",
+   "a": "Tokens and latency; few-shot also needs maintenance and balance.",
+   "zh": "token、延迟，few-shot 还要维护。"
+  },
+  {
+   "q": "Why keep eval cases out of prompts?",
+   "a": "They contaminate the suite and it stops measuring new behavior.",
+   "zh": "会污染评测集。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D2.2",
+  "D4.2",
+  "D2.1",
+  "D2.4"
+ ]
+}

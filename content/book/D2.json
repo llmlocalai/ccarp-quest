@@ -1,0 +1,219 @@
+{
+ "id": "D2",
+ "order": 2,
+ "weight": 13,
+ "minutes": 4,
+ "title": "Chapter 2 · Claude Models, Prompting & Context Engineering",
+ "zh": "第2章 · Claude 模型、提示词与上下文工程",
+ "intro": "Claude Models, Prompting & Context Engineering carries 13 percent of the exam. This chapter walks each mission in order.",
+ "introZh": "Claude 模型、提示词与上下文工程占考试的百分之13。本章按顺序讲每个任务。",
+ "paras": [
+  {
+   "h": true,
+   "en": "Chapter 2. Claude Models, Prompting & Context Engineering.",
+   "zh": "第2章。Claude 模型、提示词与上下文工程。"
+  },
+  {
+   "h": true,
+   "en": "D2.1. Select the Right Claude Model.",
+   "zh": "D2.1。选择合适的 Claude 模型。",
+   "links": []
+  },
+  {
+   "en": "A classification step runs fifty thousand times a day.",
+   "zh": "一个分类步骤每天运行五万次。"
+  },
+  {
+   "en": "On a labeled eval set the smallest tier scores ninety four percent, and the mid tier scores ninety six.",
+   "zh": "在带标签的评测集上，最小档得 94%，中档得 96%。"
+  },
+  {
+   "en": "The requirement is ninety five.",
+   "zh": "要求是 95%。"
+  },
+  {
+   "en": "Smallest tier means smallest that clears the bar. Here that is the mid tier.",
+   "zh": "\"最小档\"指能达标的最小档，这里是中档。"
+  },
+  {
+   "en": "Do not add a safety margin by buying the largest tier. Not choosing a tier chooses the most expensive one.",
+   "zh": "不要为了留余量买最大档。不选档就等于选了最贵的。"
+  },
+  {
+   "en": "Keep the eval set as the gate for every future swap.",
+   "zh": "把评测集留作以后每次换模型的关卡。"
+  },
+  {
+   "en": "A model swap is a release. Set the threshold before the run.",
+   "zh": "换模型是一次发布，阈值要在运行前定好。"
+  },
+  {
+   "en": "Then check whether easy segments can move to the smaller tier. Segment thresholds allow a partial migration.",
+   "zh": "然后看简单的细分能否降到小档。分段阈值允许部分迁移。"
+  },
+  {
+   "en": "Thinking effort is a knob too. Raise it only when eval shows a gap prompting cannot close, and never for a routing classifier.",
+   "zh": "thinking effort 也是旋钮。只有评测显示 prompt 弥补不了的差距时才提高，路由分类器永远不要。"
+  },
+  {
+   "h": true,
+   "en": "D2.2. Design System Prompts, Templates and Guardrails.",
+   "zh": "D2.2。设计系统提示词、模板与护栏。",
+   "links": []
+  },
+  {
+   "en": "Four business units each copy and paste a reply-drafting prompt.",
+   "zh": "四个业务单元各自复制粘贴一份回复起草 prompt。"
+  },
+  {
+   "en": "The copies drift. One unit loses the rule: never promise a refund.",
+   "zh": "各份开始漂移，其中一个单元丢了\"绝不承诺退款\"这条规则。"
+  },
+  {
+   "en": "A reusable prompt needs role and scope, must-do and must-not constraints, and an output contract.",
+   "zh": "可复用 prompt 需要角色与范围、必须做和不能做的约束、输出契约。"
+  },
+  {
+   "en": "A template puts guardrails in a fixed frame, so filling the slots cannot remove them.",
+   "zh": "模板把护栏放在固定框架里，填槽位不会删掉护栏。"
+  },
+  {
+   "en": "Write the guardrail into the output contract as fields the reply must satisfy.",
+   "zh": "把护栏写进输出契约，变成回复必须满足的字段。"
+  },
+  {
+   "en": "Add a deterministic output check so a promised refund fails validation.",
+   "zh": "再加确定性输出检查，让承诺退款的回复通不过校验。"
+  },
+  {
+   "en": "A rule in CLAUDE.md is guidance. It is not enforced.",
+   "zh": "CLAUDE.md 里的规则只是指导，不是强制。"
+  },
+  {
+   "en": "Package the procedure, version it, and distribute it centrally with rollback.",
+   "zh": "把流程打包、版本化、集中分发并支持回滚。"
+  },
+  {
+   "en": "When the model changes, re-evaluate the prompt. The pair ships.",
+   "zh": "模型一换就要重新评测 prompt，上线的是二者的组合。"
+  },
+  {
+   "h": true,
+   "en": "D2.3. Apply Prompt Engineering Techniques.",
+   "zh": "D2.3。运用提示词工程技巧。",
+   "links": []
+  },
+  {
+   "en": "Three techniques, three signals.",
+   "zh": "三种技巧，三个信号。"
+  },
+  {
+   "en": "Zero-shot fits a clear, scoped task. Categories already listed is the signal. Try it first.",
+   "zh": "zero-shot 适合清晰、范围明确的任务，信号是类别已经列好。先试它。"
+  },
+  {
+   "en": "Few-shot fits when the format or judgment is easier to show than describe. Receipts in varying layouts is the signal.",
+   "zh": "格式或判断用展示比描述更容易时用 few-shot，信号是版式各异的收据。"
+  },
+  {
+   "en": "Chain-of-thought fits when the answer depends on several interacting conditions, like a liability call with three of them.",
+   "zh": "答案依赖多个相互作用的条件时用 chain-of-thought，比如有三个条件的责任判定。"
+  },
+  {
+   "en": "Every step up adds tokens and latency.",
+   "zh": "每升一档都增加 token 和延迟。"
+  },
+  {
+   "en": "Few-shot examples need upkeep and can add bias if they are unbalanced.",
+   "zh": "few-shot 示例需要维护，不平衡会带来偏差。"
+  },
+  {
+   "en": "Never take examples from your eval set. That contaminates the suite.",
+   "zh": "永远不要从评测集取示例，那会污染评测。"
+  },
+  {
+   "en": "Evaluate before and after any prompt change on the same test set.",
+   "zh": "任何 prompt 改动前后都在同一测试集上评测。"
+  },
+  {
+   "h": true,
+   "en": "D2.4. Optimize Context Windows and Token Usage.",
+   "zh": "D2.4。优化上下文窗口与 token 使用。",
+   "links": []
+  },
+  {
+   "en": "A research assistant loads all four hundred pages of a policy library into every request.",
+   "zh": "研究助手把四百页政策库全部放进每次请求。"
+  },
+  {
+   "en": "Each question cites only two or three sections.",
+   "zh": "每个问题只引用两三节。"
+  },
+  {
+   "en": "Costs are high, and answers sometimes cite the wrong section.",
+   "zh": "成本很高，答案有时引错了节。"
+  },
+  {
+   "en": "The window is a ceiling, not a target. Quality drops before the hard limit.",
+   "zh": "窗口是上限，不是目标，质量会在硬上限之前下降。"
+  },
+  {
+   "en": "Use hierarchical chunking that keeps each section path.",
+   "zh": "用保留每节路径的层级分块。"
+  },
+  {
+   "en": "Retrieve only the relevant sections per question. That fixes cost and citations together.",
+   "zh": "每个问题只检索相关的节，成本和引用问题一起解决。"
+  },
+  {
+   "en": "Caching makes a repeated prefix cheaper. It does not fix wrong citations.",
+   "zh": "缓存让重复前缀变便宜，但修不好错误引用。"
+  },
+  {
+   "en": "A bigger window gives more room, and does not remove the waste.",
+   "zh": "更大的窗口只是更多空间，不会消除浪费。"
+  },
+  {
+   "en": "Measure with the usage field and the token-count API, not with character ratios.",
+   "zh": "用 usage 字段和 token 计数 API 测量，别用字符比例。"
+  },
+  {
+   "h": true,
+   "en": "D2.5. Implement Prompt Reuse: Caching, Modular Prompts, Skills.",
+   "zh": "D2.5。实现提示词复用：缓存、模块化提示与 Skill。",
+   "links": []
+  },
+  {
+   "en": "An application sends the same eight thousand token system prompt and policy on every request.",
+   "zh": "应用每次请求都发送相同的八千 token 系统提示词和政策文档。"
+  },
+  {
+   "en": "A short user message varies. Latency and cost are both concerns.",
+   "zh": "用户消息很短且会变化。延迟和成本都是问题。"
+  },
+  {
+   "en": "Put the static prompt and policy first, then the dynamic content, and enable prompt caching.",
+   "zh": "把静态提示词和政策放前面，动态内容放后面，并开启提示缓存。"
+  },
+  {
+   "en": "The cache saves a prefix. It hits only when everything before the breakpoint is identical.",
+   "zh": "缓存保存的是前缀，只有断点之前的内容完全一致才命中。"
+  },
+  {
+   "en": "A per-request document above the fixed text breaks the prefix.",
+   "zh": "把每次请求不同的文档放在固定文本之上会破坏前缀。"
+  },
+  {
+   "en": "Prefix order is tools, then system, then messages. A change invalidates that layer and everything after it.",
+   "zh": "前缀顺序是 tools、system、messages，改动会使该层及之后全部失效。"
+  },
+  {
+   "en": "Confirm hits with the cache creation and cache read tokens in the usage field.",
+   "zh": "用 usage 里的缓存创建和缓存读取 token 确认命中。"
+  },
+  {
+   "en": "For a stable procedure used across teams, package it as a versioned Skill with rollback.",
+   "zh": "对跨团队使用的稳定流程，打包成有版本和回滚的 Skill。"
+  }
+ ]
+}

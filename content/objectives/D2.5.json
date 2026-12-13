@@ -1,0 +1,341 @@
+{
+ "id": "D2.5",
+ "domain": "D2",
+ "title": "Implement Prompt Reuse: Caching, Modular Prompts, Skills",
+ "zh": "实现提示词复用：缓存、模块化提示与 Skill",
+ "guide": "Implement prompt reuse strategies (caching, modular prompts, Skills).",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "An application sends the same 8,000-token system prompt and policy document on every request, followed by a short varying user message. Latency and cost are both concerns. The cache saves a prefix and hits only when everything before the breakpoint is identical.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Order is everything",
+   "body": [
+    "Prompt caching saves a prefix. It hits only when everything before the breakpoint is identical. The order rule is **static first, dynamic last.** A per-request document placed before fixed content breaks the prefix.",
+    "The byte order of the prefix is tools, then system, then messages. A change at one layer invalidates that layer and everything after it. CLAUDE.md text lives inside messages."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Caching, modular prompts, Skills",
+   "body": [
+    "You can place up to four breakpoints, and each caches everything before it. Below the model's minimum cacheable length nothing caches and no error is raised. Caching pays only when the same prefix repeats within the TTL (default 5 minutes, refreshed on a hit; a 1-hour option exists). Writes cost more than normal input and reads cost a small fraction. Verify current prices, minimum lengths and TTLs before stating exact numbers. Confirm hits with cache_creation_input_tokens and cache_read_input_tokens in usage. Changing thinking or effort settings invalidates the message-layer cache.",
+    "**Cost follows prefix order:** role, tone, output contract and guardrails form the stable prefix, and the ticket and manual section go after the breakpoint. **Safety follows structure:** guardrails in the output contract plus a deterministic check. **Governance follows packaging:** a stable, high-frequency, org-wide process becomes a versioned Skill.",
+    "A prompt library suits fragments a team assembles itself. A Skill suits a stable process that needs approval and rollback across teams. The packaging spectrum is prompt-only, then a direct tool call, then a Skill. A Skill needs the code-execution tool, which adds a sandbox dependency."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S1 sends a fixed system prompt and policy on every request. The fix places the static prompt and policy first, then the ticket, with a breakpoint after the static part. S2 and S3 teams share a drafting procedure as a versioned Skill."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The distractors are: truncate the document, downgrade blindly, move content into a few-shot block, and raise max_tokens. None creates a cacheable, reusable prefix. For distribution, never push a flat package with no version and no rollback."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Static first, dynamic last. Put per-request content after the cache breakpoint.",
+   "zh": "静态在前，动态在后。每次请求变化的内容放在缓存断点之后。"
+  },
+  {
+   "en": "The prefix order is tools, system, messages. A change at one layer invalidates it and everything after.",
+   "zh": "前缀顺序是 tools、system、messages，某层改动会使该层及之后全部失效。"
+  },
+  {
+   "en": "Caching pays only when the prefix repeats within the TTL. Check usage fields to confirm hits.",
+   "zh": "只有前缀在 TTL 内重复才划算，用 usage 字段确认命中。"
+  },
+  {
+   "en": "Stable, org-wide, high-frequency procedures become versioned Skills with rollback.",
+   "zh": "稳定、全组织、高频的流程做成有版本和回滚的 Skill。"
+  },
+  {
+   "en": "Verify current cache prices, minimum lengths and TTLs before stating numbers.",
+   "zh": "引用具体数字前，核对当前缓存价格、最小长度和 TTL。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Truncate the policy document to the first 1,000 tokens.",
+   "move": "Place static content first and enable caching.",
+   "why": "It loses required policy.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Switch to the smallest model regardless of task fit.",
+   "move": "Keep the model; fix the prefix.",
+   "why": "It risks quality blindly.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Move the policy into a few-shot block.",
+   "move": "Make a cacheable, reusable prefix.",
+   "why": "Few-shot does not create a cacheable prefix.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Put the per-request document before fixed content.",
+   "move": "Put it after the breakpoint.",
+   "why": "It breaks the prefix."
+  }
+ ],
+ "cues": [
+  "same large prompt on every request",
+  "latency and cost both mentioned",
+  "per-request document above fixed text",
+  "prompt copies drifting across teams",
+  "a Skill versus a prompt library"
+ ],
+ "scene": {
+  "title": "A cacheable prefix",
+  "nodes": [
+   {
+    "id": "tools",
+    "x": 100,
+    "y": 100,
+    "w": 160,
+    "label": "Tools",
+    "sub": "stable",
+    "kind": "tool"
+   },
+   {
+    "id": "sys",
+    "x": 310,
+    "y": 100,
+    "w": 170,
+    "label": "System prompt",
+    "sub": "8,000 tokens",
+    "kind": "store"
+   },
+   {
+    "id": "pol",
+    "x": 530,
+    "y": 100,
+    "w": 170,
+    "label": "Policy doc",
+    "sub": "static",
+    "kind": "store"
+   },
+   {
+    "id": "bp",
+    "x": 740,
+    "y": 100,
+    "w": 170,
+    "label": "Breakpoint",
+    "sub": "cache up to here",
+    "kind": "gate"
+   },
+   {
+    "id": "usr",
+    "x": 530,
+    "y": 300,
+    "w": 190,
+    "label": "User message",
+    "sub": "short, varies",
+    "kind": "user"
+   },
+   {
+    "id": "bad",
+    "x": 130,
+    "y": 300,
+    "w": 230,
+    "label": "Document before fixed text",
+    "sub": "breaks the prefix",
+    "kind": "alert"
+   },
+   {
+    "id": "use",
+    "x": 810,
+    "y": 300,
+    "w": 190,
+    "label": "usage fields",
+    "sub": "cache read tokens",
+    "kind": "box"
+   },
+   {
+    "id": "skill",
+    "x": 450,
+    "y": 470,
+    "w": 300,
+    "label": "Versioned Skill",
+    "sub": "org-wide, rollback",
+    "kind": "store"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "tools",
+    "to": "sys"
+   },
+   {
+    "id": "e2",
+    "from": "sys",
+    "to": "pol"
+   },
+   {
+    "id": "e3",
+    "from": "pol",
+    "to": "bp"
+   },
+   {
+    "id": "e4",
+    "from": "bp",
+    "to": "usr"
+   },
+   {
+    "id": "e5",
+    "from": "bad",
+    "to": "bp",
+    "dashed": true
+   },
+   {
+    "id": "e6",
+    "from": "usr",
+    "to": "use"
+   },
+   {
+    "id": "e7",
+    "from": "use",
+    "to": "skill"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "tools",
+     "sys",
+     "pol",
+     "e1",
+     "e2"
+    ],
+    "hi": [
+     "sys"
+    ],
+    "caption": "Same prefix every time"
+   },
+   {
+    "line": 2,
+    "show": [
+     "bp",
+     "e3"
+    ],
+    "ok": [
+     "bp"
+    ],
+    "caption": "Static first"
+   },
+   {
+    "line": 3,
+    "show": [
+     "usr",
+     "e4"
+    ],
+    "hi": [
+     "usr"
+    ],
+    "caption": "Dynamic last"
+   },
+   {
+    "line": 4,
+    "show": [
+     "bad",
+     "e5"
+    ],
+    "bad": [
+     "bad"
+    ],
+    "caption": "Wrong order breaks it"
+   },
+   {
+    "line": 6,
+    "show": [
+     "use",
+     "e6"
+    ],
+    "ok": [
+     "use"
+    ],
+    "caption": "Confirm hits"
+   },
+   {
+    "line": 7,
+    "show": [
+     "skill",
+     "e7"
+    ],
+    "ok": [
+     "skill"
+    ],
+    "caption": "Package the stable procedure"
+   }
+  ]
+ },
+ "narration": [
+  "An application sends the same eight thousand token system prompt and policy on every request.",
+  "A short user message varies. Latency and cost are both concerns.",
+  "Put the static prompt and policy first, then the dynamic content, and enable prompt caching.",
+  "The cache saves a prefix. It hits only when everything before the breakpoint is identical.",
+  "A per-request document above the fixed text breaks the prefix.",
+  "Prefix order is tools, then system, then messages. A change invalidates that layer and everything after it.",
+  "Confirm hits with the cache creation and cache read tokens in the usage field.",
+  "For a stable procedure used across teams, package it as a versioned Skill with rollback."
+ ],
+ "narrationZh": [
+  "应用每次请求都发送相同的八千 token 系统提示词和政策文档。",
+  "用户消息很短且会变化。延迟和成本都是问题。",
+  "把静态提示词和政策放前面，动态内容放后面，并开启提示缓存。",
+  "缓存保存的是前缀，只有断点之前的内容完全一致才命中。",
+  "把每次请求不同的文档放在固定文本之上会破坏前缀。",
+  "前缀顺序是 tools、system、messages，改动会使该层及之后全部失效。",
+  "用 usage 里的缓存创建和缓存读取 token 确认命中。",
+  "对跨团队使用的稳定流程，打包成有版本和回滚的 Skill。"
+ ],
+ "cards": [
+  {
+   "q": "What is the cache order rule?",
+   "a": "Static first, dynamic last. The cache hits only if everything before the breakpoint is identical.",
+   "zh": "静态在前，动态在后。"
+  },
+  {
+   "q": "What is the prefix byte order?",
+   "a": "Tools, then system, then messages. A change invalidates that layer and everything after it.",
+   "zh": "tools、system、messages。"
+  },
+  {
+   "q": "How do you confirm cache hits?",
+   "a": "cache_creation_input_tokens and cache_read_input_tokens in usage.",
+   "zh": "usage 里的两个字段。"
+  },
+  {
+   "q": "Prompt library or Skill?",
+   "a": "Library for fragments a team assembles; Skill for a stable process needing approval and rollback across teams.",
+   "zh": "片段用库，需审批和回滚的稳定流程用 Skill。"
+  },
+  {
+   "q": "What numbers must you verify before stating?",
+   "a": "Cache write and read price ratios, minimum cacheable length, and TTL options.",
+   "zh": "写入和读取价格比、最小长度、TTL。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D2.2",
+  "D4.5",
+  "D7.1",
+  "D2.4"
+ ]
+}

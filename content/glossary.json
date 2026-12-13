@@ -1,0 +1,207 @@
+[
+ {
+  "t": "non-determinism",
+  "en": "The same input can produce different outputs. Test it with an eval set, not one run.",
+  "zh": "同样的输入可能得到不同的输出。用评测集检验，而不是只跑一次。"
+ },
+ {
+  "t": "knowledge boundary",
+  "en": "Claude does not know your private or recent data. Retrieve it and supply it.",
+  "zh": "Claude 不了解你的私有或最新数据。需要检索并提供给它。"
+ },
+ {
+  "t": "working memory",
+  "en": "The context window is the limited space the model reads from. Choose what goes in.",
+  "zh": "上下文窗口是模型读取的有限空间。要选择放什么进去。"
+ },
+ {
+  "t": "steerability",
+  "en": "Claude follows instructions well, but a confident answer is not a correct answer. Verify it.",
+  "zh": "Claude 很会遵循指令，但自信不等于正确，需要验证。"
+ },
+ {
+  "t": "least privilege",
+  "en": "Give an agent only the tools and access its role needs. Remove the rest.",
+  "zh": "只给 agent 其角色需要的工具和权限，其余移除。"
+ },
+ {
+  "t": "capability bloat",
+  "en": "An agent configured with tools or powers its role never uses.",
+  "zh": "agent 配置了其角色用不到的工具或权力。"
+ },
+ {
+  "t": "RAG",
+  "en": "Retrieval-augmented generation: fetch relevant data, then give it to the model with the question.",
+  "zh": "检索增强生成：先取相关数据，再连同问题交给模型。"
+ },
+ {
+  "t": "chunking",
+  "en": "Splitting documents into pieces for indexing. Chunk size and boundaries affect retrieval quality.",
+  "zh": "把文档切成块来建索引。块的大小和边界影响检索质量。"
+ },
+ {
+  "t": "MCP",
+  "en": "Model Context Protocol: a standard way to connect Claude to tools and data sources.",
+  "zh": "模型上下文协议：把 Claude 连接到工具和数据源的标准方式。"
+ },
+ {
+  "t": "eval set",
+  "en": "A fixed set of cases with expected outcomes, used to compare versions of a system.",
+  "zh": "一组带预期结果的固定用例，用来比较系统的不同版本。"
+ },
+ {
+  "t": "A/B test",
+  "en": "Run two versions on live traffic and compare outcomes on the agreed metric.",
+  "zh": "在真实流量上运行两个版本，按约定指标比较结果。"
+ },
+ {
+  "t": "shadow mode",
+  "en": "Run a new version on live traffic without showing its output to users.",
+  "zh": "让新版本处理真实流量，但不把输出展示给用户。"
+ },
+ {
+  "t": "prompt caching",
+  "en": "Reuse a stable prompt prefix across requests to cut cost and latency.",
+  "zh": "跨请求复用稳定的 prompt 前缀，降低成本和延迟。"
+ },
+ {
+  "t": "cache-hit rate",
+  "en": "The share of requests that reuse the cached prefix.",
+  "zh": "复用缓存前缀的请求占比。"
+ },
+ {
+  "t": "p95 latency",
+  "en": "The latency that 95 percent of requests beat. It shows tail behavior that the average hides.",
+  "zh": "95% 请求快于它的延迟。它显示被平均值掩盖的长尾。"
+ },
+ {
+  "t": "guardrail",
+  "en": "A control that limits what a system can do or say. Preventive guardrails beat detective ones.",
+  "zh": "限制系统能做或能说什么的控制。预防性控制优于事后检测。"
+ },
+ {
+  "t": "preventive control",
+  "en": "A control that stops a bad action before it happens, such as removing a tool.",
+  "zh": "在坏事发生前阻止它的控制，例如移除工具。"
+ },
+ {
+  "t": "detective control",
+  "en": "A control that finds a bad action after it happens, such as a log.",
+  "zh": "在坏事发生后发现它的控制，例如日志。"
+ },
+ {
+  "t": "human in the loop",
+  "en": "A person reviews or approves high-risk actions before they take effect.",
+  "zh": "高风险动作生效前由人审核或批准。"
+ },
+ {
+  "t": "prompt injection",
+  "en": "Untrusted content that tries to steer the model by hiding instructions in data.",
+  "zh": "不可信内容把指令藏在数据里，试图操控模型。"
+ },
+ {
+  "t": "hallucination",
+  "en": "A fluent answer that is not supported by the source or the facts.",
+  "zh": "流畅但没有来源或事实支撑的回答。"
+ },
+ {
+  "t": "fairness",
+  "en": "Checking that outcomes do not differ unjustly across groups.",
+  "zh": "检查结果在不同群体间没有不公正的差异。"
+ },
+ {
+  "t": "transparency",
+  "en": "Telling users when AI is involved and how a result was produced.",
+  "zh": "告知用户何时涉及 AI 以及结果如何产生。"
+ },
+ {
+  "t": "SLA",
+  "en": "Service level agreement: the agreed targets for availability, latency or quality.",
+  "zh": "服务水平协议：对可用性、延迟或质量的约定目标。"
+ },
+ {
+  "t": "feedback loop",
+  "en": "A path that carries user and reviewer signals back into improving the system.",
+  "zh": "把用户和评审者的信号带回系统改进的通路。"
+ },
+ {
+  "t": "discovery",
+  "en": "The early stage of finding the real business problem, constraints and success measure.",
+  "zh": "早期阶段，找出真正的业务问题、约束和成功度量。"
+ },
+ {
+  "t": "acceptance criteria",
+  "en": "The measurable bar a solution must clear before it ships.",
+  "zh": "方案上线前必须达到的可度量标准。"
+ },
+ {
+  "t": "orchestrator",
+  "en": "The component that plans and routes work across steps or subagents.",
+  "zh": "在各步骤或子 agent 之间规划并分派工作的组件。"
+ },
+ {
+  "t": "subagent",
+  "en": "A narrower agent that an orchestrator delegates a task to.",
+  "zh": "编排器把任务委派给的更窄的 agent。"
+ },
+ {
+  "t": "progressive architecture",
+  "en": "Start with the lightest pattern that works and add complexity only when evidence demands it.",
+  "zh": "从可行的最轻模式开始，仅在证据要求时增加复杂度。"
+ },
+ {
+  "t": "model tier",
+  "en": "The size class of model chosen for a request. Pick the smallest that clears the bar.",
+  "zh": "为请求选择的模型规格。选能达标的最小规格。"
+ },
+ {
+  "t": "system prompt",
+  "en": "Instructions in the system field that set role and rules. It is guidance, not enforcement.",
+  "zh": "系统字段中设定角色和规则的指令。它是指导，不是强制。"
+ },
+ {
+  "t": "CLAUDE.md",
+  "en": "A repo file with project guidance for Claude Code, inserted into messages. It is not enforced.",
+  "zh": "仓库中给 Claude Code 的项目指引文件，插入到消息里，不强制。"
+ },
+ {
+  "t": "Skill",
+  "en": "A packaged set of instructions Claude can load for a kind of task.",
+  "zh": "可供 Claude 加载、针对某类任务的打包指令集。"
+ },
+ {
+  "t": "plugin",
+  "en": "A distribution unit with group targeting and version-controlled updates.",
+  "zh": "支持群组分发和版本化更新的分发单元。"
+ },
+ {
+  "t": "champion",
+  "en": "A person in each department who migrates a real workflow first and supports peers.",
+  "zh": "每个部门里率先迁移真实工作流并支持同事的人。"
+ },
+ {
+  "t": "runbook",
+  "en": "A table of symptom, likely cause and first action for usual failures.",
+  "zh": "常见故障的症状、可能原因和首要动作表。"
+ },
+ {
+  "t": "escalation path",
+  "en": "Who owns what, and when a problem leaves the team.",
+  "zh": "谁负责什么，以及问题何时交出团队。"
+ },
+ {
+  "t": "observability",
+  "en": "Logging request, response, context and outcome with one trace ID.",
+  "zh": "用同一追踪 ID 记录请求、响应、上下文和结果。"
+ },
+ {
+  "t": "data residency",
+  "en": "Rules about where data may be stored and processed.",
+  "zh": "关于数据可存放和处理位置的规则。"
+ },
+ {
+  "t": "audit trail",
+  "en": "A record that shows who did what and when, kept for compliance.",
+  "zh": "记录谁在何时做了什么，用于合规。"
+ }
+]

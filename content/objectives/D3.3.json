@@ -1,0 +1,338 @@
+{
+ "id": "D3.3",
+ "domain": "D3",
+ "title": "Evaluate Accuracy-Latency Trade-Offs",
+ "zh": "评估准确率与延迟的取舍",
+ "guide": "Evaluate accuracy-latency trade-offs and justify configuration decisions.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "A team reports mean latency of 4.8 seconds against a 5 second SLA. The data show 90 requests at 2 seconds and 10 at 30 seconds. Design to p95, and put each reliability control where it can see what it needs.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "A demo hides four things",
+   "body": [
+    "A demo hides **cost at real scale, latency under concurrency, reliability when calls fail,** and **failure modes on unexpected input.** Build cost and latency models before finalizing the architecture: call volume times tokens per request times model tier.",
+    "**Design to p95, not the median.** Ninety requests at 2 seconds plus ten at 30 seconds average 4.8 seconds and meet a 5 second SLA, but p95 is 30 seconds and fails it."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Levers and where reliability controls sit",
+   "body": [
+    "Prompt caching is the strongest lever for long, stable prefixes. The risk: any part of a cached prefix that should reflect live state goes stale. Other levers: a cheaper tier per step, effort level, batching for async work, streaming for perceived latency, and cutting loaded context.",
+    "Reliability controls sit in different places. **Bounded retry with exponential backoff and jitter** handles transient 429, timeout and 5xx or 529 errors, right against the API call, because higher up it reruns the whole loop and multiplies calls. A **circuit breaker** sits around the service boundary of a dependency, because it must see the failure rate across all requests. A **fallback chain** (downgrade tier, cached answer with a data-as-of date, or a cannot-answer) sits at the orchestration layer, because it is a business decision and burying it in a wrapper silently swaps models.",
+    "Justify each configuration decision with a measurement and name what is given up. Compensating controls for model limitations (schema, retrieval, human review) are not reliability controls."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S8, a classifier step must hold a latency SLA at 50,000 runs a day. The team checks p95, not the mean, caches the stable prefix, uses the cheapest tier that clears the eval bar, and sets bounded retries at the client wrapper."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "\"Average\" in a latency stem is almost always the trap. Another trap is putting retry high in the stack, or a fallback buried inside a wrapper where it silently changes the model. Accuracy-latency choices need a measurement and a stated give-up."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Design to p95, not the median or the mean.",
+   "zh": "按 p95 设计，不是中位数或平均值。"
+  },
+  {
+   "en": "Build cost and latency models before finalizing the architecture: volume x tokens x tier.",
+   "zh": "定架构前先建成本与延迟模型：调用量乘 token 乘模型档位。"
+  },
+  {
+   "en": "Bounded retry with exponential backoff and jitter sits at the API call. Circuit breaker at the service boundary. Fallback chain at orchestration.",
+   "zh": "有界重试（指数退避加抖动）放在 API 调用处；断路器放服务边界；回退链放编排层。"
+  },
+  {
+   "en": "Caching is the strongest lever for long stable prefixes, but live state in a cached prefix goes stale.",
+   "zh": "缓存是长稳定前缀的最强杠杆，但缓存前缀里的实时状态会过期。"
+  },
+  {
+   "en": "Justify each decision with a measurement and name what you give up.",
+   "zh": "每个决定都要有测量依据并说明放弃了什么。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Report mean latency as meeting the SLA.",
+   "move": "Report p95.",
+   "why": "The tail fails one in ten users.",
+   "mis": "M10"
+  },
+  {
+   "trap": "Retry the whole agent loop on a 429.",
+   "move": "Retry at the API call with backoff and jitter.",
+   "why": "Higher up multiplies calls."
+  },
+  {
+   "trap": "Bury a model downgrade in the retry wrapper.",
+   "move": "Put fallback in orchestration.",
+   "why": "It silently swaps models."
+  },
+  {
+   "trap": "Cache a prefix that includes live state.",
+   "move": "Keep live state outside the cached prefix.",
+   "why": "It goes stale.",
+   "mis": "M9"
+  }
+ ],
+ "cues": [
+  "mean latency near the SLA",
+  "a few very slow requests",
+  "transient 429 or 5xx",
+  "a dependency with a rising error rate",
+  "a proposal to cache everything"
+ ],
+ "scene": {
+  "title": "Where reliability controls sit",
+  "nodes": [
+   {
+    "id": "app",
+    "x": 100,
+    "y": 110,
+    "w": 150,
+    "label": "Request",
+    "sub": "p95 budget",
+    "kind": "user"
+   },
+   {
+    "id": "orc",
+    "x": 330,
+    "y": 110,
+    "w": 210,
+    "label": "Orchestration",
+    "sub": "fallback chain here",
+    "kind": "gate"
+   },
+   {
+    "id": "cb",
+    "x": 600,
+    "y": 110,
+    "w": 210,
+    "label": "Circuit breaker",
+    "sub": "service boundary",
+    "kind": "gate"
+   },
+   {
+    "id": "cl",
+    "x": 330,
+    "y": 300,
+    "w": 230,
+    "label": "Client wrapper",
+    "sub": "bounded retry, backoff, jitter",
+    "kind": "tool"
+   },
+   {
+    "id": "api",
+    "x": 620,
+    "y": 300,
+    "w": 190,
+    "label": "Claude API",
+    "sub": "429, 5xx, 529",
+    "kind": "model"
+   },
+   {
+    "id": "tail",
+    "x": 880,
+    "y": 110,
+    "w": 150,
+    "label": "p95: 30 s",
+    "sub": "mean 4.8 s",
+    "kind": "alert"
+   },
+   {
+    "id": "cache",
+    "x": 620,
+    "y": 470,
+    "w": 250,
+    "label": "Cache stable prefix",
+    "sub": "strongest lever",
+    "kind": "store"
+   },
+   {
+    "id": "bad",
+    "x": 114,
+    "y": 300,
+    "w": 200,
+    "label": "Retry the whole loop",
+    "sub": "multiplies calls",
+    "kind": "alert"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "app",
+    "to": "orc"
+   },
+   {
+    "id": "e2",
+    "from": "orc",
+    "to": "cb"
+   },
+   {
+    "id": "e3",
+    "from": "orc",
+    "to": "cl"
+   },
+   {
+    "id": "e4",
+    "from": "cl",
+    "to": "api"
+   },
+   {
+    "id": "e5",
+    "from": "cb",
+    "to": "tail"
+   },
+   {
+    "id": "e6",
+    "from": "api",
+    "to": "cache"
+   },
+   {
+    "id": "e7",
+    "from": "app",
+    "to": "bad",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "app",
+     "tail",
+     "e5",
+     "cb",
+     "e2",
+     "orc",
+     "e1"
+    ],
+    "bad": [
+     "tail"
+    ],
+    "caption": "Mean 4.8 s, p95 30 s"
+   },
+   {
+    "line": 3,
+    "show": [
+     "cl",
+     "e3",
+     "api",
+     "e4"
+    ],
+    "hi": [
+     "cl"
+    ],
+    "caption": "Retry at the call"
+   },
+   {
+    "line": 4,
+    "show": [
+     "bad",
+     "e7"
+    ],
+    "bad": [
+     "bad"
+    ],
+    "caption": "Not higher up"
+   },
+   {
+    "line": 5,
+    "hi": [
+     "cb"
+    ],
+    "caption": "Breaker at the boundary"
+   },
+   {
+    "line": 6,
+    "hi": [
+     "orc"
+    ],
+    "caption": "Fallback is a business decision"
+   },
+   {
+    "line": 7,
+    "show": [
+     "cache",
+     "e6"
+    ],
+    "ok": [
+     "cache"
+    ],
+    "caption": "Cache stable prefixes"
+   }
+  ]
+ },
+ "narration": [
+  "A team reports a mean latency of four point eight seconds against a five second SLA.",
+  "The data show ninety requests at two seconds and ten at thirty.",
+  "The mean meets the SLA. The p ninety five is thirty seconds and fails it. Design to p ninety five.",
+  "Retries belong right against the API call, with exponential backoff and jitter.",
+  "Higher up, a retry reruns the whole loop and multiplies calls.",
+  "A circuit breaker sits at the service boundary, because it must see the failure rate across all requests.",
+  "A fallback chain sits at orchestration. It is a business decision, so do not hide it in a wrapper.",
+  "Prompt caching is the strongest lever for long stable prefixes. Keep live state out of the cached part.",
+  "Justify each choice with a measurement and say what you give up."
+ ],
+ "narrationZh": [
+  "团队报告平均延迟 4.8 秒，SLA 是 5 秒。",
+  "数据是九十个请求 2 秒，十个请求 30 秒。",
+  "平均值达标，但 p95 是 30 秒，不达标。按 p95 设计。",
+  "重试要紧贴 API 调用，使用指数退避和抖动。",
+  "放得更高，重试会重跑整个循环、成倍增加调用。",
+  "断路器放在服务边界，因为它要看到所有请求的失败率。",
+  "回退链放在编排层。它是业务决定，不要藏在包装器里。",
+  "提示缓存是长稳定前缀的最强杠杆，实时状态不要放进缓存部分。",
+  "每个选择都用测量来论证，并说明放弃了什么。"
+ ],
+ "cards": [
+  {
+   "q": "Why p95 and not the mean?",
+   "a": "The mean hides a slow tail: 90 at 2 s and 10 at 30 s average 4.8 s but p95 is 30 s.",
+   "zh": "平均值掩盖慢尾。"
+  },
+  {
+   "q": "Where does bounded retry sit?",
+   "a": "Right against the API call in the client wrapper, with exponential backoff and jitter.",
+   "zh": "紧贴 API 调用。"
+  },
+  {
+   "q": "Where does a circuit breaker sit?",
+   "a": "Around the service boundary of the dependency, where it sees the failure rate across requests.",
+   "zh": "服务边界。"
+  },
+  {
+   "q": "Where does a fallback chain sit?",
+   "a": "At the orchestration layer, because it is a business decision.",
+   "zh": "编排层。"
+  },
+  {
+   "q": "Strongest latency and cost lever?",
+   "a": "Prompt caching of a long stable prefix. Risk: live state in the prefix goes stale.",
+   "zh": "缓存稳定前缀。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D4.5",
+  "D2.5",
+  "D3.4",
+  "D1.6"
+ ]
+}

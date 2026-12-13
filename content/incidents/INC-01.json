@@ -1,0 +1,187 @@
+{
+ "id": "INC-01",
+ "title": "Costs doubled with flat volume",
+ "domain": "D4",
+ "objectives": [
+  "D4.5",
+  "D4.6",
+  "D7.3"
+ ],
+ "brief": "Illustrative scenario. You are the architect for a claims assistant (S8). Finance reports that monthly spend doubled. **Run the incident.**",
+ "stages": [
+  {
+   "clock": "T+00:00",
+   "reveal": [
+    {
+     "kind": "metric",
+     "title": "Spend",
+     "lines": [
+      "monthly spend: 2.0x",
+      "request volume: flat",
+      "deployments: none"
+     ]
+    }
+   ],
+   "prompt": "What do you check first?",
+   "choices": [
+    {
+     "t": "Per-request model tier and cache-hit rate.",
+     "tag": "classify",
+     "pts": 10,
+     "fb": "Flat volume and no deploy point to per-request cost."
+    },
+    {
+     "t": "Roll back the last deploy.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "Nothing was deployed."
+    },
+    {
+     "t": "Disable caching.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "It would raise cost."
+    },
+    {
+     "t": "Ask for a larger budget.",
+     "tag": "wrong",
+     "pts": 0,
+     "fb": "It hides the cause."
+    }
+   ]
+  },
+  {
+   "clock": "T+00:10",
+   "reveal": [
+    {
+     "kind": "metric",
+     "title": "Tier mix",
+     "lines": [
+      "large tier share: 8% to 61%",
+      "cache-hit rate: 82% to 31%"
+     ]
+    }
+   ],
+   "prompt": "What explains both numbers?",
+   "choices": [
+    {
+     "t": "A routing default changed and a template edit broke the stable prefix.",
+     "tag": "classify",
+     "pts": 10,
+     "fb": "Both effects raise cost."
+    },
+    {
+     "t": "Users asked harder questions.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Not shown by the data."
+    },
+    {
+     "t": "The model got slower.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Unrelated."
+    },
+    {
+     "t": "Traffic doubled.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "Volume is flat."
+    }
+   ]
+  },
+  {
+   "clock": "T+00:25",
+   "reveal": [
+    {
+     "kind": "log",
+     "title": "Change log",
+     "lines": [
+      "routing default edited 9 days ago",
+      "template timestamp moved to the top of the prompt"
+     ]
+    }
+   ],
+   "prompt": "What is the fix?",
+   "choices": [
+    {
+     "t": "Restore the tier routing and move the variable text after the stable prefix.",
+     "tag": "mitigate",
+     "pts": 10,
+     "fb": "Fixes both causes."
+    },
+    {
+     "t": "Move everything to the smallest model.",
+     "tag": "redesign",
+     "pts": -3,
+     "fb": "Quality is not measured."
+    },
+    {
+     "t": "Cap spend and drop requests.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "Hurts users."
+    },
+    {
+     "t": "Wait for the next invoice.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "No."
+    }
+   ]
+  },
+  {
+   "clock": "T+00:40",
+   "reveal": [
+    {
+     "kind": "page",
+     "title": "Follow up",
+     "lines": [
+      "Prevent a repeat."
+     ]
+    }
+   ],
+   "prompt": "What do you add?",
+   "choices": [
+    {
+     "t": "A budget model alert on tier mix and cache-hit rate, plus a runbook row.",
+     "tag": "learn",
+     "pts": 10,
+     "fb": "Detects and teaches the path."
+    },
+    {
+     "t": "A note in CLAUDE.md.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Not enforced."
+    },
+    {
+     "t": "A monthly meeting.",
+     "tag": "wrong",
+     "pts": 0,
+     "fb": "Too slow."
+    },
+    {
+     "t": "Nothing.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "It will recur."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "Cost with flat volume points to tier and cache.",
+  "Read givens as eliminations.",
+  "Add an alert and a runbook row."
+ ],
+ "regressionEvals": [
+  "Cost per request stays within budget model",
+  "Cache-hit rate stays above target"
+ ],
+ "monitors": [
+  "Tier mix",
+  "Cache-hit rate",
+  "Cost per request"
+ ]
+}

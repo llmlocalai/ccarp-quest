@@ -1,0 +1,1348 @@
+[
+ {
+  "id": "D6.1-q1",
+  "scenario": "S2",
+  "tag": "D6 · Discovery",
+  "stem": "On a discovery call for a claims assistant, the sponsor says the experience must be \"seamless\" and the reviewer \"will check it anyway.\" The architect has heard about outcomes and cost ceiling but has not asked about prohibited actions or evidence requirements. The sponsor says the proposed design sounds right.",
+  "evidence": [
+   "asked: must do, must cost",
+   "not asked: must not do, must prove",
+   "sponsor: agrees to the design"
+  ],
+  "ask": "What should the architect do next?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Finalize the design while the sponsor is engaged.",
+    "ok": false,
+    "why": "A hidden constraint will surface later.",
+    "mis": "M6"
+   },
+   {
+    "t": "Send the design for a signature.",
+    "ok": false,
+    "why": "Requirements are incomplete.",
+    "mis": "M6"
+   },
+   {
+    "t": "Move to sizing now.",
+    "ok": false,
+    "why": "Discovery is not closed.",
+    "mis": "M6"
+   },
+   {
+    "t": "Keep asking: cover the must-not-do and must-prove buckets, and translate \"seamless\" and \"the reviewer will check it\" into constraints and a likely authorization gate.",
+    "ok": true,
+    "why": "Do not propose a solution before all four categories are asked."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: discovery, step 1.",
+    "定位：调研，第 1 步。"
+   ],
+   [
+    "Rule: four buckets first.",
+    "规则：先问四类。"
+   ],
+   [
+    "Act: ask the missing two.",
+    "行动：问缺的两类。"
+   ]
+  ],
+  "takeaway": "The right answer is usually another question.",
+  "takeawayZh": "正确答案通常是再问一个问题。"
+ },
+ {
+  "id": "D6.1-q2",
+  "scenario": "S4",
+  "tag": "D6 · Discovery",
+  "stem": "A stakeholder says \"it just reads the form and routes it.\" The architect notes the routing needs to be reliable and auditable.",
+  "evidence": [
+   "phrase: reads the form and routes it"
+  ],
+  "ask": "What is the most likely implied architecture decision?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Routing is very likely a deterministic rule rather than a model decision, to be confirmed with the stakeholder.",
+    "ok": true,
+    "why": "Translate their words into a decision plus an assumption to confirm."
+   },
+   {
+    "t": "Use an agent for routing.",
+    "ok": false,
+    "why": "Heavier than needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use a bigger model for reading forms.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "Skip routing logic since it is simple.",
+    "ok": false,
+    "why": "Misses the rule.",
+    "mis": "M6"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: translation.",
+    "分类：翻译。"
+   ],
+   [
+    "Rule: words to decision.",
+    "规则：话到决策。"
+   ],
+   [
+    "Act: confirm the assumption.",
+    "行动：确认假设。"
+   ]
+  ],
+  "takeaway": "Their words become a decision and an assumption to confirm.",
+  "takeawayZh": "他们的话变成决策和待确认的假设。"
+ },
+ {
+  "id": "D6.1-q3",
+  "scenario": "S7",
+  "tag": "D6 · Discovery",
+  "stem": "A stakeholder says, \"We're healthcare, so we need to handle data carefully.\" No details follow.",
+  "evidence": [
+   "phrase: handle data carefully, healthcare"
+  ],
+  "ask": "How should the architect record and act on this?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Add a prompt line to be careful with health data.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Treat it as small talk and skip it.",
+    "ok": false,
+    "why": "Hidden constraint.",
+    "mis": "M6"
+   },
+   {
+    "t": "Assume a specific regulation and proceed.",
+    "ok": false,
+    "why": "An untraceable assumption.",
+    "mis": "M6"
+   },
+   {
+    "t": "Treat it as a formal evidence obligation: audit trail and data handling are requirements from day one, with follow-up questions on exactly what must be proved.",
+    "ok": true,
+    "why": "It maps to a must-prove constraint."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: must-prove.",
+    "分类：必须证明。"
+   ],
+   [
+    "Rule: obligation from day one.",
+    "规则：从第一天就是义务。"
+   ],
+   [
+    "Act: ask what must be proved.",
+    "行动：问需要证明什么。"
+   ]
+  ],
+  "takeaway": "A vague compliance remark is a must-prove prompt.",
+  "takeawayZh": "含糊的合规说法是追问必须证明项的信号。"
+ },
+ {
+  "id": "D6.1-q4",
+  "scenario": "S6",
+  "tag": "D6 · Discovery",
+  "stem": "The architect's notes read: \"Probably must support 10,000 users; reviewers probably check outputs.\" Neither statement came from the stakeholder.",
+  "evidence": [
+   "notes: two statements, no source"
+  ],
+  "ask": "What is the correct treatment?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Label both as assumptions to confirm; an untraceable assumption is the most dangerous kind.",
+    "ok": true,
+    "why": "A requirement traces to something a stakeholder said."
+   },
+   {
+    "t": "Record both as requirements.",
+    "ok": false,
+    "why": "They trace to nothing.",
+    "mis": "M6"
+   },
+   {
+    "t": "Delete them.",
+    "ok": false,
+    "why": "They are useful as questions.",
+    "mis": "M1"
+   },
+   {
+    "t": "Design around the larger of the two.",
+    "ok": false,
+    "why": "Unfounded.",
+    "mis": "M6"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: assumption.",
+    "分类：假设。"
+   ],
+   [
+    "Rule: trace or confirm.",
+    "规则：追溯或确认。"
+   ],
+   [
+    "Act: label and ask.",
+    "行动：标注并询问。"
+   ]
+  ],
+  "takeaway": "Do not record a casual remark as a confirmed requirement.",
+  "takeawayZh": "不要把随口一说当成确认的需求。"
+ },
+ {
+  "id": "D6.1-q5",
+  "scenario": "S3",
+  "tag": "D6 · Discovery",
+  "stem": "A finance operations sponsor says the invoice workflow must be \"quick.\" The architect wants testable constraints.",
+  "evidence": [
+   "phrase: quick"
+  ],
+  "ask": "Which TWO questions turn this into constraints? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Would you like a larger model?",
+    "ok": false,
+    "why": "Not discovery.",
+    "mis": "M4"
+   },
+   {
+    "t": "Can we agree on the vendor now?",
+    "ok": false,
+    "why": "Premature.",
+    "mis": "M6"
+   },
+   {
+    "t": "What would break the experience of quick, such as a delay past a number of seconds at p95?",
+    "ok": true,
+    "why": "Ask what would break it."
+   },
+   {
+    "t": "What must still hold when something goes wrong, such as a safe failure state or a handoff rule?",
+    "ok": true,
+    "why": "Answers become testable constraints."
+   },
+   {
+    "t": "Is quick important?",
+    "ok": false,
+    "why": "Yields no constraint.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: experience word.",
+    "分类：体验词。"
+   ],
+   [
+    "Rule: ask what would break it.",
+    "规则：问什么会破坏它。"
+   ],
+   [
+    "Act: two probing questions.",
+    "行动：两个追问。"
+   ]
+  ],
+  "takeaway": "Experience words become p95 targets and handoff rules.",
+  "takeawayZh": "体验词变成 p95 目标和移交规则。"
+ },
+ {
+  "id": "D6.2-q1",
+  "scenario": "S9",
+  "tag": "D6 · Trade-offs",
+  "stem": "An architect tells a sponsor that loading the full policy library per call costs $0.40 per call versus $0.06 with retrieval. The sponsor approves the retrieval option on that basis. Nobody states volume, monthly cost or what it takes to change later.",
+  "evidence": [
+   "per-call cost given",
+   "monthly cost: not stated",
+   "reversal cost: not stated"
+  ],
+  "ask": "What is the gap in the readout?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Nothing; the numbers are correct.",
+    "ok": false,
+    "why": "Correct numbers, wrong package.",
+    "mis": "M1"
+   },
+   {
+    "t": "It answered the question asked but gave no monthly cost at production scale and no cost of reversing the choice, so approval is not fully informed.",
+    "ok": true,
+    "why": "A correct answer is not the same as informed approval."
+   },
+   {
+    "t": "The architect should have chosen the cheaper option without asking.",
+    "ok": false,
+    "why": "The sponsor decides.",
+    "mis": "M1"
+   },
+   {
+    "t": "Per-call cost should be dropped.",
+    "ok": false,
+    "why": "It is useful but incomplete.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: trade-off readout, step 12.",
+    "定位：取舍汇报，第 12 步。"
+   ],
+   [
+    "Rule: get, give up, reversal.",
+    "规则：得到、放弃、反悔。"
+   ],
+   [
+    "Act: add monthly and reversal.",
+    "行动：补月成本和反悔代价。"
+   ]
+  ],
+  "takeaway": "Informed approval needs production-scale units and the reversal cost.",
+  "takeawayZh": "知情批准需要生产规模的单位和反悔代价。"
+ },
+ {
+  "id": "D6.2-q2",
+  "scenario": "S7",
+  "tag": "D6 · Trade-offs",
+  "stem": "To cut latency, an engineer proposes dropping per-call logging in a regulated workflow. The sponsor sees only the latency gain in the summary.",
+  "evidence": [
+   "proposal: drop logging for latency",
+   "setting: regulated"
+  ],
+  "ask": "What must the trade-off statement include?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Only the latency gain.",
+    "ok": false,
+    "why": "Hides the loss.",
+    "mis": "M1"
+   },
+   {
+    "t": "What the latency gain is, what visibility is lost, the cost of restoring logging later, and the compliance gap in a regulated setting.",
+    "ok": true,
+    "why": "All four elements."
+   },
+   {
+    "t": "A statement that logging is optional.",
+    "ok": false,
+    "why": "Wrong in regulated settings.",
+    "mis": "M5"
+   },
+   {
+    "t": "A recommendation to drop it without discussion.",
+    "ok": false,
+    "why": "No informed decision.",
+    "mis": "M5"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: logging trade-off.",
+    "分类：日志取舍。"
+   ],
+   [
+    "Rule: four elements.",
+    "规则：四要素。"
+   ],
+   [
+    "Act: state all four.",
+    "行动：四项都说明。"
+   ]
+  ],
+  "takeaway": "State the gain, the loss, the reversal cost and the compliance effect.",
+  "takeawayZh": "说明收益、损失、反悔代价和合规影响。"
+ },
+ {
+  "id": "D6.2-q3",
+  "scenario": "S6",
+  "tag": "D6 · Trade-offs",
+  "stem": "A team wants to commit to a single cloud route to simplify authorization and logging. A possible future EU residency requirement is noted but not discussed.",
+  "evidence": [
+   "choice: single route",
+   "future risk: residency"
+  ],
+  "ask": "What should the readout add?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Nothing; simplicity is enough.",
+    "ok": false,
+    "why": "Omits reversal cost.",
+    "mis": "M1"
+   },
+   {
+    "t": "A statement that multi-platform is always better.",
+    "ok": false,
+    "why": "Overstates.",
+    "mis": "M1"
+   },
+   {
+    "t": "A promise that residency never matters.",
+    "ok": false,
+    "why": "Unfounded.",
+    "mis": "M6"
+   },
+   {
+    "t": "That a later residency requirement can get stuck when switching, which is the cost of reversing, alongside the simplicity gained.",
+    "ok": true,
+    "why": "The trade-off includes reversal cost."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: route trade-off.",
+    "分类：路线取舍。"
+   ],
+   [
+    "Rule: include reversal cost.",
+    "规则：包含反悔代价。"
+   ],
+   [
+    "Act: state it.",
+    "行动：说明它。"
+   ]
+  ],
+  "takeaway": "Name the option that is hard to undo.",
+  "takeawayZh": "说明难以撤销的选项。"
+ },
+ {
+  "id": "D6.2-q4",
+  "scenario": "S4",
+  "tag": "D6 · Trade-offs",
+  "stem": "The architect must present options for handling returns policy questions. The sponsor will have to defend the decision to the leadership team.",
+  "evidence": [
+   "audience: sponsor defending to leadership"
+  ],
+  "ask": "Which TWO elements belong in the decision package? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Options considered with the evaluation criteria used.",
+    "ok": true,
+    "why": "Decision package element."
+   },
+   {
+    "t": "Only the architect's preferred option.",
+    "ok": false,
+    "why": "No informed choice.",
+    "mis": "M6"
+   },
+   {
+    "t": "A list of technical terms with no business outcomes.",
+    "ok": false,
+    "why": "Lead with outcomes.",
+    "mis": "M1"
+   },
+   {
+    "t": "A statement that there are no risks.",
+    "ok": false,
+    "why": "Dishonest.",
+    "mis": "M1"
+   },
+   {
+    "t": "A recommendation with residual risk stated honestly.",
+    "ok": true,
+    "why": "Decision package element."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: decision package.",
+    "分类：决策包。"
+   ],
+   [
+    "Rule: options, criteria, recommendation, risk.",
+    "规则：选项、标准、建议、风险。"
+   ],
+   [
+    "Act: choose both.",
+    "行动：选两个。"
+   ]
+  ],
+  "takeaway": "The stakeholder defends it upward; give them what they need.",
+  "takeawayZh": "干系人要向上辩护，给他们所需的材料。"
+ },
+ {
+  "id": "D6.2-q5",
+  "scenario": "S9",
+  "tag": "D6 · Trade-offs",
+  "stem": "A readout says: \"Average cost per call is $0.06, so monthly is small.\" Volume is 400,000 calls with a long tail of large requests.",
+  "evidence": [
+   "average cost per call: $0.06",
+   "volume: 400,000",
+   "long tail of large requests"
+  ],
+  "ask": "What is the best correction?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Multiply the average by volume and present it.",
+    "ok": false,
+    "why": "Understates by 2 to 3 times.",
+    "mis": "M10"
+   },
+   {
+    "t": "Drop cost from the readout.",
+    "ok": false,
+    "why": "Cost is a key trade-off.",
+    "mis": "M1"
+   },
+   {
+    "t": "Convert to monthly cost using the token distribution rather than the average, and present it with a sensitivity case.",
+    "ok": true,
+    "why": "Average is the trap; use the sizing model."
+   },
+   {
+    "t": "Present per-call cost only.",
+    "ok": false,
+    "why": "Not in the sponsor's units.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: unit conversion.",
+    "分类：单位换算。"
+   ],
+   [
+    "Rule: distribution, not average.",
+    "规则：分布而非平均。"
+   ],
+   [
+    "Act: monthly with sensitivity.",
+    "行动：月成本加敏感性。"
+   ]
+  ],
+  "takeaway": "Use the sizing model in the sponsor's units.",
+  "takeawayZh": "用测算模型，换成发起方的单位。"
+ },
+ {
+  "id": "D6.3-q1",
+  "scenario": "S4",
+  "tag": "D6 · Feedback Loops and SLAs",
+  "stem": "An assistant's eval score has declined slightly each week for six weeks. Error rate, latency and uptime are flat. No alert has fired, and nobody owns the eval trend.",
+  "evidence": [
+   "eval score: declining six weeks",
+   "error rate: flat",
+   "alerts: none",
+   "owner: none"
+  ],
+  "ask": "What is missing?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A feedback loop: a trend trigger for slow drift with a named owner and a triage path, built on top of observability.",
+    "ok": true,
+    "why": "A declining eval score never trips an error-rate alert."
+   },
+   {
+    "t": "A louder error-rate alert.",
+    "ok": false,
+    "why": "Errors did not change.",
+    "mis": "M3"
+   },
+   {
+    "t": "A larger model.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "More dashboards.",
+    "ok": false,
+    "why": "Observability is not a feedback loop.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: feedback loop, step 11.",
+    "定位：反馈闭环，第 11 步。"
+   ],
+   [
+    "Rule: trigger plus owner.",
+    "规则：触发器加负责人。"
+   ],
+   [
+    "Act: add both.",
+    "行动：两个都加。"
+   ]
+  ],
+  "takeaway": "Observability is not a feedback loop.",
+  "takeawayZh": "可观测性不等于反馈闭环。"
+ },
+ {
+  "id": "D6.3-q2",
+  "scenario": "S4",
+  "tag": "D6 · Feedback Loops and SLAs",
+  "stem": "A one-off spike in errors from a known buggy client appears in the logs, then disappears after the client is patched. Nothing else changed.",
+  "evidence": [
+   "event: one-time, known cause",
+   "resolved: yes"
+  ],
+  "ask": "How should it be triaged?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Noise: nothing persistent changed and the cause is known.",
+    "ok": true,
+    "why": "Noise has no real change or a known one-time cause."
+   },
+   {
+    "t": "Architect review.",
+    "ok": false,
+    "why": "No persistent trend.",
+    "mis": "M1"
+   },
+   {
+    "t": "Stakeholder review.",
+    "ok": false,
+    "why": "No line crossed.",
+    "mis": "M1"
+   },
+   {
+    "t": "Rewrite the prompt.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: triage.",
+    "分类：分诊。"
+   ],
+   [
+    "Rule: no change means noise.",
+    "规则：没变化就是噪声。"
+   ],
+   [
+    "Act: log and move on.",
+    "行动：记录并继续。"
+   ]
+  ],
+  "takeaway": "Internal monitoring requires a real change.",
+  "takeawayZh": "内部监控需要真实的变化。"
+ },
+ {
+  "id": "D6.3-q3",
+  "scenario": "S4",
+  "tag": "D6 · Feedback Loops and SLAs",
+  "stem": "Per-interaction cost is climbing and has crossed the ceiling agreed with the sponsor at discovery.",
+  "evidence": [
+   "signal: cost over the agreed ceiling"
+  ],
+  "ask": "Which triage category fits?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Noise.",
+    "ok": false,
+    "why": "The threshold is crossed.",
+    "mis": "M1"
+   },
+   {
+    "t": "Internal monitoring only.",
+    "ok": false,
+    "why": "Not within budget.",
+    "mis": "M1"
+   },
+   {
+    "t": "Stakeholder review: the cost ceiling is a line the stakeholder owns.",
+    "ok": true,
+    "why": "Crosses a line the stakeholder owns."
+   },
+   {
+    "t": "Wait for the next quarterly audit.",
+    "ok": false,
+    "why": "Triggers are predefined, not reactive.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: stakeholder line.",
+    "分类：干系人底线。"
+   ],
+   [
+    "Rule: crossing triggers review.",
+    "规则：越线就触发复核。"
+   ],
+   [
+    "Act: escalate with a cost plan.",
+    "行动：带成本方案升级。"
+   ]
+  ],
+  "takeaway": "Cost is the most commonly broken expectation.",
+  "takeawayZh": "成本是最常被打破的预期。"
+ },
+ {
+  "id": "D6.3-q4",
+  "scenario": "S2",
+  "tag": "D6 · Feedback Loops and SLAs",
+  "stem": "A team writes an SLA for a claims assistant: \"Latency should be fast, quality should be high, and we will review problems as they arise.\"",
+  "evidence": [
+   "SLA: vague measures, no breach definition, no trigger"
+  ],
+  "ask": "Which TWO changes make it a real SLA? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Replace thresholds with the word good.",
+    "ok": false,
+    "why": "No measure.",
+    "mis": "M1"
+   },
+   {
+    "t": "Review problems only when users complain.",
+    "ok": false,
+    "why": "Reactive.",
+    "mis": "M3"
+   },
+   {
+    "t": "Use average latency as the only measure.",
+    "ok": false,
+    "why": "Design to p95.",
+    "mis": "M10"
+   },
+   {
+    "t": "Define what is measured and the breach line, tracing latency to the discovery expectation and quality to eval criteria.",
+    "ok": true,
+    "why": "Every threshold traces to a source."
+   },
+   {
+    "t": "State what each breach triggers, with predefined escalation and a calendar-triggered output audit.",
+    "ok": true,
+    "why": "Escalation is predefined."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: SLA design.",
+    "分类：SLA 设计。"
+   ],
+   [
+    "Rule: measure, breach, trigger.",
+    "规则：度量、违约、触发。"
+   ],
+   [
+    "Act: add both.",
+    "行动：补两项。"
+   ]
+  ],
+  "takeaway": "An SLA states measure, breach and trigger.",
+  "takeawayZh": "SLA 说明度量、违约和触发。"
+ },
+ {
+  "id": "D6.3-q5",
+  "scenario": "S7",
+  "tag": "D6 · Feedback Loops and SLAs",
+  "stem": "A regulated deployment has green metrics all quarter. Compliance asks why no output audit or residency confirmation was run, since all metrics were fine.",
+  "evidence": [
+   "setting: regulated",
+   "metrics: green",
+   "audit: not run"
+  ],
+  "ask": "What was missing?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Nothing; green metrics are enough.",
+    "ok": false,
+    "why": "Metrics do not prove compliance.",
+    "mis": "M3"
+   },
+   {
+    "t": "A reactive audit after a complaint.",
+    "ok": false,
+    "why": "Triggers are predefined.",
+    "mis": "M3"
+   },
+   {
+    "t": "Calendar-triggered checkpoints owned by compliance, independent of the metrics, such as periodic output audits and scheduled residency confirmation.",
+    "ok": true,
+    "why": "Regulated deployments need calendar triggers."
+   },
+   {
+    "t": "A weekly average report.",
+    "ok": false,
+    "why": "Not an audit.",
+    "mis": "M10"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: regulated checkpoint.",
+    "分类：监管检查点。"
+   ],
+   [
+    "Rule: calendar trigger.",
+    "规则：日历触发。"
+   ],
+   [
+    "Act: schedule and own.",
+    "行动：安排并指定负责人。"
+   ]
+  ],
+  "takeaway": "Escalation triggers are predefined, not reactive.",
+  "takeawayZh": "升级触发器是预先定义的，不是被动反应。"
+ },
+ {
+  "id": "D6.4-q1",
+  "scenario": "S10",
+  "tag": "D6 · Documentation",
+  "stem": "A team hands off an obligation Q&A system with a detailed architecture diagram and nothing else. A new engineer shortens retrieval to cut latency and silently breaks an in-region residency constraint that the original team had chosen deliberately.",
+  "evidence": [
+   "handoff: diagram only",
+   "result: constraint broken"
+  ],
+  "ask": "What was missing from the handoff?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A more detailed diagram.",
+    "ok": false,
+    "why": "Still no why.",
+    "mis": "M1"
+   },
+   {
+    "t": "A decision log with the rationale and rejected alternatives, including the explicit in-region routing decision and why the global endpoint was rejected.",
+    "ok": true,
+    "why": "A diagram shows what, not why."
+   },
+   {
+    "t": "A larger model.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "A verbal briefing only.",
+    "ok": false,
+    "why": "Not durable.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: documentation, step 12.",
+    "定位：文档，第 12 步。"
+   ],
+   [
+    "Rule: reasoning for the successor.",
+    "规则：为接手人写理由。"
+   ],
+   [
+    "Act: add the decision log.",
+    "行动：补决策日志。"
+   ]
+  ],
+  "takeaway": "A diagram shows what, not why.",
+  "takeawayZh": "图说明是什么，不说明为什么。"
+ },
+ {
+  "id": "D6.4-q2",
+  "scenario": "S10",
+  "tag": "D6 · Documentation",
+  "stem": "A team asks where each artifact belongs: an architecture diagram, an assumptions register, a decision log with rationale, a deployment runbook, a control register with evidence links, and a test-result summary.",
+  "evidence": [
+   "six artifacts"
+  ],
+  "ask": "Which TWO placements are correct? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "The decision log with rationale: handoff and intent, read first by a successor.",
+    "ok": true,
+    "why": "Classify by primary reader and function."
+   },
+   {
+    "t": "The control register with evidence links: compliance and evidence.",
+    "ok": true,
+    "why": "Compliance reviewers need evidence."
+   },
+   {
+    "t": "The decision log: compliance and evidence.",
+    "ok": false,
+    "why": "Course classifies by primary reader.",
+    "mis": "M1"
+   },
+   {
+    "t": "The deployment runbook: compliance and intent.",
+    "ok": false,
+    "why": "Handoff and evidence.",
+    "mis": "M1"
+   },
+   {
+    "t": "Every artifact fills every cell.",
+    "ok": false,
+    "why": "Not every quadrant needs an entry.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: placement.",
+    "分类：归位。"
+   ],
+   [
+    "Rule: reader and function.",
+    "规则：读者和功能。"
+   ],
+   [
+    "Act: pick two.",
+    "行动：选两个。"
+   ]
+  ],
+  "takeaway": "Primary reader, then intent or evidence.",
+  "takeawayZh": "先看主要读者，再看意图或证据。"
+ },
+ {
+  "id": "D6.4-q3",
+  "scenario": "S7",
+  "tag": "D6 · Documentation",
+  "stem": "A compliance reviewer asks for proof that a data-handling control is in place. The team offers an email in which the security lead says the control exists.",
+  "evidence": [
+   "offered: an email assurance"
+  ],
+  "ask": "What will the reviewer accept?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A written control register row with obligation, control, owner and evidence, such as a config screenshot or a log query result.",
+    "ok": true,
+    "why": "No verbal assertions accepted."
+   },
+   {
+    "t": "The email.",
+    "ok": false,
+    "why": "A verbal assertion in writing is not evidence.",
+    "mis": "M5"
+   },
+   {
+    "t": "A prompt that tells Claude to be careful.",
+    "ok": false,
+    "why": "Not evidence.",
+    "mis": "M2"
+   },
+   {
+    "t": "A diagram of the data flow only.",
+    "ok": false,
+    "why": "Intent, not proof.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: evidence.",
+    "分类：证据。"
+   ],
+   [
+    "Rule: written evidence.",
+    "规则：书面证据。"
+   ],
+   [
+    "Act: link it in the register.",
+    "行动：链接到登记表。"
+   ]
+  ],
+  "takeaway": "Reviewers accept evidence, not intent.",
+  "takeawayZh": "审核者接受证据，不接受意图。"
+ },
+ {
+  "id": "D6.4-q4",
+  "scenario": "S6",
+  "tag": "D6 · Documentation",
+  "stem": "A document records \"assumes at most 10,000 daily users\" with no date or owner. A returning architect cannot tell whether this came from the sponsor or from a guess.",
+  "evidence": [
+   "assumption: no date, no owner, no source"
+  ],
+  "ask": "What should the document do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Present it as a requirement.",
+    "ok": false,
+    "why": "Hides uncertainty.",
+    "mis": "M6"
+   },
+   {
+    "t": "Remove it.",
+    "ok": false,
+    "why": "Loses information.",
+    "mis": "M1"
+   },
+   {
+    "t": "Date the entry, label it clearly as an assumption, and give it an owner and a source or an open item to confirm.",
+    "ok": true,
+    "why": "Future architects need dated, labeled assumptions with owners."
+   },
+   {
+    "t": "Move it to the compliance register.",
+    "ok": false,
+    "why": "Wrong reader.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: assumption register.",
+    "分类：假设登记表。"
+   ],
+   [
+    "Rule: dated, labeled, owned.",
+    "规则：有日期、有标签、有负责人。"
+   ],
+   [
+    "Act: update the entry.",
+    "行动：更新条目。"
+   ]
+  ],
+  "takeaway": "Label assumptions and give them owners.",
+  "takeawayZh": "给假设加标签和负责人。"
+ },
+ {
+  "id": "D6.4-q5",
+  "scenario": "S6",
+  "tag": "D6 · Documentation",
+  "stem": "A design doc covers architecture and says tradeoffs were considered, but it lists no rejected alternatives and no cost of reversal. A new engineer proposes reversing a load-bearing choice.",
+  "evidence": [
+   "doc: no rejected options, no reversal cost"
+  ],
+  "ask": "What should be added?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A longer architecture description.",
+    "ok": false,
+    "why": "Still no why.",
+    "mis": "M1"
+   },
+   {
+    "t": "For each decision: the date, the rejected alternatives and why, the trade-off with reversal cost, and an owner.",
+    "ok": true,
+    "why": "Checklist fields for completeness."
+   },
+   {
+    "t": "A statement that tradeoffs were considered.",
+    "ok": false,
+    "why": "Not content.",
+    "mis": "M2"
+   },
+   {
+    "t": "More diagrams.",
+    "ok": false,
+    "why": "Shows what, not why.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: completeness.",
+    "分类：完整性。"
+   ],
+   [
+    "Rule: checklist fields.",
+    "规则：清单字段。"
+   ],
+   [
+    "Act: add them.",
+    "行动：补上。"
+   ]
+  ],
+  "takeaway": "The completeness test: could someone absent safely modify it?",
+  "takeawayZh": "完整性测试：缺席的人能否安全修改。"
+ },
+ {
+  "id": "D6.5-q1",
+  "scenario": "S3",
+  "tag": "D6 · Lifecycle and Outcomes",
+  "stem": "A team writes the outcome document for an invoice workflow using monthly call volume, average latency and error rate, which are easy to export. The CFO asks whether the project changed anything.",
+  "evidence": [
+   "metrics used: volume, latency, error rate",
+   "CFO question: did it change anything"
+  ],
+  "ask": "What should the outcome document contain instead?",
+  "select": 1,
+  "options": [
+   {
+    "t": "More technical metrics.",
+    "ok": false,
+    "why": "They prove the system ran.",
+    "mis": "M1"
+   },
+   {
+    "t": "The metric before and after in the same definition, an auditable control that makes the comparison credible, and a measurement owner.",
+    "ok": true,
+    "why": "Before and after business metrics with a control."
+   },
+   {
+    "t": "The reuse-potential field.",
+    "ok": false,
+    "why": "Partner Track, always wrong.",
+    "mis": "M1"
+   },
+   {
+    "t": "A longer narrative.",
+    "ok": false,
+    "why": "Not evidence.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: outcome doc, step 12.",
+    "定位：成果文档，第 12 步。"
+   ],
+   [
+    "Rule: before, after, control.",
+    "规则：前、后、控制。"
+   ],
+   [
+    "Act: swap the metrics.",
+    "行动：换指标。"
+   ]
+  ],
+  "takeaway": "Technical metrics prove it ran; business metrics prove it changed.",
+  "takeawayZh": "技术指标证明运行，业务指标证明改变。"
+ },
+ {
+  "id": "D6.5-q2",
+  "scenario": "S3",
+  "tag": "D6 · Lifecycle and Outcomes",
+  "stem": "A sponsor wants to document a reusable value story for other departments. Which outcome fields answer that question?",
+  "evidence": [
+   "goal: reusable value story"
+  ],
+  "ask": "Which TWO fields answer it? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Reuse potential.",
+    "ok": false,
+    "why": "Partner Track, always wrong.",
+    "mis": "M1"
+   },
+   {
+    "t": "Measurement owner only.",
+    "ok": false,
+    "why": "Answers compliance sign-off, not the value story.",
+    "mis": "M1"
+   },
+   {
+    "t": "Metric before, a baseline captured at the start.",
+    "ok": true,
+    "why": "A value story needs before and after."
+   },
+   {
+    "t": "Metric after, the same metric post-launch with the same definition.",
+    "ok": true,
+    "why": "A value story needs before and after."
+   },
+   {
+    "t": "Latency percentile.",
+    "ok": false,
+    "why": "Technical metric.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: field choice.",
+    "分类：字段选择。"
+   ],
+   [
+    "Rule: pick by the question.",
+    "规则：按问题选字段。"
+   ],
+   [
+    "Act: before and after.",
+    "行动：前和后。"
+   ]
+  ],
+  "takeaway": "Pick fields by the question asked.",
+  "takeawayZh": "按问题选字段。"
+ },
+ {
+  "id": "D6.5-q3",
+  "scenario": "S7",
+  "tag": "D6 · Lifecycle and Outcomes",
+  "stem": "A reviewer asks for compliance sign-off on the outcome of a regulated rollout. The doc has before and after metrics but no control and no owner.",
+  "evidence": [
+   "sign-off needed",
+   "control: none",
+   "owner: none"
+  ],
+  "ask": "What must be added?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A reuse-potential statement.",
+    "ok": false,
+    "why": "Out of scope.",
+    "mis": "M1"
+   },
+   {
+    "t": "A longer summary of the before metric.",
+    "ok": false,
+    "why": "Does not make it credible.",
+    "mis": "M1"
+   },
+   {
+    "t": "A latency chart.",
+    "ok": false,
+    "why": "Technical metric.",
+    "mis": "M1"
+   },
+   {
+    "t": "An auditable control, such as an authorization log, and a named measurement owner.",
+    "ok": true,
+    "why": "Compliance sign-off needs the control and the owner."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: sign-off.",
+    "分类：签字。"
+   ],
+   [
+    "Rule: control and owner.",
+    "规则：控制和负责人。"
+   ],
+   [
+    "Act: add both.",
+    "行动：补上两项。"
+   ]
+  ],
+  "takeaway": "Compliance sign-off: control plus owner.",
+  "takeawayZh": "合规签字：控制加负责人。"
+ },
+ {
+  "id": "D6.5-q4",
+  "scenario": "S3",
+  "tag": "D6 · Lifecycle and Outcomes",
+  "stem": "Two weeks after launch there is little post-launch data. A manager asks the architect to publish the outcome now to support expanding the workflow to other teams.",
+  "evidence": [
+   "post-launch data: two weeks",
+   "request: publish and expand"
+  ],
+  "ask": "What is the best response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Publish now to build momentum.",
+    "ok": false,
+    "why": "Premature conclusion.",
+    "mis": "M6"
+   },
+   {
+    "t": "Hold the conclusion: name an owner, confirm the control is logging, and schedule completion at a milestone when data is sufficient.",
+    "ok": true,
+    "why": "Phase gating: early data is often insufficient."
+   },
+   {
+    "t": "Skip the outcome doc.",
+    "ok": false,
+    "why": "Loses the record.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use technical metrics to fill the gap.",
+    "ok": false,
+    "why": "They prove it ran.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: phase gate.",
+    "分类：阶段关卡。"
+   ],
+   [
+    "Rule: gate on sufficient data.",
+    "规则：数据充足才通过。"
+   ],
+   [
+    "Act: owner and milestone.",
+    "行动：负责人与里程碑。"
+   ]
+  ],
+  "takeaway": "Name an owner and a completion date.",
+  "takeawayZh": "指定负责人和完成日期。"
+ },
+ {
+  "id": "D6.5-q5",
+  "scenario": "S7",
+  "tag": "D6 · Lifecycle and Outcomes",
+  "stem": "A team is AWS-standardized with an in-region obligation. They are asked to define an entry-point responsibility map that stops a route chosen for one job from taking on another silently.",
+  "evidence": [
+   "procurement: AWS",
+   "obligation: in-region",
+   "ask: responsibility map"
+  ],
+  "ask": "Which map is correct?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Direct API as primary for newest features.",
+    "ok": false,
+    "why": "Procurement and residency decide primary first.",
+    "mis": "M5"
+   },
+   {
+    "t": "No map; each team picks a route.",
+    "ok": false,
+    "why": "Routes can silently take on other jobs.",
+    "mis": "M5"
+   },
+   {
+    "t": "Primary: the AWS cloud-provider route with explicit region for regulated work. Secondary: the Direct API only for latency-sensitive unregulated work, written down in the map.",
+    "ok": true,
+    "why": "Governance decides primary; latency decides secondary use."
+   },
+   {
+    "t": "Cheapest route as primary.",
+    "ok": false,
+    "why": "Cost is last.",
+    "mis": "M5"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: route map.",
+    "分类：路线图。"
+   ],
+   [
+    "Rule: governance then latency.",
+    "规则：先治理，再延迟。"
+   ],
+   [
+    "Act: write the map.",
+    "行动：写出路线图。"
+   ]
+  ],
+  "takeaway": "Write the map before integration code.",
+  "takeawayZh": "在写集成代码之前写出路线图。"
+ }
+]

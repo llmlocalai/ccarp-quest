@@ -1,0 +1,2162 @@
+[
+ {
+  "id": "D3.1-q1",
+  "scenario": "S1",
+  "tag": "D3 · Capability Bloat",
+  "stem": "A team exposes a customer-support agent that can read tickets, draft replies, issue refunds, and delete user accounts. Support staff only ever need to read tickets and draft replies. Applying least-privilege principles, which change best reduces risk?",
+  "evidence": [
+   "tools: read, draft, refund, delete",
+   "role needs: read and draft only"
+  ],
+  "ask": "Which change best reduces risk?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Remove the refund and delete tools from the agent's configuration entirely.",
+    "ok": true,
+    "why": "Least privilege removes capabilities the role does not require."
+   },
+   {
+    "t": "Add logging to the refund and delete tools so misuse can be audited later.",
+    "ok": false,
+    "why": "Detective, not removal.",
+    "mis": "M3"
+   },
+   {
+    "t": "Keep all tools but add a confirmation prompt before refunds and deletions.",
+    "ok": false,
+    "why": "Compensating control, privilege remains.",
+    "mis": "M2"
+   },
+   {
+    "t": "Replace the agent with a larger model that follows instructions more reliably.",
+    "ok": false,
+    "why": "Model size is unrelated to authorization scope.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: capability bloat, step 8.",
+    "定位：能力臃肿，第 8 步。"
+   ],
+   [
+    "Rule: removal beats logging or confirmation.",
+    "规则：移除优于日志或确认。"
+   ],
+   [
+    "Act: remove the two tools.",
+    "行动：移除两个工具。"
+   ]
+  ],
+  "takeaway": "Eliminate the attack surface; do not monitor or guard it.",
+  "takeawayZh": "消除攻击面，而不是监控或看守。"
+ },
+ {
+  "id": "D3.1-q2",
+  "scenario": "S6",
+  "tag": "D3 · Capability Bloat",
+  "stem": "An orchestrator delegates to three subagents: a document reader, a summarizer, and a notifier. All three are given the same full tool set, including send-email and write-to-database tools.",
+  "evidence": [
+   "subagents: reader, summarizer, notifier",
+   "tool sets: identical and broad"
+  ],
+  "ask": "What is the best change?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep identical tools but ask each subagent to use only what it needs.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Add a trace ID across the subagents.",
+    "ok": false,
+    "why": "Detective.",
+    "mis": "M3"
+   },
+   {
+    "t": "Scope each subagent to the tools its own task requires: the reader gets read tools, the summarizer none, the notifier send-email only.",
+    "ok": true,
+    "why": "Tool scoping per subagent follows least privilege."
+   },
+   {
+    "t": "Give the orchestrator all tools instead.",
+    "ok": false,
+    "why": "It concentrates the privilege.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: over-broad subagent tools.",
+    "分类：subagent 工具过宽。"
+   ],
+   [
+    "Rule: scope tools per task.",
+    "规则：按任务限定工具。"
+   ],
+   [
+    "Act: per-subagent tool lists.",
+    "行动：每个 subagent 单独的工具清单。"
+   ]
+  ],
+  "takeaway": "Scope each subagent's tools to its own task.",
+  "takeawayZh": "每个 subagent 的工具限定在自己的任务内。"
+ },
+ {
+  "id": "D3.1-q3",
+  "scenario": "S6",
+  "tag": "D3 · Capability Bloat",
+  "stem": "An agent has 60 tool definitions loaded, and typically uses 3 to 5 per request. Cost and latency are rising and the agent sometimes selects the wrong tool.",
+  "evidence": [
+   "tools loaded: 60",
+   "tools used: 3 to 5",
+   "symptoms: cost, latency, mis-selection"
+  ],
+  "ask": "What is the best response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep a small core set loaded and discover the rest on demand.",
+    "ok": true,
+    "why": "It addresses cost, latency and mis-selection together."
+   },
+   {
+    "t": "Add instructions about which tool to prefer.",
+    "ok": false,
+    "why": "It adds tokens and leaves the confusing entries.",
+    "mis": "M2"
+   },
+   {
+    "t": "Enable caching on the tool block.",
+    "ok": false,
+    "why": "It lowers cost but does not fix mis-selection.",
+    "mis": "M1"
+   },
+   {
+    "t": "Move to a larger model.",
+    "ok": false,
+    "why": "Heavier and not a fix.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: capability bloat in context.",
+    "分类：上下文里的能力臃肿。"
+   ],
+   [
+    "Rule: reduce what is loaded.",
+    "规则：减少加载量。"
+   ],
+   [
+    "Act: core set plus discovery.",
+    "行动：核心集加按需发现。"
+   ]
+  ],
+  "takeaway": "Count the problems; fix all of them by loading less.",
+  "takeawayZh": "数问题个数，用少加载来全部解决。"
+ },
+ {
+  "id": "D3.1-q4",
+  "scenario": "S10",
+  "tag": "D3 · Capability Bloat",
+  "stem": "The obligation Q&A tool layer includes: getObligationsByTAS, a generic run-SQL tool with write access, and an export-to-email tool. The questions are read-only lookups, comparisons and roll-ups.",
+  "evidence": [
+   "questions: read-only",
+   "extra tools: run-SQL with write, export-to-email"
+  ],
+  "ask": "Which TWO changes best apply least privilege? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Keep the SQL tool and log every query.",
+    "ok": false,
+    "why": "Detective.",
+    "mis": "M3"
+   },
+   {
+    "t": "Remove the generic run-SQL tool with write access and use scoped read-only query tools.",
+    "ok": true,
+    "why": "The role needs read-only lookups."
+   },
+   {
+    "t": "Remove the export-to-email tool unless a requirement names it.",
+    "ok": true,
+    "why": "It is capability the role does not require."
+   },
+   {
+    "t": "Keep both tools and instruct the model not to write.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Add a larger model to better follow the read-only instruction.",
+    "ok": false,
+    "why": "Unrelated to scope.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: over-privileged tool layer.",
+    "分类：工具层权限过大。"
+   ],
+   [
+    "Rule: remove capability the role does not need.",
+    "规则：移除角色不需要的能力。"
+   ],
+   [
+    "Act: remove both.",
+    "行动：两个都移除。"
+   ]
+  ],
+  "takeaway": "Read-only questions need read-only tools.",
+  "takeawayZh": "只读问题只需要只读工具。"
+ },
+ {
+  "id": "D3.1-q5",
+  "scenario": "S1",
+  "tag": "D3 · Capability Bloat",
+  "stem": "A review finds that the delete-account tool was added because it might be useful later. A teammate says it is harmless because it requires a confirmation click.",
+  "evidence": [
+   "reason for tool: might be useful later",
+   "protection: confirmation click"
+  ],
+  "ask": "What is the strongest response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep it, since a confirmation click is a sufficient control.",
+    "ok": false,
+    "why": "Compensating control only.",
+    "mis": "M2"
+   },
+   {
+    "t": "Keep it and add logging.",
+    "ok": false,
+    "why": "Detective only.",
+    "mis": "M3"
+   },
+   {
+    "t": "Remove it. A tool that is merely convenient expands attack surface and future misuse, and confirmation does not remove the privilege.",
+    "ok": true,
+    "why": "Required versus merely convenient."
+   },
+   {
+    "t": "Keep it and add a rate limit.",
+    "ok": false,
+    "why": "It does not remove the privilege.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: convenience tool.",
+    "分类：只是方便的工具。"
+   ],
+   [
+    "Rule: required, not convenient.",
+    "规则：必需而非方便。"
+   ],
+   [
+    "Act: remove and record why.",
+    "行动：移除并记录原因。"
+   ]
+  ],
+  "takeaway": "Convenient is not required. Remove it and record why.",
+  "takeawayZh": "方便不等于必需。移除并记录原因。"
+ },
+ {
+  "id": "D3.2-q1",
+  "scenario": "S4",
+  "tag": "D3 · Authentication and Authorization",
+  "stem": "A multi-tenant support assistant reads each user's role from the message text, for example \"As a billing admin, show all invoices.\" All tenants share one API key.",
+  "evidence": [
+   "role source: message text",
+   "API key: shared by all tenants"
+  ],
+  "ask": "Which change closes the most serious gap?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Verify identity server-side, inject role and tenant scope from the session, and enforce data scope in the tool layer.",
+    "ok": true,
+    "why": "It removes the spoofable trust boundary."
+   },
+   {
+    "t": "Add a system prompt rule telling Claude to ignore roles claimed in messages.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Log every request that contains the word \"admin.\"",
+    "ok": false,
+    "why": "Detective.",
+    "mis": "M3"
+   },
+   {
+    "t": "Switch to a larger model that is better at detecting social engineering.",
+    "ok": false,
+    "why": "Heavier and not a control.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: integration layers, step 8.",
+    "定位：集成层，第 8 步。"
+   ],
+   [
+    "Rule: the data-exposing gap comes first.",
+    "规则：先处理暴露数据的缺口。"
+   ],
+   [
+    "Act: server-side identity and tool-layer scope.",
+    "行动：服务端身份和工具层范围。"
+   ]
+  ],
+  "takeaway": "Pick the defect that exposes data; name the other as a follow-up.",
+  "takeawayZh": "选暴露数据的缺陷，另一个作为后续项。"
+ },
+ {
+  "id": "D3.2-q2",
+  "scenario": "S4",
+  "tag": "D3 · Authentication and Authorization",
+  "stem": "A retrieval tool returns the top ten matching documents across all tenants, then a post-processing step removes documents the user is not entitled to before showing the answer.",
+  "evidence": [
+   "order: retrieve across all tenants, then filter",
+   "concern: data exposure"
+  ],
+  "ask": "What is the design flaw?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The top ten is too small.",
+    "ok": false,
+    "why": "Irrelevant.",
+    "mis": "M1"
+   },
+   {
+    "t": "The filter should run in the system prompt.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "The model should be asked to forget the documents.",
+    "ok": false,
+    "why": "Context is not a governance boundary.",
+    "mis": "M2"
+   },
+   {
+    "t": "Scope should be enforced before retrieval from the server session, so other tenants' documents never enter the context.",
+    "ok": true,
+    "why": "Filter before retrieval."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: authorization order.",
+    "分类：授权顺序。"
+   ],
+   [
+    "Rule: filter before retrieval.",
+    "规则：检索前过滤。"
+   ],
+   [
+    "Act: scope the query.",
+    "行动：给查询加范围。"
+   ]
+  ],
+  "takeaway": "Context is not a governance boundary. Filter before retrieval.",
+  "takeawayZh": "上下文不是治理边界。检索前过滤。"
+ },
+ {
+  "id": "D3.2-q3",
+  "scenario": "S4",
+  "tag": "D3 · Authentication and Authorization",
+  "stem": "The request logs of a support assistant contain customer names, emails and account numbers in plaintext because the full ticket is sent to Claude. A security review flags it.",
+  "evidence": [
+   "logs: plaintext PII",
+   "cause: full ticket sent"
+  ],
+  "ask": "What is the best fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Minimize fields, use reference IDs and redact before the call, so PII never enters the request or the logs.",
+    "ok": true,
+    "why": "Redact before the call."
+   },
+   {
+    "t": "Redact the logs nightly.",
+    "ok": false,
+    "why": "The most expensive and latest fix.",
+    "mis": "M3"
+   },
+   {
+    "t": "Tell Claude not to repeat PII.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Restrict log access and keep sending full tickets.",
+    "ok": false,
+    "why": "It leaves the exposure in place.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: PII in request logs.",
+    "分类：请求日志里的 PII。"
+   ],
+   [
+    "Rule: minimize and redact before the call.",
+    "规则：调用前最小化并脱敏。"
+   ],
+   [
+    "Act: reference IDs.",
+    "行动：用引用 ID。"
+   ]
+  ],
+  "takeaway": "Redact before the call; redacting logs later is the most expensive fix.",
+  "takeawayZh": "调用前脱敏，事后改日志代价最大。"
+ },
+ {
+  "id": "D3.2-q4",
+  "scenario": "S4",
+  "tag": "D3 · Authentication and Authorization",
+  "stem": "Three tenants of different sizes share one API key. A burst from one tenant exhausts the rate limit and others see errors. Finance cannot attribute spend per tenant.",
+  "evidence": [
+   "key: one shared",
+   "symptoms: noisy neighbor, no attribution"
+  ],
+  "ask": "What is the best structural fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Ask the large tenant to slow down.",
+    "ok": false,
+    "why": "Not a control.",
+    "mis": "M2"
+   },
+   {
+    "t": "Add a longer retry delay for everyone.",
+    "ok": false,
+    "why": "It hides the isolation problem.",
+    "mis": "M3"
+   },
+   {
+    "t": "Use a bigger model.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use one API key per tenant for rate-limit attribution and isolation.",
+    "ok": true,
+    "why": "Per-tenant keys isolate limits and spend."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: multi-tenant isolation.",
+    "分类：多租户隔离。"
+   ],
+   [
+    "Rule: key per tenant.",
+    "规则：每租户一个 key。"
+   ],
+   [
+    "Act: issue keys.",
+    "行动：分配 key。"
+   ]
+  ],
+  "takeaway": "One API key per tenant isolates limits and attributes spend.",
+  "takeawayZh": "每租户一个 key，隔离限流并归属成本。"
+ },
+ {
+  "id": "D3.2-q5",
+  "scenario": "S7",
+  "tag": "D3 · Authentication and Authorization",
+  "stem": "An internal assistant identifies users by a header the client sets to the user's email. Any internal developer can set the header to another employee's email.",
+  "evidence": [
+   "identity source: client-set header",
+   "consequence: impersonation"
+  ],
+  "ask": "Which TWO changes are best? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Tell the model to confirm the user's identity by asking.",
+    "ok": false,
+    "why": "It can be spoofed in the conversation.",
+    "mis": "M2"
+   },
+   {
+    "t": "Log the header values for later review.",
+    "ok": false,
+    "why": "Detective.",
+    "mis": "M3"
+   },
+   {
+    "t": "Verify identity on the server with SSO and derive the user from the verified session.",
+    "ok": true,
+    "why": "Identity must be verified server-side."
+   },
+   {
+    "t": "Enforce data access at the tool layer using the verified identity.",
+    "ok": true,
+    "why": "Authorization follows the existing access model."
+   },
+   {
+    "t": "Switch to a larger model.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: unverified identity.",
+    "分类：身份未验证。"
+   ],
+   [
+    "Rule: verify server-side and enforce in the tool.",
+    "规则：服务端验证，工具层强制。"
+   ],
+   [
+    "Act: SSO plus tool-layer authz.",
+    "行动：SSO 加工具层授权。"
+   ]
+  ],
+  "takeaway": "Identity from the client is a claim, not a fact.",
+  "takeawayZh": "来自客户端的身份只是声明，不是事实。"
+ },
+ {
+  "id": "D3.3-q1",
+  "scenario": "S8",
+  "tag": "D3 · Accuracy-Latency Trade-offs",
+  "stem": "A classification service reports mean latency of 4.8 seconds against a 5 second SLA. Logs show 90 requests at 2 seconds and 10 requests at 30 seconds.",
+  "evidence": [
+   "mean: 4.8 s",
+   "p95: 30 s",
+   "SLA: 5 s"
+  ],
+  "ask": "What is the correct conclusion?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The SLA is met because the mean is below 5 seconds.",
+    "ok": false,
+    "why": "Average is the trap.",
+    "mis": "M10"
+   },
+   {
+    "t": "The SLA is met because 90% of requests are fast.",
+    "ok": false,
+    "why": "One in ten users sees 30 seconds.",
+    "mis": "M10"
+   },
+   {
+    "t": "The SLA is not met: design and report to p95, and fix the slow tail.",
+    "ok": true,
+    "why": "The average hides a slow tail."
+   },
+   {
+    "t": "More data is needed before concluding.",
+    "ok": false,
+    "why": "The data already shows p95 fails.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: accuracy-latency, step 8.",
+    "定位：准确率与延迟，第 8 步。"
+   ],
+   [
+    "Rule: design to p95.",
+    "规则：按 p95 设计。"
+   ],
+   [
+    "Act: reject the mean.",
+    "行动：不用平均值。"
+   ]
+  ],
+  "takeaway": "\"Average\" in a latency stem is almost always the trap.",
+  "takeawayZh": "延迟题干里的\"平均\"几乎总是陷阱。"
+ },
+ {
+  "id": "D3.3-q2",
+  "scenario": "S6",
+  "tag": "D3 · Accuracy-Latency Trade-offs",
+  "stem": "A wrapper around the Claude client catches 429 and 5xx errors, retries three times with exponential backoff and jitter, and, if all fail, silently switches to a cheaper model. The team learns later that some answers came from the cheaper model with no record.",
+  "evidence": [
+   "wrapper retries and falls back inside",
+   "fallback: silent model swap"
+  ],
+  "ask": "What is the design problem?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The fallback is a business decision and belongs at the orchestration layer where it is explicit and logged, not buried in the wrapper.",
+    "ok": true,
+    "why": "Fallback chains sit at orchestration."
+   },
+   {
+    "t": "Retry belongs in the orchestration layer, not the wrapper.",
+    "ok": false,
+    "why": "Retry belongs against the API call.",
+    "mis": "M1"
+   },
+   {
+    "t": "The backoff should be removed.",
+    "ok": false,
+    "why": "Backoff with jitter is correct.",
+    "mis": "M1"
+   },
+   {
+    "t": "The wrapper should retry forever.",
+    "ok": false,
+    "why": "Retries must be bounded.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: control placement.",
+    "分类：控制手段的位置。"
+   ],
+   [
+    "Rule: retry at call, fallback at orchestration.",
+    "规则：重试在调用处，回退在编排层。"
+   ],
+   [
+    "Act: move the fallback.",
+    "行动：把回退移出。"
+   ]
+  ],
+  "takeaway": "Retry at the call, breaker at the boundary, fallback at orchestration.",
+  "takeawayZh": "重试在调用处，断路器在边界，回退在编排层。"
+ },
+ {
+  "id": "D3.3-q3",
+  "scenario": "S1",
+  "tag": "D3 · Accuracy-Latency Trade-offs",
+  "stem": "A dependency used by a tool starts returning errors at a rising rate. Every request still tries it, waits for the timeout and then fails, slowing the whole agent.",
+  "evidence": [
+   "dependency: error rate rising",
+   "behavior: each request waits for timeout"
+  ],
+  "ask": "Which control fits best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A longer per-call timeout.",
+    "ok": false,
+    "why": "It makes the slowdown worse.",
+    "mis": "M1"
+   },
+   {
+    "t": "A larger model to work around the failing tool.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "A circuit breaker around that dependency's service boundary so requests fail fast once the error rate is high.",
+    "ok": true,
+    "why": "It must see the failure rate across requests."
+   },
+   {
+    "t": "Retry each request ten times.",
+    "ok": false,
+    "why": "It multiplies load on a failing dependency.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: failing dependency.",
+    "分类：依赖项失败。"
+   ],
+   [
+    "Rule: breaker at the boundary.",
+    "规则：断路器放边界。"
+   ],
+   [
+    "Act: add the breaker.",
+    "行动：加断路器。"
+   ]
+  ],
+  "takeaway": "A circuit breaker sees the failure rate across all requests.",
+  "takeawayZh": "断路器能看到所有请求的失败率。"
+ },
+ {
+  "id": "D3.3-q4",
+  "scenario": "S4",
+  "tag": "D3 · Accuracy-Latency Trade-offs",
+  "stem": "A prompt prefix that is cached includes a block with the current order status for the customer. After the customer's order ships, the assistant keeps quoting the old status for several minutes.",
+  "evidence": [
+   "cached prefix: includes live order status",
+   "symptom: stale status quoted"
+  ],
+  "ask": "What is the cause and fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The cache is too small.",
+    "ok": false,
+    "why": "Not a size issue.",
+    "mis": "M1"
+   },
+   {
+    "t": "Disable caching for all requests.",
+    "ok": false,
+    "why": "Heavier than needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Add an instruction to double check the status.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Live state in a cached prefix goes stale; move live data out of the cached prefix and fetch it per request with a tool.",
+    "ok": true,
+    "why": "Caching risk: live state goes stale."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: cache staleness.",
+    "分类：缓存过期。"
+   ],
+   [
+    "Rule: live state is a tool call.",
+    "规则：实时状态走工具调用。"
+   ],
+   [
+    "Act: move it out of the prefix.",
+    "行动：移出前缀。"
+   ]
+  ],
+  "takeaway": "Cache stable content; fetch live state per request.",
+  "takeawayZh": "缓存稳定内容，实时状态按请求获取。"
+ },
+ {
+  "id": "D3.3-q5",
+  "scenario": "S8",
+  "tag": "D3 · Accuracy-Latency Trade-offs",
+  "stem": "A product owner wants the best accuracy and the lowest latency and cost. The architect must propose a configuration and justify it.",
+  "evidence": [
+   "asks: best accuracy, lowest latency, lowest cost"
+  ],
+  "ask": "Which TWO practices make a configuration defensible? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Choose the largest model and the longest context to avoid trade-offs.",
+    "ok": false,
+    "why": "Heavier than needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Choose the cheapest option and add a disclaimer.",
+    "ok": false,
+    "why": "A disclaimer is not a measurement.",
+    "mis": "M2"
+   },
+   {
+    "t": "Measure each option on the eval set and at p95, then choose the lightest that clears both bars.",
+    "ok": true,
+    "why": "Justify with measurement."
+   },
+   {
+    "t": "State explicitly what the choice gives up, such as accuracy on a hard segment or added cost.",
+    "ok": true,
+    "why": "Name the trade-off."
+   },
+   {
+    "t": "Defer all decisions to after launch.",
+    "ok": false,
+    "why": "The sponsor needs the model before the build.",
+    "mis": "M6"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: justification.",
+    "分类：论证。"
+   ],
+   [
+    "Rule: measure and state the give-up.",
+    "规则：测量并说明放弃什么。"
+   ],
+   [
+    "Act: pick both.",
+    "行动：选两个。"
+   ]
+  ],
+  "takeaway": "Every configuration decision needs a measurement and a stated trade-off.",
+  "takeawayZh": "每个配置决定都要有测量和明确的取舍。"
+ },
+ {
+  "id": "D3.4-q1",
+  "scenario": "S4",
+  "tag": "D3 · Observability",
+  "stem": "For a quarter, the dashboards show a flat error rate, normal latency and full uptime for an order-support assistant. Meanwhile, answer quality has been falling because the corpus grew faster than the index. The runbook has no entry for quality declining with no code change.",
+  "evidence": [
+   "dashboards: green all quarter",
+   "quality: declining",
+   "no code change"
+  ],
+  "ask": "What should the team do first?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Raise the model tier.",
+    "ok": false,
+    "why": "The cause is not known.",
+    "mis": "M4"
+   },
+   {
+    "t": "Check model, prompt and retrieval drift, and add sampled quality scoring split by segment to monitoring.",
+    "ok": true,
+    "why": "Quiet failure needs direct quality monitoring."
+   },
+   {
+    "t": "Disable the cache.",
+    "ok": false,
+    "why": "Unrelated to the cause.",
+    "mis": "M4"
+   },
+   {
+    "t": "Roll back the last deployment.",
+    "ok": false,
+    "why": "No code changed.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: observability, step 9.",
+    "定位：可观测性，第 9 步。"
+   ],
+   [
+    "Rule: monitor quality directly.",
+    "规则：直接监控质量。"
+   ],
+   [
+    "Act: check drift and sample.",
+    "行动：查漂移并抽样。"
+   ]
+  ],
+  "takeaway": "Read the givens as eliminations: no code change rules out rollback.",
+  "takeawayZh": "把已知条件当排除项：没改代码就排除回滚。"
+ },
+ {
+  "id": "D3.4-q2",
+  "scenario": "S4",
+  "tag": "D3 · Observability",
+  "stem": "The team is asked what must be reconstructable after an incident. They propose logging only the final answer text.",
+  "evidence": [
+   "proposal: log answer text only"
+  ],
+  "ask": "What should be logged on every call?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Request, response, context and outcome: model version, tokens, prompt ID, latency, stop reason, role, session, cache hit and downstream acceptance.",
+    "ok": true,
+    "why": "The four things every call needs."
+   },
+   {
+    "t": "The final answer text and a timestamp.",
+    "ok": false,
+    "why": "It cannot reconstruct the path.",
+    "mis": "M3"
+   },
+   {
+    "t": "Only error responses.",
+    "ok": false,
+    "why": "Failures are quiet.",
+    "mis": "M3"
+   },
+   {
+    "t": "Only a weekly sample of calls.",
+    "ok": false,
+    "why": "It leaves unlogged paths.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: log scope.",
+    "分类：日志范围。"
+   ],
+   [
+    "Rule: four things per call.",
+    "规则：每次调用四类信息。"
+   ],
+   [
+    "Act: log all four.",
+    "行动：全部记录。"
+   ]
+  ],
+  "takeaway": "An unlogged path is invisible.",
+  "takeawayZh": "未记录的路径是不可见的。"
+ },
+ {
+  "id": "D3.4-q3",
+  "scenario": "S8",
+  "tag": "D3 · Observability",
+  "stem": "Monthly Claude spend doubled while request volume stayed flat. No code was deployed during the period.",
+  "evidence": [
+   "spend: doubled",
+   "volume: flat",
+   "deployments: none"
+  ],
+  "ask": "What should the team check first?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Per-request model tier and cache hit rate, compared against the budget model.",
+    "ok": true,
+    "why": "No deploy and flat volume point to per-request cost."
+   },
+   {
+    "t": "Roll back the most recent deployment.",
+    "ok": false,
+    "why": "Nothing was deployed.",
+    "mis": "M1"
+   },
+   {
+    "t": "Disable prompt caching to simplify billing.",
+    "ok": false,
+    "why": "It would raise cost.",
+    "mis": "M4"
+   },
+   {
+    "t": "Raise the account's rate limit.",
+    "ok": false,
+    "why": "Unrelated to cost per request.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: operational diagnosis, step 12.",
+    "定位：运维诊断，第 12 步。"
+   ],
+   [
+    "Rule: read the givens as eliminations.",
+    "规则：把已知条件当排除项。"
+   ],
+   [
+    "Act: check tier and cache hits.",
+    "行动：检查档位和缓存命中。"
+   ]
+  ],
+  "takeaway": "\"No deploy\" kills rollback; \"flat volume\" points to per-request cost.",
+  "takeawayZh": "\"没部署\"排除回滚；\"流量不变\"指向每请求成本。"
+ },
+ {
+  "id": "D3.4-q4",
+  "scenario": "S8",
+  "tag": "D3 · Observability",
+  "stem": "An alert policy is proposed. One rule fires when cost per request exceeds 150% of the 7-day average, another when p95 latency exceeds the SLA. Output quality has no alert.",
+  "evidence": [
+   "alerts: cost and p95",
+   "missing: output quality"
+  ],
+  "ask": "What is missing from the design?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A third cost alert at 200%.",
+    "ok": false,
+    "why": "It does not cover quality.",
+    "mis": "M1"
+   },
+   {
+    "t": "Output-drift monitoring through periodic distribution comparisons and sampled quality scoring by segment.",
+    "ok": true,
+    "why": "Drift and quality are quiet failures."
+   },
+   {
+    "t": "Alerts on uptime only.",
+    "ok": false,
+    "why": "Uptime can stay green.",
+    "mis": "M3"
+   },
+   {
+    "t": "A bigger dashboard.",
+    "ok": false,
+    "why": "Not a monitoring strategy.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: alert coverage.",
+    "分类：告警覆盖。"
+   ],
+   [
+    "Rule: monitor quality directly.",
+    "规则：直接监控质量。"
+   ],
+   [
+    "Act: sample and compare.",
+    "行动：抽样并对比。"
+   ]
+  ],
+  "takeaway": "Cost and latency alerts do not see quality drift.",
+  "takeawayZh": "成本和延迟告警看不到质量漂移。"
+ },
+ {
+  "id": "D3.4-q5",
+  "scenario": "S10",
+  "tag": "D3 · Observability",
+  "stem": "The obligation Q&A agent gives a different answer to the same question this week than last week. The model version has not changed, but the nightly extract was refreshed with new fiscal year data.",
+  "evidence": [
+   "same input, different answer",
+   "model version: unchanged",
+   "data: refreshed"
+  ],
+  "ask": "Which attribution fits best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Model drift: the same input produces different behavior.",
+    "ok": false,
+    "why": "The model version did not change and the input did.",
+    "mis": "M1"
+   },
+   {
+    "t": "Model update effect: a new version shipped.",
+    "ok": false,
+    "why": "No new version.",
+    "mis": "M1"
+   },
+   {
+    "t": "Data drift: the input data changed, so check the refreshed extract and the retrieval and tool results first.",
+    "ok": true,
+    "why": "Model unchanged, data changed."
+   },
+   {
+    "t": "Hallucination in all cases.",
+    "ok": false,
+    "why": "No evidence yet.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: change attribution.",
+    "分类：变化归因。"
+   ],
+   [
+    "Rule: model drift, data drift, model update.",
+    "规则：模型漂移、数据漂移、模型更新。"
+   ],
+   [
+    "Act: inspect the data refresh.",
+    "行动：检查数据刷新。"
+   ]
+  ],
+  "takeaway": "Attribute change to the variable that changed.",
+  "takeawayZh": "把变化归因到真正变了的变量。"
+ },
+ {
+  "id": "D3.5-q1",
+  "scenario": "S9",
+  "tag": "D3 · RAG Chunking and Indexing",
+  "stem": "A policy library is organized in numbered sections and subsections, and answers must cite the correct section. Today the corpus is split into fixed 500-token chunks with no metadata. The assistant sometimes cites the wrong section.",
+  "evidence": [
+   "structure: numbered sections",
+   "chunking: fixed 500 tokens",
+   "symptom: wrong section cited"
+  ],
+  "ask": "Which change best fits?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Hierarchical chunking that keeps the section path on each chunk.",
+    "ok": true,
+    "why": "Section context carries meaning in numbered documents."
+   },
+   {
+    "t": "Smaller fixed chunks with more overlap.",
+    "ok": false,
+    "why": "It does not carry section context.",
+    "mis": "M1"
+   },
+   {
+    "t": "A larger embedding model.",
+    "ok": false,
+    "why": "The structure is lost at chunking.",
+    "mis": "M4"
+   },
+   {
+    "t": "A prompt line telling the model to cite carefully.",
+    "ok": false,
+    "why": "Instruction instead of structure.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: RAG design, step 4.",
+    "定位：RAG 设计，第 4 步。"
+   ],
+   [
+    "Rule: chunking follows corpus structure.",
+    "规则：分块跟随语料结构。"
+   ],
+   [
+    "Act: hierarchical with a path.",
+    "行动：带路径的层级分块。"
+   ]
+  ],
+  "takeaway": "Chunking looks at the corpus structure.",
+  "takeawayZh": "分块看语料结构。"
+ },
+ {
+  "id": "D3.5-q2",
+  "scenario": "S10",
+  "tag": "D3 · RAG Chunking and Indexing",
+  "stem": "Users ask the knowledge assistant both \"find the section on TAS 097-0100\" and \"how do we usually handle year-end adjustments?\" The current index is dense-only.",
+  "evidence": [
+   "query 1: exact code",
+   "query 2: concept",
+   "index: dense-only"
+  ],
+  "ask": "Which indexing design fits, and how are results combined?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep dense-only and add more examples to the prompt.",
+    "ok": false,
+    "why": "Dense misses exact tokens.",
+    "mis": "M2"
+   },
+   {
+    "t": "Sparse-only to catch exact codes.",
+    "ok": false,
+    "why": "It misses paraphrase.",
+    "mis": "M1"
+   },
+   {
+    "t": "Two separate chatbots, one per query type.",
+    "ok": false,
+    "why": "Heavier than needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Hybrid dense and sparse indexing, with results merged by reciprocal rank fusion.",
+    "ok": true,
+    "why": "Mixed query patterns call for hybrid plus RRF."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: mixed query patterns.",
+    "分类：混合查询。"
+   ],
+   [
+    "Rule: hybrid with RRF.",
+    "规则：混合索引加 RRF。"
+   ],
+   [
+    "Act: add sparse and fuse.",
+    "行动：加稀疏索引并融合。"
+   ]
+  ],
+  "takeaway": "Hybrid with RRF is the lowest-tuning default for mixed queries.",
+  "takeawayZh": "混合查询用混合加 RRF，调参最少。"
+ },
+ {
+  "id": "D3.5-q3",
+  "scenario": "S4",
+  "tag": "D3 · RAG Chunking and Indexing",
+  "stem": "After a scheduled document refresh, a RAG system suddenly returns confident but incorrect answers. Latency and model version are unchanged.",
+  "evidence": [
+   "trigger: document refresh",
+   "latency: unchanged",
+   "model version: unchanged"
+  ],
+  "ask": "What is the most likely first place to investigate?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The model weights have silently changed.",
+    "ok": false,
+    "why": "The model version is unchanged.",
+    "mis": "M1"
+   },
+   {
+    "t": "The temperature setting is too low.",
+    "ok": false,
+    "why": "Not triggered by a refresh.",
+    "mis": "M1"
+   },
+   {
+    "t": "The context window has shrunk.",
+    "ok": false,
+    "why": "Not triggered by a refresh.",
+    "mis": "M1"
+   },
+   {
+    "t": "The retrieval and indexing step returning irrelevant or stale chunks.",
+    "ok": true,
+    "why": "The refresh changed what retrieval returns."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: diagnosis, step 9.",
+    "定位：诊断，第 9 步。"
+   ],
+   [
+    "Rule: diagnose by elimination.",
+    "规则：用排除法诊断。"
+   ],
+   [
+    "Act: check retrieval first.",
+    "行动：先查检索。"
+   ]
+  ],
+  "takeaway": "List what changed and what did not. The fix follows what changed.",
+  "takeawayZh": "列出变了什么没变什么，修复跟着变了的变量走。"
+ },
+ {
+  "id": "D3.5-q4",
+  "scenario": "S9",
+  "tag": "D3 · RAG Chunking and Indexing",
+  "stem": "A team must choose between small chunks with hybrid indexing and large chunks with dense-only indexing. A manager asks which is better.",
+  "evidence": [
+   "option A: small chunks, hybrid",
+   "option B: large chunks, dense-only"
+  ],
+  "ask": "Which TWO statements form a complete answer? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "A improves retrieval quality but raises latency and maintenance cost.",
+    "ok": true,
+    "why": "States the trade-off."
+   },
+   {
+    "t": "B is cheaper and faster but misses exact codes.",
+    "ok": true,
+    "why": "States the other side."
+   },
+   {
+    "t": "A is always better because quality matters most.",
+    "ok": false,
+    "why": "Skips the trade-off.",
+    "mis": "M1"
+   },
+   {
+    "t": "B is always better because it is simpler.",
+    "ok": false,
+    "why": "Skips the trade-off.",
+    "mis": "M4"
+   },
+   {
+    "t": "The choice does not affect latency.",
+    "ok": false,
+    "why": "It does.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: trade-off statement.",
+    "分类：取舍陈述。"
+   ],
+   [
+    "Rule: quality versus latency versus maintenance.",
+    "规则：质量、延迟、维护。"
+   ],
+   [
+    "Act: state both sides.",
+    "行动：说明两边。"
+   ]
+  ],
+  "takeaway": "An answer that skips the trade-off is incomplete.",
+  "takeawayZh": "跳过取舍的答案是不完整的。"
+ },
+ {
+  "id": "D3.5-q5",
+  "scenario": "S10",
+  "tag": "D3 · RAG Chunking and Indexing",
+  "stem": "A RAG pipeline passed its launch test. Six months later, the document collection has tripled and users report more wrong answers. Nobody has measured retrieval since launch.",
+  "evidence": [
+   "launch test: passed",
+   "corpus: tripled",
+   "retrieval measured since: never"
+  ],
+  "ask": "What should the team do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Switch to a larger model.",
+    "ok": false,
+    "why": "Not shown to be the cause.",
+    "mis": "M4"
+   },
+   {
+    "t": "Add a disclaimer to answers.",
+    "ok": false,
+    "why": "It does not fix quality.",
+    "mis": "M2"
+   },
+   {
+    "t": "Assume the launch test still holds.",
+    "ok": false,
+    "why": "It is stale.",
+    "mis": "M3"
+   },
+   {
+    "t": "Build a labeled retrieval set, measure precision and recall now, and track them as a system metric.",
+    "ok": true,
+    "why": "Pipelines correct at launch degrade as documents grow."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: retrieval drift.",
+    "分类：检索漂移。"
+   ],
+   [
+    "Rule: measure retrieval continuously.",
+    "规则：持续测量检索。"
+   ],
+   [
+    "Act: labeled set.",
+    "行动：标注集。"
+   ]
+  ],
+  "takeaway": "Track retrieval quality as a system metric.",
+  "takeawayZh": "把检索质量当作系统指标来追踪。"
+ },
+ {
+  "id": "D3.6-q1",
+  "scenario": "S4",
+  "tag": "D3 · Retrieval Strategy",
+  "stem": "A retail support assistant answers \"Where is my order?\" by retrieving from a vector index of order records that is refreshed every six hours. Customers report wrong delivery dates.",
+  "evidence": [
+   "index refresh: 6 hours",
+   "symptom: wrong dates"
+  ],
+  "ask": "What is the most effective fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Refresh the index every 15 minutes.",
+    "ok": false,
+    "why": "It narrows the gap but keeps the wrong architecture.",
+    "mis": "M9"
+   },
+   {
+    "t": "Switch to a stronger embedding model.",
+    "ok": false,
+    "why": "Embeddings do not make data current.",
+    "mis": "M9"
+   },
+   {
+    "t": "Replace retrieval for order status with a tool call to the order-management API, and keep retrieval for policy documents.",
+    "ok": true,
+    "why": "Live state belongs to the system of record."
+   },
+   {
+    "t": "Add a similarity threshold below which the assistant declines.",
+    "ok": false,
+    "why": "It hides the symptom.",
+    "mis": "M9"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: retrieval, step 4.",
+    "定位：检索，第 4 步。"
+   ],
+   [
+    "Rule: live state is a tool call.",
+    "规则：实时状态用工具。"
+   ],
+   [
+    "Act: route to the API.",
+    "行动：路由到 API。"
+   ]
+  ],
+  "takeaway": "Status, inventory, balance or queue plus retrieval: fix the architecture, not the index.",
+  "takeawayZh": "状态、库存、余额、队列加检索：修架构，不是索引。"
+ },
+ {
+  "id": "D3.6-q2",
+  "scenario": "S4",
+  "tag": "D3 · Retrieval Strategy",
+  "stem": "A customer asks, \"Can I still return the jacket I ordered last week?\" The router sends it to retrieval and the assistant quotes the generic 30-day policy but does not check the actual order date.",
+  "evidence": [
+   "question needs: order date and return policy",
+   "router: one label"
+  ],
+  "ask": "What is the best fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Send everything to retrieval and refresh it more often.",
+    "ok": false,
+    "why": "Live data stays out of reach.",
+    "mis": "M9"
+   },
+   {
+    "t": "Use multi-label routing so the query goes to both the order API and policy retrieval.",
+    "ok": true,
+    "why": "A query needing both gets both labels."
+   },
+   {
+    "t": "Send everything to the order API.",
+    "ok": false,
+    "why": "The policy is stable knowledge in documents.",
+    "mis": "M1"
+   },
+   {
+    "t": "Tell the assistant to ask the customer for the date.",
+    "ok": false,
+    "why": "Instruction that avoids the system of record.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: half-answered query.",
+    "分类：只答了一半。"
+   ],
+   [
+    "Rule: multi-label routing.",
+    "规则：多标签路由。"
+   ],
+   [
+    "Act: two labels.",
+    "行动：两个标签。"
+   ]
+  ],
+  "takeaway": "A query needing both live and static data gets both labels.",
+  "takeawayZh": "同时需要实时和静态数据的问题要两个标签。"
+ },
+ {
+  "id": "D3.6-q3",
+  "scenario": "S4",
+  "tag": "D3 · Retrieval Strategy",
+  "stem": "The router is unsure whether a question is about live or static content. The team asks what the safe default is.",
+  "evidence": [
+   "router confidence: low"
+  ],
+  "ask": "Which default and practice is best? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Default to retrieval since it is cheaper.",
+    "ok": false,
+    "why": "Stale answers are worse.",
+    "mis": "M4"
+   },
+   {
+    "t": "Let the model pick silently with no record.",
+    "ok": false,
+    "why": "Unauditable.",
+    "mis": "M3"
+   },
+   {
+    "t": "Skip routing evaluation since the answer eval covers it.",
+    "ok": false,
+    "why": "A healthy score can hide a failing component.",
+    "mis": "M11"
+   },
+   {
+    "t": "Default to the database or system of record and include a data-as-of note.",
+    "ok": true,
+    "why": "Safer than serving a stale chunk."
+   },
+   {
+    "t": "Log the routing decision and score routing accuracy separately in the eval set.",
+    "ok": true,
+    "why": "Routing is a component with its own eval."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: uncertain routing.",
+    "分类：路由不确定。"
+   ],
+   [
+    "Rule: default to the database, log and score routing.",
+    "规则：默认数据库，记录并评分路由。"
+   ],
+   [
+    "Act: choose both.",
+    "行动：选两个。"
+   ]
+  ],
+  "takeaway": "Default to the database with a data-as-of note when unsure.",
+  "takeawayZh": "拿不准时默认查数据库并标注数据时间。"
+ },
+ {
+  "id": "D3.6-q4",
+  "scenario": "S7",
+  "tag": "D3 · Retrieval Strategy",
+  "stem": "A team is choosing how to route queries to a policy knowledge base and a billing system. A compliance reviewer wants every routing decision to be explainable and auditable. Query volume is moderate and the query types are well known.",
+  "evidence": [
+   "reviewer: explainable, auditable",
+   "query types: well known"
+  ],
+  "ask": "Which router type fits best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "An agent that chooses its own path.",
+    "ok": false,
+    "why": "Flexible but hardest to audit.",
+    "mis": "M8"
+   },
+   {
+    "t": "No router; send everything to the model.",
+    "ok": false,
+    "why": "It removes the control.",
+    "mis": "M1"
+   },
+   {
+    "t": "A classifier step, which is testable and auditable, with logged decisions.",
+    "ok": true,
+    "why": "It balances testability and audit."
+   },
+   {
+    "t": "Keyword rules only.",
+    "ok": false,
+    "why": "Cheap but brittle for varied wording.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: router choice.",
+    "分类：路由器选择。"
+   ],
+   [
+    "Rule: classifier is testable.",
+    "规则：分类器可测试。"
+   ],
+   [
+    "Act: classifier plus logging.",
+    "行动：分类器加日志。"
+   ]
+  ],
+  "takeaway": "Classifier step: testable and auditable.",
+  "takeawayZh": "分类器：可测试、可审计。"
+ },
+ {
+  "id": "D3.6-q5",
+  "scenario": "S10",
+  "tag": "D3 · Retrieval Strategy",
+  "stem": "The obligation Q&A agent must answer \"What did we obligate against this appropriation last quarter?\" The extract is refreshed nightly. A teammate wants to embed the obligation records into a vector index.",
+  "evidence": [
+   "question: aggregate figure for a period",
+   "data: structured records, nightly refresh"
+  ],
+  "ask": "What is the best design?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Embed the records and let the model add them up.",
+    "ok": false,
+    "why": "Retrieval of similar rows is not the same as an exact total.",
+    "mis": "M9"
+   },
+   {
+    "t": "Use query tools over the structured data that compute the figure, and return it with source and data-as-of date.",
+    "ok": true,
+    "why": "Structured records and aggregates call for a query, not similarity."
+   },
+   {
+    "t": "Paste the extract into the system prompt.",
+    "ok": false,
+    "why": "Never paste data into the system prompt.",
+    "mis": "M2"
+   },
+   {
+    "t": "Use sparse search over the records.",
+    "ok": false,
+    "why": "It still does not compute totals.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: data shape.",
+    "分类：数据形态。"
+   ],
+   [
+    "Rule: structured aggregates need a query.",
+    "规则：结构化汇总要用查询。"
+   ],
+   [
+    "Act: query tools.",
+    "行动：查询工具。"
+   ]
+  ],
+  "takeaway": "Similar is not the same as true.",
+  "takeawayZh": "相似不等于真实。"
+ },
+ {
+  "id": "D3.7-q1",
+  "scenario": "S6",
+  "tag": "D3 · Connection Protocols",
+  "stem": "An enterprise runs three Claude clients: an internal web app, Claude Code for engineers, and a desktop assistant. All three need the same read-only access to the HR policy service. Separately, a nightly batch job owned by one team needs one summarization call per record.",
+  "evidence": [
+   "clients: 3, same read-only service",
+   "batch job: one team, one call per record"
+  ],
+  "ask": "Which TWO choices are best? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Build a separate custom tool integration for each of the three clients.",
+    "ok": false,
+    "why": "Three integrations to maintain.",
+    "mis": "M4"
+   },
+   {
+    "t": "Expose the HR policy service through an MCP server.",
+    "ok": true,
+    "why": "The same tools must serve multiple clients."
+   },
+   {
+    "t": "Have the batch job call the Claude API directly, or use the Message Batches API, without MCP.",
+    "ok": true,
+    "why": "A single request and response needs no MCP."
+   },
+   {
+    "t": "Wrap the batch job's summarization in agent-to-agent delegation.",
+    "ok": false,
+    "why": "Heavier than needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Paste the HR policy documents into each client's system prompt.",
+    "ok": false,
+    "why": "Duplicates and drifts.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: protocols, step 5.",
+    "定位：协议，第 5 步。"
+   ],
+   [
+    "Rule: solve each sub-scenario on its own rule.",
+    "规则：每个子场景用各自规则。"
+   ],
+   [
+    "Act: MCP plus direct API.",
+    "行动：MCP 加直接 API。"
+   ]
+  ],
+  "takeaway": "Multiple-response items often hold two sub-scenarios.",
+  "takeawayZh": "多选题常含两个子场景。"
+ },
+ {
+  "id": "D3.7-q2",
+  "scenario": "S3",
+  "tag": "D3 · Connection Protocols",
+  "stem": "A single internal app, owned by one team, will call a small set of ERP lookup tools. A colleague insists on building an MCP server because it is the modern standard.",
+  "evidence": [
+   "clients: one app",
+   "tools: small set of ERP lookups"
+  ],
+  "ask": "What is the best response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Build the MCP server anyway for future-proofing.",
+    "ok": false,
+    "why": "Heavier than needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use agent-to-agent delegation for each lookup.",
+    "ok": false,
+    "why": "Reading data needs a tool, not an agent.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use Claude Code as the backend.",
+    "ok": false,
+    "why": "Claude Code is never a product backend.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use direct tool calls from the app. MCP adds an extra protocol hop and a server to secure for a single client with no reuse.",
+    "ok": true,
+    "why": "MCP pays off with multiple clients."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: single client.",
+    "分类：单一客户端。"
+   ],
+   [
+    "Rule: MCP only for reuse.",
+    "规则：只有复用时才用 MCP。"
+   ],
+   [
+    "Act: direct tools.",
+    "行动：直接工具。"
+   ]
+  ],
+  "takeaway": "MCP and tool use are different layers; MCP needs multiple clients to pay off.",
+  "takeawayZh": "MCP 和工具调用是不同层，需要多客户端才划算。"
+ },
+ {
+  "id": "D3.7-q3",
+  "scenario": "S1",
+  "tag": "D3 · Connection Protocols",
+  "stem": "A team is building a customer-facing assistant that must handle a multi-turn conversation with tool use inside their product, with their own UI and observability. They are choosing between the direct API, the SDK, and the Agent SDK.",
+  "evidence": [
+   "need: multi-turn agent loop inside the product"
+  ],
+  "ask": "Which fits best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The Agent SDK, which runs a managed multi-turn loop inside the product.",
+    "ok": true,
+    "why": "It is the engine for multi-turn agents in a product."
+   },
+   {
+    "t": "Claude Code as the product backend.",
+    "ok": false,
+    "why": "Claude Code is for engineers, never a backend.",
+    "mis": "M1"
+   },
+   {
+    "t": "A single call to the API with no loop.",
+    "ok": false,
+    "why": "It lacks a managed loop.",
+    "mis": "M1"
+   },
+   {
+    "t": "Agent-to-agent delegation.",
+    "ok": false,
+    "why": "That is for peers with their own goals.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: build-time interface.",
+    "分类：构建时接口。"
+   ],
+   [
+    "Rule: multi-turn in a product, Agent SDK.",
+    "规则：产品内多轮，Agent SDK。"
+   ],
+   [
+    "Act: choose it.",
+    "行动：选它。"
+   ]
+  ],
+  "takeaway": "Single request: API or SDK. Multi-turn agent in a product: Agent SDK.",
+  "takeawayZh": "单次请求用 API 或 SDK，产品内多轮 agent 用 Agent SDK。"
+ },
+ {
+  "id": "D3.7-q4",
+  "scenario": "S5",
+  "tag": "D3 · Connection Protocols",
+  "stem": "An orchestrator wants a subagent to fetch a record from a database and return it. A designer proposes making the database accessor a separate peer agent with its own goals.",
+  "evidence": [
+   "task: fetch a record"
+  ],
+  "ask": "What is the best response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Use a tool for the fetch. Agent-to-agent delegation is for peers with their own goals and reasoning.",
+    "ok": true,
+    "why": "Reading data needs one tool, not another agent."
+   },
+   {
+    "t": "Make the accessor an agent so it can reason about the query.",
+    "ok": false,
+    "why": "Heavier than needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use MCP and agent-to-agent together.",
+    "ok": false,
+    "why": "Combining adds weight without a need.",
+    "mis": "M4"
+   },
+   {
+    "t": "Let the orchestrator guess the data.",
+    "ok": false,
+    "why": "It abandons the system of record.",
+    "mis": "M9"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: data read.",
+    "分类：读数据。"
+   ],
+   [
+    "Rule: tool, not agent.",
+    "规则：用工具，不用 agent。"
+   ],
+   [
+    "Act: tool call.",
+    "行动：工具调用。"
+   ]
+  ],
+  "takeaway": "A data read needs a tool, not another agent.",
+  "takeawayZh": "读数据需要工具，不是另一个 agent。"
+ },
+ {
+  "id": "D3.7-q5",
+  "scenario": "S7",
+  "tag": "D3 · Connection Protocols",
+  "stem": "A team lists these choices for a new assistant: the entry point (Claude.ai, Claude Code, own app), the build-time interface (API, SDK, MCP), and the delivery route (first-party, Bedrock, Vertex). They ask how to order the decisions.",
+  "evidence": [
+   "layers: entry point, interface, route"
+  ],
+  "ask": "What is the right order and principle?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Route first, because cost matters most.",
+    "ok": false,
+    "why": "Governance excludes before cost.",
+    "mis": "M5"
+   },
+   {
+    "t": "Interface first, then entry point.",
+    "ok": false,
+    "why": "Entry point depends on who the user is.",
+    "mis": "M1"
+   },
+   {
+    "t": "All three are the same decision.",
+    "ok": false,
+    "why": "They are independent layers.",
+    "mis": "M1"
+   },
+   {
+    "t": "Entry point, then build-time interface, then delivery route, with governance constraints excluding options before cost or convenience.",
+    "ok": true,
+    "why": "The selection order from the course."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: layer ordering.",
+    "分类：层次顺序。"
+   ],
+   [
+    "Rule: entry, interface, route; governance first.",
+    "规则：入口、接口、路线；治理优先。"
+   ],
+   [
+    "Act: apply in order.",
+    "行动：按顺序应用。"
+   ]
+  ],
+  "takeaway": "Three independent layers; the first constraint that excludes options wins.",
+  "takeawayZh": "三个独立的层；第一个排除选项的约束胜出。"
+ },
+ {
+  "id": "D3.8-q1",
+  "scenario": "S9",
+  "tag": "D3 · Progressive vs Monolithic",
+  "stem": "A research assistant loads all 400 pages of a section-numbered policy library into every request. Each question cites only two or three sections. Costs are high, and answers sometimes cite the wrong section.",
+  "evidence": [
+   "loaded: 400 pages",
+   "used per question: 2 to 3 sections"
+  ],
+  "ask": "Which change best addresses both problems?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Retrieve only the relevant sections per question using hierarchical chunking that keeps each section path.",
+    "ok": true,
+    "why": "It fixes cost and wrong citations."
+   },
+   {
+    "t": "Enable prompt caching on the full library.",
+    "ok": false,
+    "why": "Cheaper, but wrong citations remain.",
+    "mis": "M1"
+   },
+   {
+    "t": "Add an instruction to cite only the most relevant section.",
+    "ok": false,
+    "why": "Instruction does not fix structure.",
+    "mis": "M2"
+   },
+   {
+    "t": "Move to a model with a larger context window.",
+    "ok": false,
+    "why": "Does not remove waste or miscitation.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: progressive versus monolithic, step 6.",
+    "定位：渐进与整体，第 6 步。"
+   ],
+   [
+    "Rule: the right option fixes all problems.",
+    "规则：正确选项全部解决。"
+   ],
+   [
+    "Act: retrieve by section.",
+    "行动：按节检索。"
+   ]
+  ],
+  "takeaway": "A distractor fixes one problem; the right answer fixes all.",
+  "takeawayZh": "干扰项只解决一个问题，正确答案全部解决。"
+ },
+ {
+  "id": "D3.8-q2",
+  "scenario": "S6",
+  "tag": "D3 · Progressive vs Monolithic",
+  "stem": "An assistant has 60 tools loaded in every request. Logs show 3 to 5 are used. Wrong tool selection is frequent.",
+  "evidence": [
+   "loaded: 60 tools",
+   "used: 3 to 5",
+   "symptom: wrong picks"
+  ],
+  "ask": "What should the architect do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Add a paragraph describing when to use each tool.",
+    "ok": false,
+    "why": "Adds tokens, entries remain.",
+    "mis": "M2"
+   },
+   {
+    "t": "Turn on caching for tool definitions only.",
+    "ok": false,
+    "why": "Does not fix selection.",
+    "mis": "M1"
+   },
+   {
+    "t": "Keep a small core set and discover the rest on demand.",
+    "ok": true,
+    "why": "It lowers cost, latency and mis-selection."
+   },
+   {
+    "t": "Use a larger model.",
+    "ok": false,
+    "why": "Heavier, no fix.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: capability bloat.",
+    "分类：能力臃肿。"
+   ],
+   [
+    "Rule: reduce what is loaded.",
+    "规则：减少加载。"
+   ],
+   [
+    "Act: core set plus discovery.",
+    "行动：核心集加发现。"
+   ]
+  ],
+  "takeaway": "Ask what share of loaded context is relevant.",
+  "takeawayZh": "先问加载内容里有多少相关。"
+ },
+ {
+  "id": "D3.8-q3",
+  "scenario": "S6",
+  "tag": "D3 · Progressive vs Monolithic",
+  "stem": "A small assistant has five tools and every request uses at least four of them. The prefix is stable and the team is deciding between monolithic and progressive discovery.",
+  "evidence": [
+   "tools: 5",
+   "used per request: at least 4",
+   "prefix: stable"
+  ],
+  "ask": "Which strategy fits?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Monolithic with a cached stable prefix, since almost every call uses nearly all of the set.",
+    "ok": true,
+    "why": "Monolithic wins when the set is small and widely used."
+   },
+   {
+    "t": "Progressive discovery for all tools.",
+    "ok": false,
+    "why": "It adds machinery with no payoff here.",
+    "mis": "M4"
+   },
+   {
+    "t": "Retrieval of tool definitions per call.",
+    "ok": false,
+    "why": "It adds latency for a small set.",
+    "mis": "M4"
+   },
+   {
+    "t": "Compaction of tool definitions.",
+    "ok": false,
+    "why": "Not applicable.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: small widely-used set.",
+    "分类：小而常用的集合。"
+   ],
+   [
+    "Rule: monolithic wins when almost every call uses all.",
+    "规则：几乎每次全用时整体加载占优。"
+   ],
+   [
+    "Act: monolithic plus cache.",
+    "行动：整体加载加缓存。"
+   ]
+  ],
+  "takeaway": "Monolithic wins only when the set is small and heavily used.",
+  "takeawayZh": "只有集合小且常用时整体加载才占优。"
+ },
+ {
+  "id": "D3.8-q4",
+  "scenario": "S6",
+  "tag": "D3 · Progressive vs Monolithic",
+  "stem": "After moving to progressive discovery, an engineer cannot reproduce a bad answer because it is unclear which tools and documents were loaded at step 4 of a long run.",
+  "evidence": [
+   "change: progressive discovery",
+   "problem: cannot reconstruct step inputs"
+  ],
+  "ask": "What should have been put in place?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Logging of what was loaded and discovered at each step, so step-N inputs can be reconstructed.",
+    "ok": true,
+    "why": "Progressive makes step inputs harder to reconstruct."
+   },
+   {
+    "t": "Reverting to monolithic for all cases.",
+    "ok": false,
+    "why": "It gives up the benefits.",
+    "mis": "M4"
+   },
+   {
+    "t": "A longer system prompt.",
+    "ok": false,
+    "why": "Not a debugging aid.",
+    "mis": "M2"
+   },
+   {
+    "t": "A larger log retention only.",
+    "ok": false,
+    "why": "The content is missing, not the retention.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: debugging cost of progressive.",
+    "分类：渐进式的调试代价。"
+   ],
+   [
+    "Rule: log loaded context per step.",
+    "规则：记录每步加载内容。"
+   ],
+   [
+    "Act: add step logging.",
+    "行动：加每步日志。"
+   ]
+  ],
+  "takeaway": "Progressive is harder to debug; log what was loaded each step.",
+  "takeawayZh": "渐进式更难调试，记录每步加载内容。"
+ },
+ {
+  "id": "D3.8-q5",
+  "scenario": "S10",
+  "tag": "D3 · Progressive vs Monolithic",
+  "stem": "The obligation Q&A design proposes loading the full FedFM data dictionary, all tool definitions, and a long style guide on every request. Most questions use two tools and one table description.",
+  "evidence": [
+   "loaded: dictionary, all tools, style guide",
+   "typical use: two tools, one table"
+  ],
+  "ask": "Which TWO design moves fit? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Keep the style guide and a few core tools in the stable prefix and cache them.",
+    "ok": true,
+    "why": "Stable parts suit a cached prefix."
+   },
+   {
+    "t": "Load everything and add an instruction to focus on the relevant parts.",
+    "ok": false,
+    "why": "Instruction does not remove the load.",
+    "mis": "M2"
+   },
+   {
+    "t": "Move to the largest window and load everything.",
+    "ok": false,
+    "why": "The window is a ceiling, not a target.",
+    "mis": "M4"
+   },
+   {
+    "t": "Summarize the dictionary once and drop the original permanently.",
+    "ok": false,
+    "why": "Compaction drops identifiers and is mostly irreversible.",
+    "mis": "M1"
+   },
+   {
+    "t": "Discover table descriptions and the remaining tools on demand.",
+    "ok": true,
+    "why": "Load what the next step needs."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: mixed stable and variable context.",
+    "分类：稳定与可变上下文混合。"
+   ],
+   [
+    "Rule: cache what is stable, discover what varies.",
+    "规则：缓存稳定的，按需发现变化的。"
+   ],
+   [
+    "Act: choose both.",
+    "行动：选两个。"
+   ]
+  ],
+  "takeaway": "Cache the stable prefix; discover the rest on demand.",
+  "takeawayZh": "缓存稳定前缀，其余按需发现。"
+ }
+]

@@ -1,0 +1,332 @@
+{
+ "id": "D5.5",
+ "domain": "D5",
+ "title": "Apply Ethical AI Principles: Fairness and Transparency",
+ "zh": "运用 AI 伦理原则：公平与透明",
+ "guide": "Apply ethical AI principles (fairness, transparency) to solution design.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "The vendor ran a bias evaluation, so the team treats fairness as handled. The vendor never saw your corpus, framing, examples or routing, and those create skew you own.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Fairness is an architectural property",
+   "body": [
+    "Fairness is an architectural property with **four injection points you control:** the retrieval corpus (over- or under-representation, outdated or single-region guidance), prompt framing (embedded assumptions such as \"flag suspicious applications\" nudging toward denial), few-shot examples (the same skew risk as the corpus), and downstream routing (who gets human review and who gets auto-decided).",
+    "A vendor bias evaluation or \"the model was trained to be fair\" does not settle it. **Instrument and monitor it; do not assume it is a built-in model property.**"
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "One decision record, three audiences",
+   "body": [
+    "Different audiences need different things from the same decision record. The **affected user** needs why the decision happened in actionable terms, such as a concrete denial reason. The **regulator** needs consistent handling of comparable cases and the ability to reconstruct any decision. The **dev team** needs the full trace: prompt version, retrieved content, output and every routing step.",
+    "**Decision logging:** input, retrieved document IDs, prompt version, example set, output and routing path, indexed so a single decision can be replayed. Build it once and let every audience draw from it. Gaps to find: an unlogged routing step, retrieved content that was never captured, outputs stored with no inputs, and overall accuracy with no sub-group breakdown. The decision log is itself sensitive, so minimize it, limit retention and control access.",
+    "Measure outcomes by sub-group, not only overall, and escalate routing design when one group is auto-decided far more than another."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S1 decides benefit eligibility. The team audits the policy corpus for region coverage, checks that the prompt does not say \"flag suspicious\", balances the examples, and compares human-review rates across groups, logging the whole path for replay."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The trap options say the vendor evaluated bias, or the model was trained to be fair. The right answer instruments the four injection points and keeps a single replayable decision log. The related trap is a good overall accuracy number with no sub-group breakdown."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Four injection points: corpus, prompt framing, few-shot examples, downstream routing.",
+   "zh": "四个注入点：语料、prompt 措辞、示例、下游路由。"
+  },
+  {
+   "en": "A vendor bias evaluation does not cover your corpus, framing, examples or routing.",
+   "zh": "厂商的偏见评测不覆盖你的语料、措辞、示例和路由。"
+  },
+  {
+   "en": "One decision log serves the affected user, the regulator, and the dev team.",
+   "zh": "一份决策日志服务受影响用户、监管者和开发团队。"
+  },
+  {
+   "en": "Log input, retrieved IDs, prompt version, example set, output, routing path. Make it replayable.",
+   "zh": "记录输入、检索 ID、prompt 版本、示例集、输出、路由路径，并可重放。"
+  },
+  {
+   "en": "Report by sub-group, not only overall. The decision log is itself sensitive.",
+   "zh": "按子群体报告，不只看总体；决策日志本身也敏感。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "The vendor ran a bias evaluation, so it is handled.",
+   "move": "Instrument and monitor the four injection points.",
+   "why": "The vendor never saw your corpus and routing.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Frame the prompt as flag suspicious applications.",
+   "move": "Use neutral framing and test its effect.",
+   "why": "It nudges toward denial."
+  },
+  {
+   "trap": "Report overall accuracy only.",
+   "move": "Break down by sub-group.",
+   "why": "Overall hides group gaps.",
+   "mis": "M11"
+  },
+  {
+   "trap": "Store outputs without inputs.",
+   "move": "Log the whole path for replay.",
+   "why": "A decision cannot be reconstructed."
+  }
+ ],
+ "cues": [
+  "the vendor evaluated bias",
+  "prompt wording that implies suspicion",
+  "a single-region corpus",
+  "a routing step with no log",
+  "a denial that needs a reason"
+ ],
+ "scene": {
+  "title": "Four places skew enters",
+  "nodes": [
+   {
+    "id": "corp",
+    "x": 104,
+    "y": 110,
+    "w": 180,
+    "label": "Corpus",
+    "sub": "coverage, age",
+    "kind": "store"
+   },
+   {
+    "id": "prm",
+    "x": 104,
+    "y": 260,
+    "w": 180,
+    "label": "Prompt framing",
+    "sub": "embedded assumptions",
+    "kind": "tool"
+   },
+   {
+    "id": "ex",
+    "x": 104,
+    "y": 410,
+    "w": 180,
+    "label": "Few-shot examples",
+    "sub": "balance",
+    "kind": "tool"
+   },
+   {
+    "id": "rt",
+    "x": 400,
+    "y": 410,
+    "w": 220,
+    "label": "Routing",
+    "sub": "who gets review",
+    "kind": "gate"
+   },
+   {
+    "id": "dec",
+    "x": 400,
+    "y": 190,
+    "w": 200,
+    "label": "Decision",
+    "sub": "one replayable log",
+    "kind": "box"
+   },
+   {
+    "id": "usr",
+    "x": 720,
+    "y": 80,
+    "w": 230,
+    "label": "Affected user",
+    "sub": "concrete reason",
+    "kind": "user"
+   },
+   {
+    "id": "reg",
+    "x": 720,
+    "y": 230,
+    "w": 230,
+    "label": "Regulator",
+    "sub": "consistency, replay",
+    "kind": "user"
+   },
+   {
+    "id": "dev",
+    "x": 720,
+    "y": 380,
+    "w": 230,
+    "label": "Dev team",
+    "sub": "full trace",
+    "kind": "user"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "corp",
+    "to": "dec"
+   },
+   {
+    "id": "e2",
+    "from": "prm",
+    "to": "dec"
+   },
+   {
+    "id": "e3",
+    "from": "ex",
+    "to": "dec"
+   },
+   {
+    "id": "e4",
+    "from": "rt",
+    "to": "dec"
+   },
+   {
+    "id": "e5",
+    "from": "dec",
+    "to": "usr"
+   },
+   {
+    "id": "e6",
+    "from": "dec",
+    "to": "reg"
+   },
+   {
+    "id": "e7",
+    "from": "dec",
+    "to": "dev"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "corp",
+     "prm",
+     "ex",
+     "rt"
+    ],
+    "hi": [
+     "corp"
+    ],
+    "caption": "Four injection points"
+   },
+   {
+    "line": 3,
+    "show": [
+     "dec",
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ],
+    "ok": [
+     "dec"
+    ],
+    "caption": "All feed one decision"
+   },
+   {
+    "line": 5,
+    "show": [
+     "usr",
+     "e5"
+    ],
+    "ok": [
+     "usr"
+    ],
+    "caption": "Users need a reason"
+   },
+   {
+    "line": 6,
+    "show": [
+     "reg",
+     "e6"
+    ],
+    "ok": [
+     "reg"
+    ],
+    "caption": "Regulators need replay"
+   },
+   {
+    "line": 7,
+    "show": [
+     "dev",
+     "e7"
+    ],
+    "ok": [
+     "dev"
+    ],
+    "caption": "Devs need the trace"
+   }
+  ]
+ },
+ "narration": [
+  "A vendor ran a bias evaluation, so the team says fairness is handled.",
+  "The vendor never saw your corpus, your prompt framing, your examples, or your routing.",
+  "Those are four injection points, and you control each one.",
+  "A prompt that says flag suspicious applications nudges toward denial.",
+  "Few-shot examples carry the same skew risk as the corpus.",
+  "Routing decides who gets a human and who is auto decided. Check it by group.",
+  "Keep one decision log. The user needs a concrete reason, the regulator needs replay, the developer needs the trace.",
+  "Break results down by sub-group. Overall accuracy can hide a gap.",
+  "The decision log is sensitive data. Minimize it, limit retention, and control access."
+ ],
+ "narrationZh": [
+  "厂商做过偏见评测，所以团队说公平性已经处理好了。",
+  "厂商没见过你的语料、prompt 措辞、示例和路由。",
+  "这是四个注入点，每个都在你的控制之下。",
+  "一个写着\"标记可疑申请\"的 prompt 会把结果推向拒绝。",
+  "少样本示例和语料一样有偏斜风险。",
+  "路由决定谁有人工审核、谁被自动决定，要按群体检查。",
+  "保留一份决策日志。用户要具体原因，监管者要可重放，开发者要完整追踪。",
+  "按子群体拆分结果，总体准确率可能掩盖差距。",
+  "决策日志本身也是敏感数据：最小化、限制保留、控制访问。"
+ ],
+ "cards": [
+  {
+   "q": "Four fairness injection points?",
+   "a": "Retrieval corpus, prompt framing, few-shot examples, downstream routing.",
+   "zh": "语料、措辞、示例、路由。"
+  },
+  {
+   "q": "Why is a vendor bias evaluation not enough?",
+   "a": "Your corpus, framing, examples and routing create skew the vendor never saw.",
+   "zh": "厂商没见过你的部分。"
+  },
+  {
+   "q": "Three audiences of the decision record?",
+   "a": "Affected user (reason), regulator (consistency and reconstruction), dev team (full trace).",
+   "zh": "用户、监管者、开发。"
+  },
+  {
+   "q": "What goes in the decision log?",
+   "a": "Input, retrieved IDs, prompt version, example set, output, routing path.",
+   "zh": "输入、检索 ID、版本、示例、输出、路由。"
+  },
+  {
+   "q": "Gaps to find?",
+   "a": "Unlogged routing step, uncaptured retrieved content, outputs with no inputs, no sub-group breakdown.",
+   "zh": "未记录的路由等。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D5.3",
+  "D5.4",
+  "D6.2",
+  "D4.6"
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "id": "D1",
+ "order": 1,
+ "weight": 17,
+ "minutes": 6,
+ "title": "Chapter 1 · Solution Design & Architecture",
+ "zh": "第1章 · 方案设计与架构",
+ "intro": "Solution Design & Architecture carries 17 percent of the exam. This chapter walks each mission in order.",
+ "introZh": "方案设计与架构占考试的百分之17。本章按顺序讲每个任务。",
+ "paras": [
+  {
+   "h": true,
+   "en": "Chapter 1. Solution Design & Architecture.",
+   "zh": "第1章。方案设计与架构。"
+  },
+  {
+   "h": true,
+   "en": "D1.1. Translate Business Problems into Claude Solutions.",
+   "zh": "D1.1。把业务问题翻译成 Claude 方案。",
+   "links": []
+  },
+  {
+   "en": "A sponsor writes: build a chatbot that can answer anything about our obligations.",
+   "zh": "发起人写道：做一个能回答任何 obligation 问题的聊天机器人。"
+  },
+  {
+   "en": "That sentence is a wish. It is not a requirement.",
+   "zh": "这句话是愿望，不是需求。"
+  },
+  {
+   "en": "If you let the word anything stand, you build an open-ended agent for a bounded problem.",
+   "zh": "如果放任\"任何\"这个词，你会为一个有边界的问题造一个开放式 agent。"
+  },
+  {
+   "en": "So start with discovery. Four buckets: what it must do, must not do, must cost, and must prove.",
+   "zh": "所以先做调研。四类问题：必须做、不能做、成本、必须证明。"
+  },
+  {
+   "en": "Pin the data boundary. The public obligation extract, refreshed nightly, is a boundary. All our financial data is not.",
+   "zh": "划定数据边界。每晚刷新的公开 obligation 数据是边界，\"所有财务数据\"不是。"
+  },
+  {
+   "en": "Next, decomposition. Decide what Claude owns, what the existing system owns, and what a human owns.",
+   "zh": "接着是工作分解：Claude、现有系统、人各负责什么。"
+  },
+  {
+   "en": "Then the pattern. Ask five things in order: predictability, error cost, observability, latency budget, and cost.",
+   "zh": "然后选模式。按顺序问五件事：可预测性、错误成本、可观测性、延迟预算、成本。"
+  },
+  {
+   "en": "Then the reference architecture, and the failure mode that comes with it.",
+   "zh": "再选参考架构，以及它自带的失败模式。"
+  },
+  {
+   "en": "Last, the touchpoints: entry point, model, context strategy, and delivery route.",
+   "zh": "最后是接入点：入口、模型、上下文策略和交付路线。"
+  },
+  {
+   "en": "The order matters. Getting it wrong causes expensive rework.",
+   "zh": "顺序很重要，顺序错了会造成昂贵的返工。"
+  },
+  {
+   "en": "Before you answer, check five decisions: entry point, pattern, decomposition, model and context, and human in the loop.",
+   "zh": "作答之前检查五个决策：入口、模式、分工、模型与上下文、人工介入。"
+  },
+  {
+   "en": "Each wrong exam option misses exactly one of the five.",
+   "zh": "每个错误选项恰好漏掉其中一个。"
+  },
+  {
+   "h": true,
+   "en": "D1.2. Design End-to-End Architectures.",
+   "zh": "D1.2。设计端到端架构。",
+   "links": []
+  },
+  {
+   "en": "A retail assistant answers where is my order from a vector index refreshed every six hours.",
+   "zh": "零售助手用每六小时刷新一次的向量索引回答\"我的订单在哪\"。"
+  },
+  {
+   "en": "Customers see wrong delivery dates. The model is fine. The architecture is wrong.",
+   "zh": "客户看到错误的送达日期。模型没问题，错的是架构。"
+  },
+  {
+   "en": "Retrieval is for a stable corpus. Order status is live state.",
+   "zh": "检索适合稳定语料，订单状态是实时状态。"
+  },
+  {
+   "en": "Symptoms are stale chunks, answers that change on every reindex, and answers that contradict the database.",
+   "zh": "症状是过期的块、每次重建索引答案都变、答案与数据库矛盾。"
+  },
+  {
+   "en": "The fix is to call the order-management API and keep retrieval for policy documents.",
+   "zh": "解决办法是调用订单管理 API，检索只留给政策文档。"
+  },
+  {
+   "en": "A router in front decides which path each question takes.",
+   "zh": "前面的路由器决定每个问题走哪条路。"
+  },
+  {
+   "en": "A faster refresh, a stronger embedding model, or a similarity threshold will not fix it. Similar is not the same as true.",
+   "zh": "更快的刷新、更强的嵌入模型或相似度阈值都修不好。相似不等于真实。"
+  },
+  {
+   "en": "Each architecture has one typical failure: agent, unbounded tools; document pipeline, no exception path; triage, retrieval for live state.",
+   "zh": "每种架构有一个典型失败：agent 是工具无界，文档流水线是没有异常路径，分诊是用检索查实时状态。"
+  },
+  {
+   "en": "Output goes through a validator where a wrong figure is costly.",
+   "zh": "输出在错误代价高的地方要过校验器。"
+  },
+  {
+   "en": "Then close the loop: log the route, label failures, and grow the eval set.",
+   "zh": "然后闭环：记录路由、标注失败、扩充评测集。"
+  },
+  {
+   "en": "Combine two architectures only when their failure modes differ, and score each separately.",
+   "zh": "只有失败模式不同才组合两种架构，并分别打分。"
+  },
+  {
+   "h": true,
+   "en": "D1.3. Select the Architectural Pattern.",
+   "zh": "D1.3。选择架构模式。",
+   "links": []
+  },
+  {
+   "en": "An invoice system handles five known document types.",
+   "zh": "发票系统处理五种已知文档类型。"
+  },
+  {
+   "en": "Each follows a fixed sequence: extract fields, validate against the ERP, flag exceptions.",
+   "zh": "每种都按固定顺序：抽取字段、对照 ERP 校验、标记异常。"
+  },
+  {
+   "en": "A team lead asks for an autonomous agent for flexibility.",
+   "zh": "团队负责人想要一个自主 agent 来换取灵活性。"
+  },
+  {
+   "en": "Ask five questions in order: predictability, error cost, observability, latency, and cost.",
+   "zh": "按顺序问五个问题：可预测性、错误成本、可观测性、延迟和成本。"
+  },
+  {
+   "en": "The first factor that excludes a pattern wins.",
+   "zh": "第一个排除某模式的因素胜出。"
+  },
+  {
+   "en": "The paths are known and auditors must point to each approval step. That excludes the agent.",
+   "zh": "路径已知，审计员要指出每个审批步骤，这就排除了 agent。"
+  },
+  {
+   "en": "Choose a routing workflow: classify the document type, run a fixed chain, and send exceptions to a human.",
+   "zh": "选路由式 workflow：分类文档类型，运行固定链路，异常交给人。"
+  },
+  {
+   "en": "An agent is for work where the path cannot be listed and errors are recoverable.",
+   "zh": "agent 用于路径无法列举、错误可恢复的工作。"
+  },
+  {
+   "en": "Agents are not always more expensive. Context growth and call count drive cost.",
+   "zh": "agent 不一定更贵，成本由上下文增长和调用次数决定。"
+  },
+  {
+   "en": "Use the fewest primitives. Each one adds latency, tokens, and a surface to govern.",
+   "zh": "用最少的原语，每多一个都增加延迟、token 和需要治理的面。"
+  },
+  {
+   "en": "To improve quality, go in order: prompt, tools or retrieval, a stronger pattern, and fine-tuning last.",
+   "zh": "提升质量按顺序：prompt、工具或检索、更强模式，最后微调。"
+  },
+  {
+   "h": true,
+   "en": "D1.4. Design Multi-Agent Systems and Orchestration.",
+   "zh": "D1.4。设计多 agent 系统与编排。",
+   "links": []
+  },
+  {
+   "en": "An orchestrator splits 800 vendor contracts across 20 subagents.",
+   "zh": "协调者把 800 份合同分给 20 个 subagent。"
+  },
+  {
+   "en": "Two subagents time out.",
+   "zh": "有两个 subagent 超时。"
+  },
+  {
+   "en": "The final report says all 800 contracts were reviewed, and 12 are high risk.",
+   "zh": "最终报告说 800 份全部审完，12 份高风险。"
+  },
+  {
+   "en": "That is the most dangerous failure: a confident, complete-looking summary built on missing units.",
+   "zh": "这是最危险的失败：基于缺失单元的、看起来完整而自信的总结。"
+  },
+  {
+   "en": "The control is a coverage check at synthesis.",
+   "zh": "控制手段是汇总时的覆盖检查。"
+  },
+  {
+   "en": "Compare units returned to units dispatched, retry the missing ones, and flag any gap that remains.",
+   "zh": "比较返回的单元和分发的单元，重试缺失的，剩余缺口要标出。"
+  },
+  {
+   "en": "A shared trace ID helps you find the problem later. It does not stop the wrong report.",
+   "zh": "共享 trace ID 帮你事后找问题，不能阻止错误报告。"
+  },
+  {
+   "en": "The orchestrator owns the goal and does not do the subtask work. Each subagent owns one scoped unit.",
+   "zh": "协调者负责目标，不做子任务；每个 subagent 负责一个范围明确的单元。"
+  },
+  {
+   "en": "Subagent failures are usually recoverable. Orchestrator failures usually are not, so checkpoint its state.",
+   "zh": "subagent 失败通常可恢复，协调者失败通常不可恢复，所以要给它做检查点。"
+  },
+  {
+   "en": "Use unit IDs so retries do not duplicate writes.",
+   "zh": "用单元 ID 让重试不重复写入。"
+  },
+  {
+   "en": "Every subagent carries its own context, so use multi-agent only when the work exceeds one context.",
+   "zh": "每个 subagent 都带自己的上下文，只有工作超出单个上下文时才用多 agent。"
+  },
+  {
+   "en": "Put a human gate before anything irreversible.",
+   "zh": "不可逆操作之前设人工关卡。"
+  },
+  {
+   "h": true,
+   "en": "D1.5. Apply Decomposition to Complex Problems.",
+   "zh": "D1.5。用分解解决复杂问题。",
+   "links": []
+  },
+  {
+   "en": "A claims assistant has four jobs: read adjuster notes, test a ten thousand dollar threshold, draft a letter, and release payments.",
+   "zh": "理赔助手有四项工作：读理算员备注、检查一万美元门槛、起草信件、放行付款。"
+  },
+  {
+   "en": "Claude could attempt all four. That is never the test.",
+   "zh": "Claude 四项都能尝试，但这从来不是判断标准。"
+  },
+  {
+   "en": "Ask three questions of each step. Is it a rule or a fact? Is it high stakes? Is it language?",
+   "zh": "对每一步问三个问题：是规则或事实吗？是高风险吗？是语言工作吗？"
+  },
+  {
+   "en": "Reading free-text notes is language work. Claude owns it.",
+   "zh": "读自由文本备注是语言工作，归 Claude。"
+  },
+  {
+   "en": "Whether a claim is over the published threshold is a rule. The rules engine owns it.",
+   "zh": "判断是否超过公布的门槛是规则，归规则引擎。"
+  },
+  {
+   "en": "Drafting the letter is language work again. Claude owns it.",
+   "zh": "起草信件又是语言工作，归 Claude。"
+  },
+  {
+   "en": "Releasing payment above the threshold is unrecoverable money. A human owns it.",
+   "zh": "放行超门槛的付款是不可挽回的资金，归人。"
+  },
+  {
+   "en": "So the best assignment is Claude on one and three, the rules engine on two, a human on four.",
+   "zh": "所以最佳分配是：Claude 做一和三，规则引擎做二，人做四。"
+  },
+  {
+   "en": "Do not put the threshold in the prompt. It works in a demo and fails quietly on messy input.",
+   "zh": "不要把门槛写进 prompt。演示里能用，遇到杂乱输入会悄悄出错。"
+  },
+  {
+   "en": "Test ownership with reversibility, stakes, and accountability.",
+   "zh": "用可逆性、风险和问责来判断归属。"
+  },
+  {
+   "en": "Split compound steps. The system decides eligibility. A human approves payment.",
+   "zh": "拆分复合步骤：系统判定资格，人批准付款。"
+  },
+  {
+   "h": true,
+   "en": "D1.6. Align Solutions to Business Value Pillars.",
+   "zh": "D1.6。让方案对齐业务价值支柱。",
+   "links": []
+  },
+  {
+   "en": "A pilot of three hundred requests cost two cents each.",
+   "zh": "三百次请求的试点，每次花费两美分。"
+  },
+  {
+   "en": "Production will handle two million requests a month, with a long tail of input length.",
+   "zh": "生产环境每月两百万次请求，输入长度有长尾。"
+  },
+  {
+   "en": "Multiplying two million by two cents is the trap. Average is almost always the trap.",
+   "zh": "把两百万乘以两美分就是陷阱。\"平均\"几乎总是陷阱。"
+  },
+  {
+   "en": "Model the token distribution instead, with input and output priced separately.",
+   "zh": "改为按 token 分布建模，输入和输出分别定价。"
+  },
+  {
+   "en": "Include cache writes and cache reads. Writes cost more than normal input and reads cost a small fraction.",
+   "zh": "计入缓存写入和读取。写入比普通输入贵，读取只是一小部分。"
+  },
+  {
+   "en": "Then run sensitivity: double the volume and shift tokens toward the long tail.",
+   "zh": "然后做敏感性分析：调用量翻倍，token 向长尾偏移。"
+  },
+  {
+   "en": "Compare the result against the budget cap. If it is over, change the architecture before writing code.",
+   "zh": "把结果和预算上限比较。超预算就在写代码前改架构。"
+  },
+  {
+   "en": "Next, feasibility. Give one of three conclusions, and name the one load-bearing constraint.",
+   "zh": "接着是可行性。给出三种结论之一，并指出唯一的关键约束。"
+  },
+  {
+   "en": "Then ROI across five pillars: efficiency, transformation, productivity, cost, and performance SLAs.",
+   "zh": "再按五个支柱算 ROI：效率、转型、生产力、成本和性能 SLA。"
+  },
+  {
+   "en": "Use a measured baseline, keep the human review labor in the model, and include build cost in payback.",
+   "zh": "用实测基线，把人工复核成本留在模型里，回收期包含建设成本。"
+  }
+ ]
+}

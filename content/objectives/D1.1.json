@@ -1,0 +1,380 @@
+{
+ "id": "D1.1",
+ "domain": "D1",
+ "title": "Translate Business Problems into Claude Solutions",
+ "zh": "把业务问题翻译成 Claude 方案",
+ "guide": "Translate business problems into Claude-based AI solutions.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "A sponsor says: \"Build us a chatbot that can answer anything about our obligations.\" That sentence is a wish, not a requirement. This mission teaches the four decisions that turn a wish into an architecture, and the order you must take them in.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "The wish that is not a requirement",
+   "body": [
+    "A budget analyst wants plain-English answers about DoD obligation data instead of a two-day data-pull ticket. The sponsor writes: build a chatbot that can answer anything about our obligations. The word anything hides the whole design. If it stands, you over-build an open-ended agent for a problem that is really a bounded lookup, compare and roll-up task.",
+    "The course gives you a spine so you never start from the technology. Four decisions, in order: **decomposition** (what Claude owns, what the existing system owns, what a human owns), **pattern** (augmented call, workflow or agent), **reference architecture**, and **touchpoints** (entry point, model, context strategy, delivery route). Getting the order wrong causes expensive rework."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "How to run the four decisions",
+   "body": [
+    "**Start with discovery.** Ask four buckets of questions: must do, must not, must cost, must prove. Pin the data boundary (\"the public obligation extract, refreshed nightly\" is a boundary; \"all our financial data\" is not). Price the failure: a wrong figure in a CFO briefing is not the same as a wrong answer in an internal FAQ bot.",
+    "**Say out loud which decision you are facing.** Each decision rewards a different move. Decomposition asks who owns each step. Pattern asks which of five factors excludes an option first: predictability, error cost, observability, latency budget, cost. Reference architecture names the typical failure mode. Touchpoints go entry point, then build-time interface, then delivery route.",
+    "**Check your answer against five decisions.** Entry point, pattern, decomposition, model and context, and human in the loop. Each wrong exam option misses exactly one of the five, so check all five every time."
+   ],
+   "bullets": [
+    "1. Decomposition: Claude, existing system, human",
+    "2. Pattern: augmented call, workflow, agent",
+    "3. Reference architecture and its failure mode",
+    "4. Touchpoints: entry point, model, context, route"
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S10, the obligation questions fall into three shapes: lookup, compare and roll-up. You can draw the full decision tree today. That is a routing workflow with tools, not an agent. The number has to be right, traceable and dated, so the trust properties come first and the chat interface is the easy part."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The stem gives a vague ask and a few clues. Wrong options either jump to a technology or solve a real problem that is not the one named. Find the decision the stem is about before reading the options. The right answer is usually the lightest one that removes the root cause."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Take the four decisions in order: decompose, pick a pattern, pick a reference architecture, then choose touchpoints.",
+   "zh": "按顺序做四个决策：工作分解、模式、参考架构、接入点。"
+  },
+  {
+   "en": "Turn a wish into requirements with four buckets: must do, must not, must cost, must prove.",
+   "zh": "用四类问题把愿望变成需求：必须做、不能做、成本、必须证明。"
+  },
+  {
+   "en": "Pin the data boundary and price the failure before choosing anything.",
+   "zh": "先划定数据边界并给失败定价，再选方案。"
+  },
+  {
+   "en": "Say out loud which decision you face. Each decision rewards a different move.",
+   "zh": "大声说出眼前是哪个决策，每个决策要求不同的动作。"
+  },
+  {
+   "en": "Check every answer against five decisions: entry point, pattern, decomposition, model and context, human in the loop.",
+   "zh": "用五个决策检查每个答案。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Start building an agent because the request says anything.",
+   "move": "Fix the scope first: data, question shapes, failure cost.",
+   "why": "Scope drift changes the architecture, not just the UI.",
+   "mis": "M6"
+  },
+  {
+   "trap": "Pick the technology first, then look for a problem for it.",
+   "move": "Start from the failure mode you are defending against.",
+   "why": "Every architectural choice follows from the trust requirement.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Propose the architecture while the sponsor is engaged.",
+   "move": "Keep asking the right discovery bucket.",
+   "why": "Requirements that are not finished cannot be designed against.",
+   "mis": "M6"
+  },
+  {
+   "trap": "Fix one thing the stem names and ignore the other.",
+   "move": "Count the problems in the stem; the right option fixes all of them.",
+   "why": "A distractor fixes only one.",
+   "mis": "M1"
+  }
+ ],
+ "cues": [
+  "sponsor request that says anything or everything",
+  "a first discovery call with time left",
+  "vague words like route, check, chatbot",
+  "asks to build before scope is fixed",
+  "what must be proven to a stakeholder"
+ ],
+ "scene": {
+  "title": "From wish to architecture",
+  "nodes": [
+   {
+    "id": "wish",
+    "x": 110,
+    "y": 90,
+    "w": 180,
+    "label": "Business wish",
+    "sub": "\"answer anything\"",
+    "kind": "user"
+   },
+   {
+    "id": "disc",
+    "x": 360,
+    "y": 90,
+    "w": 190,
+    "label": "Discovery",
+    "sub": "do · not · cost · prove",
+    "kind": "box"
+   },
+   {
+    "id": "dec",
+    "x": 620,
+    "y": 90,
+    "w": 190,
+    "label": "Decomposition",
+    "sub": "Claude · system · human",
+    "kind": "box"
+   },
+   {
+    "id": "pat",
+    "x": 880,
+    "y": 90,
+    "w": 170,
+    "label": "Pattern",
+    "sub": "augmented · workflow · agent",
+    "kind": "box"
+   },
+   {
+    "id": "ref",
+    "x": 300,
+    "y": 290,
+    "w": 200,
+    "label": "Reference architecture",
+    "sub": "and its failure mode",
+    "kind": "store"
+   },
+   {
+    "id": "touch",
+    "x": 600,
+    "y": 290,
+    "w": 210,
+    "label": "Touchpoints",
+    "sub": "entry · model · context · route",
+    "kind": "tool"
+   },
+   {
+    "id": "trap",
+    "x": 110,
+    "y": 290,
+    "w": 170,
+    "label": "Jump to a build",
+    "sub": "chatbot for anything",
+    "kind": "alert"
+   },
+   {
+    "id": "chk",
+    "x": 450,
+    "y": 470,
+    "w": 330,
+    "label": "Five-decision check",
+    "sub": "every wrong option misses one",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "wish",
+    "to": "disc"
+   },
+   {
+    "id": "e2",
+    "from": "disc",
+    "to": "dec"
+   },
+   {
+    "id": "e3",
+    "from": "dec",
+    "to": "pat"
+   },
+   {
+    "id": "e4",
+    "from": "pat",
+    "to": "ref",
+    "curve": 60
+   },
+   {
+    "id": "e5",
+    "from": "ref",
+    "to": "touch"
+   },
+   {
+    "id": "e6",
+    "from": "wish",
+    "to": "trap",
+    "dashed": true
+   },
+   {
+    "id": "e7",
+    "from": "touch",
+    "to": "chk"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "wish"
+    ],
+    "hi": [
+     "wish"
+    ],
+    "caption": "A wish, not a requirement"
+   },
+   {
+    "line": 2,
+    "show": [
+     "trap",
+     "e6"
+    ],
+    "bad": [
+     "trap"
+    ],
+    "caption": "The tempting jump"
+   },
+   {
+    "line": 3,
+    "show": [
+     "disc",
+     "e1"
+    ],
+    "hi": [
+     "disc"
+    ],
+    "caption": "Discovery first"
+   },
+   {
+    "line": 5,
+    "show": [
+     "dec",
+     "e2"
+    ],
+    "hi": [
+     "dec"
+    ],
+    "caption": "Who owns what"
+   },
+   {
+    "line": 6,
+    "show": [
+     "pat",
+     "e3"
+    ],
+    "hi": [
+     "pat"
+    ],
+    "caption": "Lightest pattern"
+   },
+   {
+    "line": 7,
+    "show": [
+     "ref",
+     "e4"
+    ],
+    "hi": [
+     "ref"
+    ],
+    "caption": "Known failure mode"
+   },
+   {
+    "line": 8,
+    "show": [
+     "touch",
+     "e5"
+    ],
+    "hi": [
+     "touch"
+    ],
+    "caption": "Where it touches Claude"
+   },
+   {
+    "line": 10,
+    "show": [
+     "chk",
+     "e7"
+    ],
+    "ok": [
+     "chk",
+     "touch",
+     "ref",
+     "pat",
+     "dec",
+     "disc"
+    ],
+    "caption": "Check all five"
+   }
+  ]
+ },
+ "narration": [
+  "A sponsor writes: build a chatbot that can answer anything about our obligations.",
+  "That sentence is a wish. It is not a requirement.",
+  "If you let the word anything stand, you build an open-ended agent for a bounded problem.",
+  "So start with discovery. Four buckets: what it must do, must not do, must cost, and must prove.",
+  "Pin the data boundary. The public obligation extract, refreshed nightly, is a boundary. All our financial data is not.",
+  "Next, decomposition. Decide what Claude owns, what the existing system owns, and what a human owns.",
+  "Then the pattern. Ask five things in order: predictability, error cost, observability, latency budget, and cost.",
+  "Then the reference architecture, and the failure mode that comes with it.",
+  "Last, the touchpoints: entry point, model, context strategy, and delivery route.",
+  "The order matters. Getting it wrong causes expensive rework.",
+  "Before you answer, check five decisions: entry point, pattern, decomposition, model and context, and human in the loop.",
+  "Each wrong exam option misses exactly one of the five."
+ ],
+ "narrationZh": [
+  "发起人写道：做一个能回答任何 obligation 问题的聊天机器人。",
+  "这句话是愿望，不是需求。",
+  "如果放任\"任何\"这个词，你会为一个有边界的问题造一个开放式 agent。",
+  "所以先做调研。四类问题：必须做、不能做、成本、必须证明。",
+  "划定数据边界。每晚刷新的公开 obligation 数据是边界，\"所有财务数据\"不是。",
+  "接着是工作分解：Claude、现有系统、人各负责什么。",
+  "然后选模式。按顺序问五件事：可预测性、错误成本、可观测性、延迟预算、成本。",
+  "再选参考架构，以及它自带的失败模式。",
+  "最后是接入点：入口、模型、上下文策略和交付路线。",
+  "顺序很重要，顺序错了会造成昂贵的返工。",
+  "作答之前检查五个决策：入口、模式、分工、模型与上下文、人工介入。",
+  "每个错误选项恰好漏掉其中一个。"
+ ],
+ "cards": [
+  {
+   "q": "What are the four decisions, in order?",
+   "a": "Decomposition, pattern, reference architecture, touchpoints (entry point, model, context strategy, delivery route).",
+   "zh": "分工、模式、参考架构、接入点。"
+  },
+  {
+   "q": "What four buckets does discovery use?",
+   "a": "Must do, must not, must cost, must prove.",
+   "zh": "必须做、不能做、成本、必须证明。"
+  },
+  {
+   "q": "Why is \"all our financial data\" not a data boundary?",
+   "a": "A boundary names the exact extract and refresh cadence, for example the public obligation extract refreshed nightly.",
+   "zh": "边界要写明具体数据集和刷新频率。"
+  },
+  {
+   "q": "How do you check an architecture answer?",
+   "a": "Against five decisions: entry point, pattern, decomposition, model and context, human in the loop.",
+   "zh": "用五个决策逐一检查。"
+  },
+  {
+   "q": "What does the price of failure drive?",
+   "a": "How much you invest in validation, for example a validator for figures that reach a CFO briefing.",
+   "zh": "它决定在校验上投入多少。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D1.2",
+  "D1.5",
+  "D6.1",
+  "D1.3"
+ ]
+}

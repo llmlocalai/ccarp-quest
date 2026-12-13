@@ -1,0 +1,335 @@
+{
+ "id": "D6.2",
+ "domain": "D6",
+ "title": "Frame Trade-offs for an Informed Decision",
+ "zh": "为知情决策说明取舍",
+ "guide": "Communicate technical trade-offs and limitations to stakeholders.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "A readout answers the question asked: per-call cost. Nobody converted it to monthly cost at production scale, and nobody explained the cost of reversing the choice. A correct answer is not the same as an informed approval.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Four things in every trade-off",
+   "body": [
+    "The goal is an informed decision by the other side, not a conclusion reached for them. Every trade-off states: **what we get; what we give up; the cost of reversing the choice once the system is built around it** (most readouts skip this); and, in regulated settings, the effect on compliance posture."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "The decision package",
+   "body": [
+    "Deliver a **decision package:** options considered, evaluation criteria, recommendation and residual risk. The stakeholder has to defend this decision to their own leadership. Lead with business outcomes and state limitations honestly.",
+    "Three examples. **Stuffing context per call versus retrieval:** simpler at first, but per-call cost and latency rise at scale and reversing means rearchitecting after costs spiked. **Cutting logging for lower latency:** a smoother experience, but visibility drops and there is a compliance gap in regulated settings. **A single route versus multi-platform:** simpler auth and logging, but less flexibility on region and procurement, and a later residency requirement can get stuck switching.",
+    "Convert technical numbers into the stakeholder's units: per-call cost into monthly cost at production scale, p95 into turnaround, accuracy into rework hours. Use the sizing model, not a quoted average. Verify current prices before quoting."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S9, the choice is to load all 400 pages per call or to retrieve sections. The readout states the monthly cost at the forecast volume for each, the quality difference, and what it would take to reverse each choice after launch."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The right answer adds the missing piece: the monthly figure at production scale and the reversal cost. Distractors repeat the per-call number, hide limitations, or push the architect's preferred option without options and criteria."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Each trade-off states: what we get, what we give up, the cost of reversing, and compliance effect.",
+   "zh": "每个取舍都要说：得到什么、放弃什么、反悔的代价、对合规的影响。"
+  },
+  {
+   "en": "The reversal cost is the part most readouts skip.",
+   "zh": "大多数汇报都漏掉反悔的代价。"
+  },
+  {
+   "en": "A decision package: options, criteria, recommendation, residual risk.",
+   "zh": "决策包：选项、标准、建议、剩余风险。"
+  },
+  {
+   "en": "Convert technical figures into the stakeholder's units, such as monthly cost at production scale.",
+   "zh": "把技术数字换算成干系人的单位，比如生产规模下的月成本。"
+  },
+  {
+   "en": "Lead with business outcomes and state limitations honestly.",
+   "zh": "先讲业务结果，坦诚说明局限。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Answer only with the per-call cost.",
+   "move": "Convert to monthly cost at production scale.",
+   "why": "The sponsor cannot decide on a per-call number.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Omit the cost of reversing.",
+   "move": "State it in the readout.",
+   "why": "The cost of change is the hidden part."
+  },
+  {
+   "trap": "Hide limitations to win approval.",
+   "move": "State them honestly.",
+   "why": "The sponsor must defend the decision."
+  },
+  {
+   "trap": "Cut logging for latency without a compliance note.",
+   "move": "State the compliance effect.",
+   "why": "Visibility drops in regulated settings.",
+   "mis": "M5"
+  }
+ ],
+ "cues": [
+  "a per-call number",
+  "logging cut for speed",
+  "a single route versus multi-platform",
+  "a recommendation with no options",
+  "a regulated deployment"
+ ],
+ "scene": {
+  "title": "A trade-off readout",
+  "nodes": [
+   {
+    "id": "opt",
+    "x": 109,
+    "y": 110,
+    "w": 190,
+    "label": "Options considered",
+    "sub": "with criteria",
+    "kind": "store"
+   },
+   {
+    "id": "get",
+    "x": 380,
+    "y": 40,
+    "w": 190,
+    "label": "What we get",
+    "sub": "",
+    "kind": "box"
+   },
+   {
+    "id": "giv",
+    "x": 380,
+    "y": 150,
+    "w": 190,
+    "label": "What we give up",
+    "sub": "",
+    "kind": "box"
+   },
+   {
+    "id": "rev",
+    "x": 380,
+    "y": 260,
+    "w": 240,
+    "label": "Cost to reverse",
+    "sub": "usually missing",
+    "kind": "alert"
+   },
+   {
+    "id": "cmp",
+    "x": 380,
+    "y": 370,
+    "w": 240,
+    "label": "Compliance effect",
+    "sub": "regulated settings",
+    "kind": "gate"
+   },
+   {
+    "id": "mon",
+    "x": 720,
+    "y": 110,
+    "w": 250,
+    "label": "Monthly cost at scale",
+    "sub": "not per call",
+    "kind": "tool"
+   },
+   {
+    "id": "pkg",
+    "x": 720,
+    "y": 300,
+    "w": 260,
+    "label": "Decision package",
+    "sub": "recommend, residual risk",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "opt",
+    "to": "get"
+   },
+   {
+    "id": "e2",
+    "from": "opt",
+    "to": "giv"
+   },
+   {
+    "id": "e3",
+    "from": "opt",
+    "to": "rev"
+   },
+   {
+    "id": "e4",
+    "from": "opt",
+    "to": "cmp"
+   },
+   {
+    "id": "e5",
+    "from": "get",
+    "to": "mon"
+   },
+   {
+    "id": "e6",
+    "from": "rev",
+    "to": "pkg"
+   },
+   {
+    "id": "e7",
+    "from": "cmp",
+    "to": "pkg"
+   },
+   {
+    "id": "e8",
+    "from": "mon",
+    "to": "pkg"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "opt"
+    ],
+    "hi": [
+     "opt"
+    ],
+    "caption": "Options and criteria"
+   },
+   {
+    "line": 2,
+    "show": [
+     "get",
+     "e1",
+     "giv",
+     "e2"
+    ],
+    "hi": [
+     "get",
+     "giv"
+    ],
+    "caption": "Get and give up"
+   },
+   {
+    "line": 3,
+    "show": [
+     "rev",
+     "e3"
+    ],
+    "warn": [
+     "rev"
+    ],
+    "caption": "The reversal cost"
+   },
+   {
+    "line": 4,
+    "show": [
+     "cmp",
+     "e4"
+    ],
+    "hi": [
+     "cmp"
+    ],
+    "caption": "Compliance effect"
+   },
+   {
+    "line": 5,
+    "show": [
+     "mon",
+     "e5"
+    ],
+    "ok": [
+     "mon"
+    ],
+    "caption": "Monthly, at scale"
+   },
+   {
+    "line": 7,
+    "show": [
+     "pkg",
+     "e6",
+     "e7",
+     "e8"
+    ],
+    "ok": [
+     "pkg"
+    ],
+    "caption": "A package to defend"
+   }
+  ]
+ },
+ "narration": [
+  "A readout answers the question asked: the cost per call.",
+  "Nobody converted it to monthly cost at production scale.",
+  "Nobody explained the cost of reversing the choice. A correct answer is not an informed approval.",
+  "Every trade off states what we get and what we give up.",
+  "It also states the cost to reverse once the system is built, which most readouts skip.",
+  "In regulated settings, add the effect on compliance posture.",
+  "Deliver a decision package: options, criteria, recommendation, residual risk.",
+  "The stakeholder will defend it to their own leadership. State limitations honestly."
+ ],
+ "narrationZh": [
+  "汇报回答了被问到的问题：每次调用的成本。",
+  "没有人把它换算成生产规模下的月成本。",
+  "也没有人解释反悔的代价。正确回答不等于知情批准。",
+  "每个取舍都说明得到什么、放弃什么。",
+  "还要说明系统建成后反悔的代价，这是多数汇报漏掉的。",
+  "在受监管场景里，加上对合规状况的影响。",
+  "交付决策包：选项、标准、建议、剩余风险。",
+  "干系人要向自己的领导层辩护这个决定，所以要坦诚说明局限。"
+ ],
+ "cards": [
+  {
+   "q": "What does every trade-off state?",
+   "a": "What we get, what we give up, the cost of reversing, and the compliance effect.",
+   "zh": "得到、放弃、反悔代价、合规影响。"
+  },
+  {
+   "q": "Which piece is usually missing?",
+   "a": "The cost of reversing the choice once built.",
+   "zh": "反悔的代价。"
+  },
+  {
+   "q": "What is in a decision package?",
+   "a": "Options considered, criteria, recommendation, residual risk.",
+   "zh": "选项、标准、建议、剩余风险。"
+  },
+  {
+   "q": "Why convert units?",
+   "a": "Stakeholders decide in monthly cost and turnaround, not per call or p95.",
+   "zh": "干系人用月成本和周转时间决策。"
+  },
+  {
+   "q": "Cutting logging for latency?",
+   "a": "Smoother experience, but visibility drops and a compliance gap appears in regulated settings.",
+   "zh": "体验更顺，但可见性下降。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D6.1",
+  "D6.4",
+  "D4.5",
+  "D5.4"
+ ]
+}

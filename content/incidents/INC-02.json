@@ -1,0 +1,192 @@
+{
+ "id": "INC-02",
+ "title": "Quiet quality decline",
+ "domain": "D4",
+ "objectives": [
+  "D4.4",
+  "D4.6",
+  "D7.3"
+ ],
+ "brief": "Illustrative scenario. A policy assistant (S4) shows green dashboards, but reviewers say answers are getting worse. **Run the incident.**",
+ "stages": [
+  {
+   "clock": "T+00:00",
+   "reveal": [
+    {
+     "kind": "metric",
+     "title": "Dashboards",
+     "lines": [
+      "uptime 99.9%",
+      "latency normal",
+      "no deploys this quarter"
+     ]
+    },
+    {
+     "kind": "chat",
+     "title": "Reviewers",
+     "lines": [
+      "more wrong citations lately"
+     ]
+    }
+   ],
+   "prompt": "What is the first action?",
+   "choices": [
+    {
+     "t": "Rerun the eval set and check model, prompt and corpus changes.",
+     "tag": "classify",
+     "pts": 10,
+     "fb": "No code change, so check drift."
+    },
+    {
+     "t": "Raise the model tier.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "Cause unknown."
+    },
+    {
+     "t": "Roll back.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "No deploy."
+    },
+    {
+     "t": "Add more dashboards.",
+     "tag": "wrong",
+     "pts": 0,
+     "fb": "Dashboards are green already."
+    }
+   ]
+  },
+  {
+   "clock": "T+00:20",
+   "reveal": [
+    {
+     "kind": "metric",
+     "title": "Eval",
+     "lines": [
+      "retrieval hit rate: 91% to 68%",
+      "corpus size: 3x"
+     ]
+    }
+   ],
+   "prompt": "What is the cause?",
+   "choices": [
+    {
+     "t": "Retrieval drift after corpus growth outpaced the index.",
+     "tag": "classify",
+     "pts": 10,
+     "fb": "The hit rate fell with corpus growth."
+    },
+    {
+     "t": "The model degraded.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Eval isolates retrieval."
+    },
+    {
+     "t": "Users changed.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Not supported."
+    },
+    {
+     "t": "Prompt too short.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Not shown."
+    }
+   ]
+  },
+  {
+   "clock": "T+00:40",
+   "reveal": [
+    {
+     "kind": "log",
+     "title": "Index",
+     "lines": [
+      "chunk size unchanged",
+      "index not rebuilt since launch"
+     ]
+    }
+   ],
+   "prompt": "What is the fix?",
+   "choices": [
+    {
+     "t": "Rebuild and tune the index, then rerun the eval to confirm.",
+     "tag": "mitigate",
+     "pts": 10,
+     "fb": "Fix the cause and measure."
+    },
+    {
+     "t": "Switch to a larger model.",
+     "tag": "redesign",
+     "pts": -3,
+     "fb": "Does not fix retrieval."
+    },
+    {
+     "t": "Add a disclaimer.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Does not fix quality."
+    },
+    {
+     "t": "Disable retrieval.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "Loses grounding."
+    }
+   ]
+  },
+  {
+   "clock": "T+01:00",
+   "reveal": [
+    {
+     "kind": "page",
+     "title": "Follow up",
+     "lines": [
+      "Runbook has no row for this symptom."
+     ]
+    }
+   ],
+   "prompt": "What do you add?",
+   "choices": [
+    {
+     "t": "A runbook row and a scheduled eval with retrieval hit-rate alert.",
+     "tag": "learn",
+     "pts": 10,
+     "fb": "Teaches and detects."
+    },
+    {
+     "t": "A weekly email.",
+     "tag": "wrong",
+     "pts": 0,
+     "fb": "Weak."
+    },
+    {
+     "t": "Nothing.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "Recurs."
+    },
+    {
+     "t": "A bigger index only.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "No detection."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "No code change means check model, prompt and corpus.",
+  "Green dashboards do not measure quality.",
+  "Add a scheduled eval."
+ ],
+ "regressionEvals": [
+  "Retrieval hit rate on the eval set"
+ ],
+ "monitors": [
+  "Retrieval hit rate",
+  "Reviewer flags"
+ ]
+}

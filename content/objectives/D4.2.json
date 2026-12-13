@@ -1,0 +1,357 @@
+{
+ "id": "D4.2",
+ "domain": "D4",
+ "title": "Build Evaluation Datasets and Frameworks",
+ "zh": "构建评测数据集与框架",
+ "guide": "Design evaluation datasets and frameworks (golden datasets, code-based vs. LLM-as-judge, human review).",
+ "level": "untested",
+ "minutes": 50,
+ "hook": "A team uses an LLM judge to grade \"no claim was auto-denied\" because the risk is high. The check is deterministic, so it is a code check. Wherever a deterministic check exists, use code.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Three scoring methods, one test",
+   "body": [
+    "Build a **golden dataset**: representative inputs plus edge cases and counterexamples, with expected outputs. Run automated code checks pass or fail. Score behavior that needs explanation with a judge model that gives a score and a rationale.",
+    "The test: **does this check need explanation?** Wherever a deterministic check exists, use code, even for high-risk behavior. \"No claim auto-denied\" is a code check, not a judge call."
+   ],
+   "table": {
+    "head": [
+     "Method",
+     "Use for",
+     "Weakness"
+    ],
+    "rows": [
+     [
+      "Code-based",
+      "Schema, JSON parsing, regex, length, exact match, numeric comparison, whether an action fired, identifier leakage",
+      "Cannot judge tone, reasoning, helpfulness"
+     ],
+     [
+      "LLM-as-judge",
+      "Quality, instruction following, reasoning, faithfulness, completeness, tone",
+      "Inconsistent at edge cases; about one call per item"
+     ],
+     [
+      "Human review",
+      "High-risk or novel behavior; calibrating the judge",
+      "Low throughput; reviewer variance; sample only"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "A rigorous judge, and what goes stale",
+   "body": [
+    "A rigorous judge has a detailed rubric, a small fixed label set, a required rationale, calibration against human labels, and runs on a **different model** than the one it grades. An uncalibrated judge is worse than none. Volume beats perfection: many low-cost automated cases find more regressions and can run on every change.",
+    "The highest-risk moment is a **stale eval**: the prompt changes but the golden set does not, so tests keep passing while measuring behavior that no longer exists.",
+    "Eval runs fail loudly; production degrades gracefully. A silent fallback-model switch during an eval run mixes two models' scores. For rate limits in a batch eval, respect retry-after, limit concurrency, or use the Message Batches API."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S2 grades \"no claim above $10,000 is auto-denied\" with a code check on the action log. Politeness and explanation quality go to a calibrated judge on a different model. A sample of hard cases goes to human review, which also calibrates the judge."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The trap is the judge for a deterministic high-risk rule. Another is a judge from the same model family grading its own output. A third is a golden set that never changed while the prompt did."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Ask: does this check need explanation? If not, use code, even for high-risk behavior.",
+   "zh": "问：这个检查需要解释吗？不需要就用代码，高风险也一样。"
+  },
+  {
+   "en": "A judge needs a rubric, fixed labels, a rationale, calibration to human labels, and a different model.",
+   "zh": "评审模型需要评分细则、固定标签、理由、对人工标注的校准，并且用不同的模型。"
+  },
+  {
+   "en": "An uncalibrated judge is worse than none.",
+   "zh": "未校准的评审比没有更糟。"
+  },
+  {
+   "en": "Human review is for high-risk or novel behavior and for calibrating the judge. Sample only.",
+   "zh": "人工审核用于高风险或新行为以及校准评审，只做抽样。"
+  },
+  {
+   "en": "Update the golden set whenever the prompt changes. A stale eval measures behavior that no longer exists.",
+   "zh": "改 prompt 时同步更新金标集，过期的评测在测不存在的行为。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Use an LLM judge for no claim was auto-denied.",
+   "move": "Write a code check on the action log.",
+   "why": "A deterministic check exists.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Judge with the same model that wrote the answer.",
+   "move": "Use a different model for the judge.",
+   "why": "A model favors its own style."
+  },
+  {
+   "trap": "Trust an uncalibrated judge.",
+   "move": "Calibrate against human labels first.",
+   "why": "Worse than none.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Keep the old golden set after a prompt rewrite.",
+   "move": "Update it with the prompt.",
+   "why": "It measures behavior that no longer exists.",
+   "mis": "M9"
+  }
+ ],
+ "cues": [
+  "a deterministic high-risk rule",
+  "a judge from the same model",
+  "an uncalibrated judge",
+  "a prompt changed with the dataset unchanged",
+  "a rate-limited batch eval"
+ ],
+ "scene": {
+  "title": "Pick the scoring method",
+  "nodes": [
+   {
+    "id": "chk",
+    "x": 109,
+    "y": 120,
+    "w": 190,
+    "label": "Needs explanation?",
+    "sub": "the one test",
+    "kind": "gate"
+   },
+   {
+    "id": "code",
+    "x": 400,
+    "y": 40,
+    "w": 230,
+    "label": "Code check",
+    "sub": "no claim auto-denied",
+    "kind": "tool"
+   },
+   {
+    "id": "judge",
+    "x": 400,
+    "y": 190,
+    "w": 230,
+    "label": "LLM judge",
+    "sub": "tone, reasoning",
+    "kind": "model"
+   },
+   {
+    "id": "human",
+    "x": 400,
+    "y": 340,
+    "w": 230,
+    "label": "Human review",
+    "sub": "high-risk, calibrates",
+    "kind": "user"
+   },
+   {
+    "id": "gold",
+    "x": 720,
+    "y": 100,
+    "w": 220,
+    "label": "Golden dataset",
+    "sub": "edge cases, counterexamples",
+    "kind": "store"
+   },
+   {
+    "id": "stale",
+    "x": 720,
+    "y": 280,
+    "w": 240,
+    "label": "Prompt changed",
+    "sub": "dataset did not",
+    "kind": "alert"
+   },
+   {
+    "id": "cal",
+    "x": 720,
+    "y": 430,
+    "w": 240,
+    "label": "Calibrate the judge",
+    "sub": "different model, rationale",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "chk",
+    "to": "code"
+   },
+   {
+    "id": "e2",
+    "from": "chk",
+    "to": "judge"
+   },
+   {
+    "id": "e3",
+    "from": "chk",
+    "to": "human"
+   },
+   {
+    "id": "e4",
+    "from": "code",
+    "to": "gold"
+   },
+   {
+    "id": "e5",
+    "from": "judge",
+    "to": "cal"
+   },
+   {
+    "id": "e6",
+    "from": "human",
+    "to": "cal"
+   },
+   {
+    "id": "e7",
+    "from": "gold",
+    "to": "stale",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "chk"
+    ],
+    "hi": [
+     "chk"
+    ],
+    "caption": "Does it need explanation?"
+   },
+   {
+    "line": 2,
+    "show": [
+     "code",
+     "e1"
+    ],
+    "ok": [
+     "code"
+    ],
+    "caption": "No: write code"
+   },
+   {
+    "line": 4,
+    "show": [
+     "judge",
+     "e2"
+    ],
+    "hi": [
+     "judge"
+    ],
+    "caption": "Yes: calibrated judge"
+   },
+   {
+    "line": 5,
+    "show": [
+     "human",
+     "e3",
+     "cal",
+     "e5",
+     "e6"
+    ],
+    "ok": [
+     "cal"
+    ],
+    "caption": "Humans calibrate it"
+   },
+   {
+    "line": 6,
+    "show": [
+     "gold",
+     "e4"
+    ],
+    "hi": [
+     "gold"
+    ],
+    "caption": "Golden set"
+   },
+   {
+    "line": 7,
+    "show": [
+     "stale",
+     "e7"
+    ],
+    "bad": [
+     "stale"
+    ],
+    "caption": "Stale evals pass quietly"
+   }
+  ]
+ },
+ "narration": [
+  "A team uses an LLM judge to grade whether any claim was auto-denied.",
+  "The risk is high, so they reached for a judge. That is the mistake.",
+  "Ask one question: does this check need explanation?",
+  "If a deterministic check exists, use code, even for high-risk behavior.",
+  "Use a judge for tone, reasoning, and faithfulness, with a rubric, fixed labels, and a rationale.",
+  "Calibrate it against human labels, and run it on a different model.",
+  "Human review is for high-risk or novel behavior. Sample only.",
+  "The riskiest moment is a stale eval. The prompt changed and the golden set did not.",
+  "Eval runs fail loudly. A silent model fallback mixes two models scores."
+ ],
+ "narrationZh": [
+  "团队用 LLM 评审来判断是否有理赔被自动拒绝。",
+  "风险高，所以他们选了评审模型，这是错误。",
+  "只问一个问题：这个检查需要解释吗？",
+  "只要存在确定性检查就用代码，高风险也一样。",
+  "语气、推理、忠实度用评审模型，配评分细则、固定标签和理由。",
+  "用人工标注校准它，并且用另一个模型来跑。",
+  "人工审核用于高风险或新行为，只做抽样。",
+  "最危险的是评测过期：prompt 变了，金标集没变。",
+  "评测运行要大声失败。静默回退模型会把两个模型的分数混在一起。"
+ ],
+ "cards": [
+  {
+   "q": "Code, judge or human?",
+   "a": "Does the check need explanation? No: code. Yes: judge. High-risk or novel: human sample and calibration.",
+   "zh": "不需要解释：代码；需要：评审；高风险或新行为：人工抽样。"
+  },
+  {
+   "q": "Rigorous judge ingredients?",
+   "a": "Detailed rubric, small fixed labels, rationale, calibration to human labels, different model.",
+   "zh": "细则、固定标签、理由、校准、不同模型。"
+  },
+  {
+   "q": "Why is an uncalibrated judge worse than none?",
+   "a": "It produces confident scores nobody can trust.",
+   "zh": "它产生没人能信的自信分数。"
+  },
+  {
+   "q": "Highest-risk eval moment?",
+   "a": "A stale eval: the prompt changed but the golden set did not.",
+   "zh": "评测过期。"
+  },
+  {
+   "q": "Rate limits in a batch eval?",
+   "a": "Respect retry-after, limit concurrency, or use the Message Batches API.",
+   "zh": "遵守 retry-after、限并发或用 Batches API。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D4.1",
+  "D4.3",
+  "D5.1",
+  "D4.4"
+ ]
+}

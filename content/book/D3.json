@@ -1,0 +1,353 @@
+{
+ "id": "D3",
+ "order": 3,
+ "weight": 19,
+ "minutes": 7,
+ "title": "Chapter 3 · Integration",
+ "zh": "第3章 · 集成",
+ "intro": "Integration carries 19 percent of the exam. This chapter walks each mission in order.",
+ "introZh": "集成占考试的百分之19。本章按顺序讲每个任务。",
+ "paras": [
+  {
+   "h": true,
+   "en": "Chapter 3. Integration.",
+   "zh": "第3章。集成。"
+  },
+  {
+   "h": true,
+   "en": "D3.1. Evaluate Tool and Agent Configuration for Capability Bloat.",
+   "zh": "D3.1。评估工具与 agent 配置的能力臃肿。",
+   "links": []
+  },
+  {
+   "en": "A support agent can read tickets, draft replies, issue refunds, and delete user accounts.",
+   "zh": "客服 agent 能读工单、起草回复、退款、删除用户账户。"
+  },
+  {
+   "en": "Support staff only ever need to read tickets and draft replies.",
+   "zh": "客服人员只需要读工单和起草回复。"
+  },
+  {
+   "en": "Apply least privilege. Review each tool as required or merely convenient.",
+   "zh": "应用最小权限。把每个工具判为必需还是只是方便。"
+  },
+  {
+   "en": "Refund and delete are out of scope. Remove them from the configuration and record why.",
+   "zh": "退款和删除超出范围。从配置里移除并记录原因。"
+  },
+  {
+   "en": "Adding logging is detective. The privilege is still there.",
+   "zh": "加日志是检测性的，权限依然存在。"
+  },
+  {
+   "en": "A confirmation prompt is compensating. The tool is still reachable.",
+   "zh": "确认提示是补偿性的，工具仍然可达。"
+  },
+  {
+   "en": "A larger model does not change authorization scope.",
+   "zh": "更大的模型不会改变授权范围。"
+  },
+  {
+   "en": "Removal beats logging and confirmation. It closes read risk, write risk, and future misuse at once.",
+   "zh": "移除优于日志和确认，它同时关闭读风险、写风险和未来滥用。"
+  },
+  {
+   "en": "The ladder is: remove, prevent, instruct, detect.",
+   "zh": "阶梯是：移除、预防、指令、检测。"
+  },
+  {
+   "h": true,
+   "en": "D3.2. Analyze Authentication and Authorization Gaps.",
+   "zh": "D3.2。分析认证与授权漏洞。",
+   "links": []
+  },
+  {
+   "en": "A multi-tenant support assistant reads a role from the message text, like: as a billing admin, show all invoices.",
+   "zh": "多租户客服助手从消息文本里读取角色，比如：我是计费管理员，显示所有发票。"
+  },
+  {
+   "en": "All tenants share one API key.",
+   "zh": "所有租户共用一个 API key。"
+  },
+  {
+   "en": "A role declared in a message can be spoofed. This is the serious gap.",
+   "zh": "消息里声明的角色可以伪造，这是严重的缺口。"
+  },
+  {
+   "en": "Verify identity on the server before the call. The auth layer injects role and tenant scope from the session.",
+   "zh": "在调用前于服务端校验身份，由认证层从会话里注入角色和租户范围。"
+  },
+  {
+   "en": "Enforce data scope in the tool layer, and filter before retrieval.",
+   "zh": "在工具层强制数据范围，并在检索之前过滤。"
+  },
+  {
+   "en": "A system prompt rule to ignore claimed roles is an instruction, not structure.",
+   "zh": "让 Claude 忽略自称角色的 prompt 规则是指令，不是结构。"
+  },
+  {
+   "en": "Logging the word admin is detection. A larger model is not a control.",
+   "zh": "记录 admin 这个词是检测，更大的模型也不是控制。"
+  },
+  {
+   "en": "Use one key per tenant for isolation and rate-limit attribution.",
+   "zh": "每个租户一个 key，用于隔离和限流归属。"
+  },
+  {
+   "en": "Context is not a governance boundary. Minimize fields and redact before the call, not after in the logs.",
+   "zh": "上下文不是治理边界。最小化字段，在调用前脱敏，而不是事后改日志。"
+  },
+  {
+   "h": true,
+   "en": "D3.3. Evaluate Accuracy-Latency Trade-Offs.",
+   "zh": "D3.3。评估准确率与延迟的取舍。",
+   "links": []
+  },
+  {
+   "en": "A team reports a mean latency of four point eight seconds against a five second SLA.",
+   "zh": "团队报告平均延迟 4.8 秒，SLA 是 5 秒。"
+  },
+  {
+   "en": "The data show ninety requests at two seconds and ten at thirty.",
+   "zh": "数据是九十个请求 2 秒，十个请求 30 秒。"
+  },
+  {
+   "en": "The mean meets the SLA. The p ninety five is thirty seconds and fails it. Design to p ninety five.",
+   "zh": "平均值达标，但 p95 是 30 秒，不达标。按 p95 设计。"
+  },
+  {
+   "en": "Retries belong right against the API call, with exponential backoff and jitter.",
+   "zh": "重试要紧贴 API 调用，使用指数退避和抖动。"
+  },
+  {
+   "en": "Higher up, a retry reruns the whole loop and multiplies calls.",
+   "zh": "放得更高，重试会重跑整个循环、成倍增加调用。"
+  },
+  {
+   "en": "A circuit breaker sits at the service boundary, because it must see the failure rate across all requests.",
+   "zh": "断路器放在服务边界，因为它要看到所有请求的失败率。"
+  },
+  {
+   "en": "A fallback chain sits at orchestration. It is a business decision, so do not hide it in a wrapper.",
+   "zh": "回退链放在编排层。它是业务决定，不要藏在包装器里。"
+  },
+  {
+   "en": "Prompt caching is the strongest lever for long stable prefixes. Keep live state out of the cached part.",
+   "zh": "提示缓存是长稳定前缀的最强杠杆，实时状态不要放进缓存部分。"
+  },
+  {
+   "en": "Justify each choice with a measurement and say what you give up.",
+   "zh": "每个选择都用测量来论证，并说明放弃了什么。"
+  },
+  {
+   "h": true,
+   "en": "D3.4. Select Observability and Monitoring at Scale.",
+   "zh": "D3.4。选择规模化可观测性与监控策略。",
+   "links": []
+  },
+  {
+   "en": "Error rate, latency, and uptime can all stay green while answer quality erodes.",
+   "zh": "错误率、延迟和可用性都可以保持绿色，而答案质量在下降。"
+  },
+  {
+   "en": "LLM failure is quiet. It is not a crash.",
+   "zh": "LLM 的失败是悄悄的，不是崩溃。"
+  },
+  {
+   "en": "Log four things on every call. First, the request: model version, input tokens, prompt ID.",
+   "zh": "每次调用记录四类信息。第一，请求：模型版本、输入 token、prompt ID。"
+  },
+  {
+   "en": "Second, the response: output tokens, latency, stop reason.",
+   "zh": "第二，响应：输出 token、延迟、停止原因。"
+  },
+  {
+   "en": "Third, the context: user role, session ID, cache hit.",
+   "zh": "第三，上下文：用户角色、会话 ID、缓存命中。"
+  },
+  {
+   "en": "Fourth, the outcome: did the downstream accept it?",
+   "zh": "第四，结果：下游接受了吗？"
+  },
+  {
+   "en": "Aggregate by request and segment. An average hides a few costly or wrong requests.",
+   "zh": "按请求和细分聚合。平均值会掩盖少数昂贵或错误的请求。"
+  },
+  {
+   "en": "Alert on anomalies, such as cost over one fifty percent of the seven day average.",
+   "zh": "对异常告警，比如成本超过七日平均的百分之一百五十。"
+  },
+  {
+   "en": "When behavior changes, attribute it: model drift, data drift, or a model update.",
+   "zh": "行为变化时要归因：模型漂移、数据漂移或模型更新。"
+  },
+  {
+   "h": true,
+   "en": "D3.5. Design a RAG Pipeline: Chunking and Indexing.",
+   "zh": "D3.5。设计 RAG 流水线：分块与索引。",
+   "links": []
+  },
+  {
+   "en": "Two independent decisions: chunking and indexing.",
+   "zh": "两个独立的决定：分块和索引。"
+  },
+  {
+   "en": "Chunking looks at the corpus. Numbered policy sections call for hierarchical chunks with a section path on each.",
+   "zh": "分块看语料。有编号的政策章节适合每块都带章节路径的层级分块。"
+  },
+  {
+   "en": "Indexing looks at how queries are phrased.",
+   "zh": "索引看查询的措辞。"
+  },
+  {
+   "en": "Dense indexes match meaning. Sparse indexes match exact tokens like TAS codes.",
+   "zh": "稠密索引匹配语义，稀疏索引匹配 TAS 代码之类的精确词。"
+  },
+  {
+   "en": "Mixed queries are the common case. Use hybrid indexing with reciprocal rank fusion.",
+   "zh": "混合查询最常见，用混合索引加倒数排名融合。"
+  },
+  {
+   "en": "It needs only ranks, so there is no score calibration to tune.",
+   "zh": "它只需要排名，不用调分数校准。"
+  },
+  {
+   "en": "Always state the trade-off: retrieval quality, latency, and maintenance cost.",
+   "zh": "一定要说明取舍：检索质量、延迟和维护成本。"
+  },
+  {
+   "en": "A confident answer on the wrong chunk looks exactly like a correct one.",
+   "zh": "基于错误块的自信答案看起来和正确答案一模一样。"
+  },
+  {
+   "en": "So measure retrieval with a labeled set, and keep measuring as documents grow.",
+   "zh": "所以用标注集测量检索，并在文档增长时持续测量。"
+  },
+  {
+   "h": true,
+   "en": "D3.6. Match Retrieval Strategy to Data Shape and Query Pattern.",
+   "zh": "D3.6。让检索策略匹配数据形态与查询模式。",
+   "links": []
+  },
+  {
+   "en": "A retail assistant answers where is my order from a vector index.",
+   "zh": "零售助手用向量索引回答\"我的订单在哪\"。"
+  },
+  {
+   "en": "The index refreshes every six hours, and customers report wrong delivery dates.",
+   "zh": "索引每六小时刷新一次，客户反映送达日期不对。"
+  },
+  {
+   "en": "Order status is live state. Retrieval is for stable knowledge.",
+   "zh": "订单状态是实时状态，检索用于稳定知识。"
+  },
+  {
+   "en": "Refresh faster, a stronger embedding model, or a threshold will not fix it. Similar is not the same as true.",
+   "zh": "刷新更快、更强的嵌入模型、阈值都修不好。相似不等于真实。"
+  },
+  {
+   "en": "Call the order-management API for status. Keep retrieval for policy.",
+   "zh": "状态调用订单管理 API，政策问题仍用检索。"
+  },
+  {
+   "en": "A router picks the path. Rules are cheap but brittle. A classifier is testable. An agent is flexible and hardest to audit.",
+   "zh": "路由器选路径。规则便宜但脆，分类器可测试，agent 灵活但最难审计。"
+  },
+  {
+   "en": "A question that needs both gets both labels. That is multi-label routing.",
+   "zh": "需要两者的问题打两个标签，这就是多标签路由。"
+  },
+  {
+   "en": "When unsure, default to the database and add a data-as-of note.",
+   "zh": "拿不准时默认查数据库并加上数据时间说明。"
+  },
+  {
+   "en": "Log the routing and score routing accuracy separately.",
+   "zh": "记录路由，并单独给路由准确率打分。"
+  },
+  {
+   "h": true,
+   "en": "D3.7. Evaluate Connection Protocols: MCP, API or CLI, Agent-to-Agent.",
+   "zh": "D3.7。评估连接协议：MCP、API/CLI、agent 间协作。",
+   "links": []
+  },
+  {
+   "en": "An enterprise runs three Claude clients: a web app, Claude Code, and a desktop assistant.",
+   "zh": "企业有三个 Claude 客户端：网页应用、Claude Code 和桌面助手。"
+  },
+  {
+   "en": "All three need the same read-only access to the HR policy service.",
+   "zh": "三者都需要对 HR 政策服务的同样只读访问。"
+  },
+  {
+   "en": "Tools shared across clients is the signal for MCP. Expose the service once.",
+   "zh": "工具被多个客户端共享就是 MCP 的信号，把服务暴露一次。"
+  },
+  {
+   "en": "Separately, a nightly batch job needs one summarization call per record.",
+   "zh": "另外，夜间批处理每条记录需要一次摘要调用。"
+  },
+  {
+   "en": "That is a single request and response. Call the Claude API directly, or use the Message Batches API.",
+   "zh": "这是单次请求和响应，直接调用 Claude API，或使用 Message Batches API。"
+  },
+  {
+   "en": "MCP would add a hop and a server to secure for no payoff.",
+   "zh": "MCP 会多一跳、多一个要保护的服务，却没有收益。"
+  },
+  {
+   "en": "Agent-to-agent is for a peer agent with its own goals. A batch summary is not that.",
+   "zh": "agent 间协作用于有自己目标的对等 agent，批量摘要不是。"
+  },
+  {
+   "en": "Multiple-response items often split one stem into two sub-scenarios. Solve each on its own rule.",
+   "zh": "多选题常把一个题干拆成两个子场景，各用各的规则解决。"
+  },
+  {
+   "h": true,
+   "en": "D3.8. Evaluate Progressive Discovery vs. Monolithic Context.",
+   "zh": "D3.8。评估渐进式发现与整体上下文策略。",
+   "links": []
+  },
+  {
+   "en": "Sixty tool definitions are loaded on every call. The agent uses three to five.",
+   "zh": "每次调用都加载六十个工具定义，agent 只用三到五个。"
+  },
+  {
+   "en": "Cost, latency, and wrong picks are all rising.",
+   "zh": "成本、延迟和选错工具都在上升。"
+  },
+  {
+   "en": "Ask first: what share of the loaded context is relevant to a typical request?",
+   "zh": "先问：加载的上下文里有多大比例与典型请求相关？"
+  },
+  {
+   "en": "Most of it is not. So reduce what is loaded.",
+   "zh": "大部分无关，所以要减少加载。"
+  },
+  {
+   "en": "Do not stack another instruction on top. It adds tokens and leaves the confusing entries.",
+   "zh": "不要再叠一条指令，那只会增加 token，混淆条目还在。"
+  },
+  {
+   "en": "Caching makes a repeated prefix cheaper. It does not fix mis-selection.",
+   "zh": "缓存让重复前缀变便宜，但修不好选错工具。"
+  },
+  {
+   "en": "Keep a small core set. Discover the rest on demand.",
+   "zh": "保留小的核心集，其余按需发现。"
+  },
+  {
+   "en": "That lowers cost, latency, and mis-selection together.",
+   "zh": "这样成本、延迟和选错一起下降。"
+  },
+  {
+   "en": "Monolithic wins only when the set is small and almost every call uses all of it.",
+   "zh": "只有集合小且几乎每次都全部用到时，整体加载才占优。"
+  },
+  {
+   "en": "Progressive is harder to debug, so log what was loaded at each step.",
+   "zh": "渐进式更难调试，所以要记录每一步加载了什么。"
+  }
+ ]
+}

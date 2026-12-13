@@ -1,0 +1,333 @@
+{
+ "id": "D4.6",
+ "domain": "D4",
+ "title": "Monitor Production with Logging and Observability",
+ "zh": "用日志与可观测性监控生产系统",
+ "guide": "Monitor production Claude-based systems using logging and observability tools.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "Dashboards are green for a quarter while quality erodes. The loop that fixes this feeds labels back into eval and tracks every change.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Close the loop",
+   "body": [
+    "Monitoring in D4 closes the loop with evaluation. Log request, response, context and outcome on every call. Sample production outputs and score them by segment. **Label outputs accept, revise or reject and feed the labels back into the eval suite.** The suite then reflects real failures."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "What to alert on and how to attribute",
+   "body": [
+    "Four layers: request tracing; aggregate metrics (cost per request, p50 and p95, task success from downstream acceptance, error rate by type); anomaly alerts (cost over 150% of a 7-day average, p95 above the SLA); change attribution (model drift, data drift, model-update effect).",
+    "Output drift needs periodic distribution comparisons, because a spike alert will not see it. Break metrics down per request and segment. Task success comes from **downstream acceptance**, not from the model's own confidence.",
+    "In orchestrated systems use **one shared trace ID**. After an incident, you must be able to reconstruct request, context, and outcome for any single decision. The decision log is itself sensitive data: minimize it, limit retention and control access."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S4, a nightly job samples answers by question type, scores them with a calibrated judge and code checks, and posts the distribution next to the SLA dashboard. Rejected outputs become new eval cases the next morning."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The wrong options watch only uptime and errors, add logging when a gate is possible, or never turn production findings into eval cases. The right answer instruments by segment and feeds labels back."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Log request, response, context and outcome on every call.",
+   "zh": "每次调用都记录请求、响应、上下文和结果。"
+  },
+  {
+   "en": "Sample production outputs and score them by segment.",
+   "zh": "抽样生产输出并按细分评分。"
+  },
+  {
+   "en": "Task success comes from downstream acceptance, not model confidence.",
+   "zh": "任务成功要看下游是否接受，而不是模型的置信度。"
+  },
+  {
+   "en": "Label accept, revise or reject and feed the labels back into eval.",
+   "zh": "标注接受、修改、拒绝，并回流到评测集。"
+  },
+  {
+   "en": "The decision log is sensitive: minimize, limit retention, control access.",
+   "zh": "决策日志本身敏感：最小化、限制保留期、控制访问。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Watch only uptime and error rate.",
+   "move": "Add sampled quality scoring by segment.",
+   "why": "Failures are quiet.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Add logging where a gate is possible.",
+   "move": "Prefer the preventive control, log as well.",
+   "why": "Logs tell you later.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Never convert findings into tests.",
+   "move": "Feed rejected outputs back into eval.",
+   "why": "The suite goes stale.",
+   "mis": "M9"
+  },
+  {
+   "trap": "Keep full logs forever.",
+   "move": "Minimize and limit retention.",
+   "why": "The log is sensitive data."
+  }
+ ],
+ "cues": [
+  "dashboards green, complaints rising",
+  "cost spike alert",
+  "multi-agent trace missing",
+  "rejected outputs with no follow-up",
+  "a log with PII"
+ ],
+ "scene": {
+  "title": "The monitoring loop",
+  "nodes": [
+   {
+    "id": "call",
+    "x": 100,
+    "y": 110,
+    "w": 160,
+    "label": "Every call",
+    "sub": "four logged things",
+    "kind": "user"
+   },
+   {
+    "id": "samp",
+    "x": 340,
+    "y": 110,
+    "w": 220,
+    "label": "Sample and score",
+    "sub": "by segment",
+    "kind": "tool"
+   },
+   {
+    "id": "acc",
+    "x": 640,
+    "y": 110,
+    "w": 220,
+    "label": "Accept, revise, reject",
+    "sub": "downstream labels",
+    "kind": "gate"
+   },
+   {
+    "id": "eval",
+    "x": 640,
+    "y": 290,
+    "w": 220,
+    "label": "Eval suite",
+    "sub": "new cases from rejects",
+    "kind": "store"
+   },
+   {
+    "id": "alert",
+    "x": 340,
+    "y": 290,
+    "w": 230,
+    "label": "Anomaly alerts",
+    "sub": "cost 150%, p95",
+    "kind": "alert"
+   },
+   {
+    "id": "trace",
+    "x": 109,
+    "y": 290,
+    "w": 190,
+    "label": "Shared trace ID",
+    "sub": "across subagents",
+    "kind": "box"
+   },
+   {
+    "id": "sens",
+    "x": 400,
+    "y": 460,
+    "w": 300,
+    "label": "Decision log is sensitive",
+    "sub": "minimize, retain, control",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "call",
+    "to": "samp"
+   },
+   {
+    "id": "e2",
+    "from": "samp",
+    "to": "acc"
+   },
+   {
+    "id": "e3",
+    "from": "acc",
+    "to": "eval"
+   },
+   {
+    "id": "e4",
+    "from": "samp",
+    "to": "alert"
+   },
+   {
+    "id": "e5",
+    "from": "call",
+    "to": "trace"
+   },
+   {
+    "id": "e6",
+    "from": "eval",
+    "to": "sens",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "call"
+    ],
+    "hi": [
+     "call"
+    ],
+    "caption": "Log four things"
+   },
+   {
+    "line": 2,
+    "show": [
+     "samp",
+     "e1"
+    ],
+    "ok": [
+     "samp"
+    ],
+    "caption": "Score by segment"
+   },
+   {
+    "line": 3,
+    "show": [
+     "acc",
+     "e2"
+    ],
+    "hi": [
+     "acc"
+    ],
+    "caption": "Label outcomes"
+   },
+   {
+    "line": 4,
+    "show": [
+     "eval",
+     "e3"
+    ],
+    "ok": [
+     "eval"
+    ],
+    "caption": "Labels return to eval"
+   },
+   {
+    "line": 5,
+    "show": [
+     "alert",
+     "e4"
+    ],
+    "hi": [
+     "alert"
+    ],
+    "caption": "Alert on anomalies"
+   },
+   {
+    "line": 6,
+    "show": [
+     "trace",
+     "e5"
+    ],
+    "hi": [
+     "trace"
+    ],
+    "caption": "One trace ID"
+   },
+   {
+    "line": 7,
+    "show": [
+     "sens",
+     "e6"
+    ],
+    "hi": [
+     "sens"
+    ],
+    "caption": "The log is sensitive"
+   }
+  ]
+ },
+ "narration": [
+  "Dashboards stay green for a quarter, while quality erodes.",
+  "Log request, response, context, and outcome on every call.",
+  "Sample production outputs and score them by segment.",
+  "Task success comes from downstream acceptance, not from the model confidence.",
+  "Label outputs accept, revise, or reject. Feed the labels back into the eval suite.",
+  "Set anomaly alerts, such as cost above one fifty percent of the seven day average.",
+  "Use one shared trace ID across the orchestrator and subagents.",
+  "The decision log is sensitive data. Minimize it, limit retention, and control access."
+ ],
+ "narrationZh": [
+  "仪表盘绿了一个季度，质量却在下滑。",
+  "每次调用都记录请求、响应、上下文和结果。",
+  "抽样生产输出并按细分评分。",
+  "任务成功看下游是否接受，不看模型置信度。",
+  "把输出标为接受、修改或拒绝，并回流到评测集。",
+  "设置异常告警，比如成本超过七日平均的 150%。",
+  "在 orchestrator 和 subagent 之间用同一个 trace ID。",
+  "决策日志本身是敏感数据：最小化、限制保留、控制访问。"
+ ],
+ "cards": [
+  {
+   "q": "What is logged on every call?",
+   "a": "Request, response, context, outcome.",
+   "zh": "请求、响应、上下文、结果。"
+  },
+  {
+   "q": "Where does task success come from?",
+   "a": "Downstream acceptance, not model confidence.",
+   "zh": "下游接受情况。"
+  },
+  {
+   "q": "How does monitoring feed eval?",
+   "a": "Label outputs accept, revise or reject and return rejects to the suite.",
+   "zh": "标注并把拒绝的回流。"
+  },
+  {
+   "q": "Example anomaly alerts?",
+   "a": "Cost above 150% of the 7-day average; p95 above the SLA.",
+   "zh": "成本超 150%、p95 超 SLA。"
+  },
+  {
+   "q": "How to trace multi-agent systems?",
+   "a": "One shared trace ID across orchestrator and subagents.",
+   "zh": "统一 trace ID。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D3.4",
+  "D4.2",
+  "D5.4",
+  "D7.3"
+ ]
+}

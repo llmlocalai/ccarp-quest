@@ -1,0 +1,815 @@
+[
+ {
+  "id": "D7.1-q1",
+  "scenario": "S6",
+  "tag": "D7 · Team Setup",
+  "stem": "A platform team will share an HR-policy procedure with several departments. It must be updated regularly, and a bad edit must be rolled back quickly. The audience is the whole company but only some staff use it daily.",
+  "evidence": [
+   "audience: whole company",
+   "updates: regular",
+   "rollback: fast needed"
+  ],
+  "ask": "Which distribution method fits?",
+  "select": 1,
+  "options": [
+   {
+    "t": "An org-provisioned Skill because it is for everyone.",
+    "ok": false,
+    "why": "Weakest rollback; audience size alone does not decide.",
+    "mis": "M5"
+   },
+   {
+    "t": "A flat package emailed to teams.",
+    "ok": false,
+    "why": "No version, no rollback.",
+    "mis": "M5"
+   },
+   {
+    "t": "Centrally managed Claude Code settings.",
+    "ok": false,
+    "why": "A separate settings channel, not Skill distribution.",
+    "mis": "M1"
+   },
+   {
+    "t": "A plugin assigned to a user group or the org, with version-controlled updates from a repo and install preference.",
+    "ok": true,
+    "why": "Needs centralized versioning and rollback, whatever the audience size."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: Skill distribution.",
+    "定位：Skill 分发。"
+   ],
+   [
+    "Rule: rollback decides step 3.",
+    "规则：回滚需求决定第 3 步。"
+   ],
+   [
+    "Act: plugin.",
+    "行动：plugin。"
+   ]
+  ],
+  "takeaway": "Audience size alone never decides.",
+  "takeawayZh": "只看受众规模不能决定。"
+ },
+ {
+  "id": "D7.1-q2",
+  "scenario": "S6",
+  "tag": "D7 · Team Setup",
+  "stem": "A partner's own product will call a Skill programmatically from its backend with an explicit version, with no human in the loop.",
+  "evidence": [
+   "caller: a program",
+   "version pinning: required"
+  ],
+  "ask": "Which distribution method fits?",
+  "select": 1,
+  "options": [
+   {
+    "t": "An API Skill through the Messages API container with a pinned version.",
+    "ok": true,
+    "why": "Program caller comes first in the decision order."
+   },
+   {
+    "t": "A project Skill in the repo.",
+    "ok": false,
+    "why": "For a team's coding convention.",
+    "mis": "M1"
+   },
+   {
+    "t": "A plugin to a user group.",
+    "ok": false,
+    "why": "For people teams.",
+    "mis": "M1"
+   },
+   {
+    "t": "An org-provisioned Skill.",
+    "ok": false,
+    "why": "No version pin.",
+    "mis": "M5"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: caller type.",
+    "分类：调用者类型。"
+   ],
+   [
+    "Rule: program means API Skill.",
+    "规则：程序调用用 API Skill。"
+   ],
+   [
+    "Act: pin the version.",
+    "行动：固定版本。"
+   ]
+  ],
+  "takeaway": "A program caller is decided before governance.",
+  "takeawayZh": "程序调用在治理之前就已确定。"
+ },
+ {
+  "id": "D7.1-q3",
+  "scenario": "S6",
+  "tag": "D7 · Team Setup",
+  "stem": "An engineering team wants its coding convention for tests and commit messages available to every engineer working in its own repositories. The convention changes with code reviews, and rollback should follow normal change history.",
+  "evidence": [
+   "asset: coding convention in repos",
+   "rollback: follow change history"
+  ],
+  "ask": "Which fits best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "An org-provisioned Skill.",
+    "ok": false,
+    "why": "Weak rollback and wrong scope.",
+    "mis": "M5"
+   },
+   {
+    "t": "An API Skill.",
+    "ok": false,
+    "why": "For program callers.",
+    "mis": "M1"
+   },
+   {
+    "t": "A prompt pasted into chats.",
+    "ok": false,
+    "why": "Copies drift.",
+    "mis": "M2"
+   },
+   {
+    "t": "A Claude Code project Skill in .claude/skills/, versioned and rolled back with git.",
+    "ok": true,
+    "why": "A repo coding asset inherits git rollback."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: repo asset.",
+    "分类：仓库资产。"
+   ],
+   [
+    "Rule: project Skill.",
+    "规则：项目 Skill。"
+   ],
+   [
+    "Act: commit it.",
+    "行动：提交它。"
+   ]
+  ],
+  "takeaway": "Rollback is inherited from git.",
+  "takeawayZh": "回滚由 git 继承。"
+ },
+ {
+  "id": "D7.1-q4",
+  "scenario": "S6",
+  "tag": "D7 · Team Setup",
+  "stem": "A company is turning on Claude Code for 300 engineers. Leadership wants everyone enabled on Monday. Personal configs already differ and nobody has set model rules or spending caps.",
+  "evidence": [
+   "rollout: everyone on Monday",
+   "configs: drifting",
+   "cost policy: none"
+  ],
+  "ask": "Which TWO changes are best? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Enable everyone at once and fix issues as they come.",
+    "ok": false,
+    "why": "Creates confusion and retreat.",
+    "mis": "M4"
+   },
+   {
+    "t": "Let each engineer choose any model.",
+    "ok": false,
+    "why": "Multiplies cost.",
+    "mis": "M5"
+   },
+   {
+    "t": "Maintain personal configs only.",
+    "ok": false,
+    "why": "Drift.",
+    "mis": "M1"
+   },
+   {
+    "t": "Start with a champion per department who migrates a real workflow, then roll out in small peer waves.",
+    "ok": true,
+    "why": "Champion first, then waves."
+   },
+   {
+    "t": "Set a cost policy before the first bill: default model, allowlist, effort guidance and per-person caps, with a shared project baseline.",
+    "ok": true,
+    "why": "Ungoverned model choice multiplies."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: rollout.",
+    "分类：推广。"
+   ],
+   [
+    "Rule: champion, waves, cost policy.",
+    "规则：champion、分批、成本策略。"
+   ],
+   [
+    "Act: pick both.",
+    "行动：选两个。"
+   ]
+  ],
+  "takeaway": "Govern before scale.",
+  "takeawayZh": "先治理，再扩大规模。"
+ },
+ {
+  "id": "D7.1-q5",
+  "scenario": "S6",
+  "tag": "D7 · Team Setup",
+  "stem": "A team lead says that because CLAUDE.md is the first thing Claude sees, a rule in it is enforced like the system prompt and nothing else is needed to keep the production database safe.",
+  "evidence": [
+   "claim: CLAUDE.md is enforced like the system prompt"
+  ],
+  "ask": "What is the correct view?",
+  "select": 1,
+  "options": [
+   {
+    "t": "CLAUDE.md is the system prompt.",
+    "ok": false,
+    "why": "It is not.",
+    "mis": "M2"
+   },
+   {
+    "t": "CLAUDE.md is enforced in plan mode.",
+    "ok": false,
+    "why": "Not enforced anywhere.",
+    "mis": "M2"
+   },
+   {
+    "t": "A longer CLAUDE.md is stronger.",
+    "ok": false,
+    "why": "Length does not enforce.",
+    "mis": "M2"
+   },
+   {
+    "t": "The system prompt is Anthropic's in the system field; CLAUDE.md is inserted into messages; neither is enforced, so use permissions or hooks to protect the database.",
+    "ok": true,
+    "why": "Both are guidance."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: CLAUDE.md versus system prompt.",
+    "分类：CLAUDE.md 与系统提示。"
+   ],
+   [
+    "Rule: guidance, not enforcement.",
+    "规则：指导，不是强制。"
+   ],
+   [
+    "Act: permissions or hooks.",
+    "行动：权限或 hook。"
+   ]
+  ],
+  "takeaway": "Neither is enforced; both are guidance.",
+  "takeawayZh": "两者都不强制，都是指导。"
+ },
+ {
+  "id": "D7.2-q1",
+  "scenario": "S5",
+  "tag": "D7 · Developer Workflows",
+  "stem": "A developer uses Claude to generate a contract-review orchestrator. Tests are green and the reviewer approves. In the pull request discussion, the developer cannot explain what happens to a contract with an empty clause list or why one retry rule exists.",
+  "evidence": [
+   "tests: green",
+   "review: approved",
+   "author: cannot explain behavior"
+  ],
+  "ask": "What should happen?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Merge, since tests and review passed.",
+    "ok": false,
+    "why": "Green is not understanding.",
+    "mis": "M3"
+   },
+   {
+    "t": "Add a linter.",
+    "ok": false,
+    "why": "Not the missing control.",
+    "mis": "M1"
+   },
+   {
+    "t": "Pause the merge until the author can explain the code, including untested inputs, and add a test for that input; the missing dimensions are human understanding and security.",
+    "ok": true,
+    "why": "The checklist includes human understanding."
+   },
+   {
+    "t": "Switch to a faster model.",
+    "ok": false,
+    "why": "Not the missing control.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: developer workflow, step 12.",
+    "定位：开发者工作流，第 12 步。"
+   ],
+   [
+    "Rule: four dimensions.",
+    "规则：四个维度。"
+   ],
+   [
+    "Act: pause and test.",
+    "行动：暂停并补测试。"
+   ]
+  ],
+  "takeaway": "The checklist's understanding dimension decides.",
+  "takeawayZh": "清单中的理解维度起决定作用。"
+ },
+ {
+  "id": "D7.2-q2",
+  "scenario": "S6",
+  "tag": "D7 · Developer Workflows",
+  "stem": "An AI code review tool flags a possible SQL injection in a pull request. The reviewer notes the flag and says the AI has decided it is a vulnerability, so the PR is rejected without checking.",
+  "evidence": [
+   "AI flag: possible injection",
+   "reviewer: rejects without checking"
+  ],
+  "ask": "What is the right reading of the flag?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The AI flag is final.",
+    "ok": false,
+    "why": "It is input.",
+    "mis": "M1"
+   },
+   {
+    "t": "Ignore all AI flags.",
+    "ok": false,
+    "why": "They are useful input.",
+    "mis": "M1"
+   },
+   {
+    "t": "Auto-merge if the flag is absent.",
+    "ok": false,
+    "why": "Absence is not proof.",
+    "mis": "M3"
+   },
+   {
+    "t": "An AI flag is input, not a conclusion: the human verifies with evidence and decides.",
+    "ok": true,
+    "why": "The human decides."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: review role.",
+    "分类：评审角色。"
+   ],
+   [
+    "Rule: flag is input.",
+    "规则：标记是输入。"
+   ],
+   [
+    "Act: verify.",
+    "行动：核实。"
+   ]
+  ],
+  "takeaway": "The human decides; an AI flag is input.",
+  "takeawayZh": "人来决定，AI 标记是输入。"
+ },
+ {
+  "id": "D7.2-q3",
+  "scenario": "S6",
+  "tag": "D7 · Developer Workflows",
+  "stem": "A company has Claude Code for all 400 engineers. Usage shows 30 heavy users, 90 occasional chat users, and the rest inactive. Leadership asks how to improve adoption.",
+  "evidence": [
+   "heavy: 30",
+   "chat only: 90",
+   "inactive: the rest"
+  ],
+  "ask": "Which TWO actions fit? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Use a champion and wave rollout to fix uneven adoption.",
+    "ok": true,
+    "why": "Fixes uneven adoption."
+   },
+   {
+    "t": "Move chat-only users toward tool use, codebase-aware help and Skills inside their workflow.",
+    "ok": true,
+    "why": "Having permission is not real adoption."
+   },
+   {
+    "t": "Announce the licenses again.",
+    "ok": false,
+    "why": "Permission is not adoption.",
+    "mis": "M4"
+   },
+   {
+    "t": "Mandate daily chat use.",
+    "ok": false,
+    "why": "Does not progress usage.",
+    "mis": "M4"
+   },
+   {
+    "t": "Cut licenses of non-users and stop.",
+    "ok": false,
+    "why": "Does not solve the cause.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: adoption.",
+    "分类：采用。"
+   ],
+   [
+    "Rule: champions and progression.",
+    "规则：champion 与进阶。"
+   ],
+   [
+    "Act: both.",
+    "行动：两个。"
+   ]
+  ],
+  "takeaway": "Two failures: uneven adoption and staying at chat.",
+  "takeawayZh": "两种失败：采用不均和停留在聊天。"
+ },
+ {
+  "id": "D7.2-q4",
+  "scenario": "S3",
+  "tag": "D7 · Developer Workflows",
+  "stem": "A team encodes a checklist for generated code reviews in a Skill, but nothing runs it automatically. Reviewers skip it under time pressure.",
+  "evidence": [
+   "checklist: written, not automated"
+  ],
+  "ask": "What is the best improvement?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Send a reminder email.",
+    "ok": false,
+    "why": "Weak, detective.",
+    "mis": "M3"
+   },
+   {
+    "t": "Hire more reviewers.",
+    "ok": false,
+    "why": "Does not scale.",
+    "mis": "M4"
+   },
+   {
+    "t": "Automate checklist items into tests and evals that every change must pass, and keep a human check for understanding.",
+    "ok": true,
+    "why": "Automate what can be automated."
+   },
+   {
+    "t": "Drop the checklist.",
+    "ok": false,
+    "why": "Loses control.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: unautomated checklist.",
+    "分类：未自动化的清单。"
+   ],
+   [
+    "Rule: automate into gates.",
+    "规则：自动化成关卡。"
+   ],
+   [
+    "Act: tests and evals.",
+    "行动：测试与评测。"
+   ]
+  ],
+  "takeaway": "Automate the checklist so every change must pass it.",
+  "takeawayZh": "把清单自动化，使每次改动都必须通过。"
+ },
+ {
+  "id": "D7.2-q5",
+  "scenario": "S6",
+  "tag": "D7 · Developer Workflows",
+  "stem": "A developer asks Claude to explain an unfamiliar legacy module and then edits it on that basis without running it. A bug appears in production.",
+  "evidence": [
+   "step: explanation then edit",
+   "verification: none"
+  ],
+  "ask": "Which discipline was skipped?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Using Claude at all.",
+    "ok": false,
+    "why": "Explanation is a valid use.",
+    "mis": "M1"
+   },
+   {
+    "t": "Verifying with evidence before acting: hypotheses and explanations from Claude must be checked by running and testing.",
+    "ok": true,
+    "why": "Verify with evidence before acting."
+   },
+   {
+    "t": "Using a smaller model.",
+    "ok": false,
+    "why": "Not shown.",
+    "mis": "M4"
+   },
+   {
+    "t": "Writing a longer prompt.",
+    "ok": false,
+    "why": "Not the issue.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: workflow discipline.",
+    "分类：流程纪律。"
+   ],
+   [
+    "Rule: verify before acting.",
+    "规则：行动前先验证。"
+   ],
+   [
+    "Act: run and test.",
+    "行动：运行并测试。"
+   ]
+  ],
+  "takeaway": "Verify with evidence before acting.",
+  "takeawayZh": "行动前用证据验证。"
+ },
+ {
+  "id": "D7.3-q1",
+  "scenario": "S8",
+  "tag": "D7 · Operational Support",
+  "stem": "Monthly Claude spend doubled while request volume stayed flat. No code was deployed during the period.",
+  "evidence": [
+   "spend: doubled",
+   "volume: flat",
+   "deployments: none"
+  ],
+  "ask": "What should the team check first?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Roll back the most recent deployment.",
+    "ok": false,
+    "why": "Nothing was deployed.",
+    "mis": "M1"
+   },
+   {
+    "t": "Per-request model tier and cache-hit rate, compared against the budget model.",
+    "ok": true,
+    "why": "No deploy and flat volume point to per-request cost."
+   },
+   {
+    "t": "Disable prompt caching to simplify billing.",
+    "ok": false,
+    "why": "It would raise cost.",
+    "mis": "M4"
+   },
+   {
+    "t": "Raise the account's rate limit.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: operational support, step 12.",
+    "定位：运维支持，第 12 步。"
+   ],
+   [
+    "Rule: read givens as eliminations.",
+    "规则：把已知条件当排除项。"
+   ],
+   [
+    "Act: check tier and cache.",
+    "行动：查档位和缓存。"
+   ]
+  ],
+  "takeaway": "Cost up with flat usage: tier escalation or cache degradation.",
+  "takeawayZh": "用量不变成本上升：档位被悄悄提高或缓存退化。"
+ },
+ {
+  "id": "D7.3-q2",
+  "scenario": "S4",
+  "tag": "D7 · Operational Support",
+  "stem": "Dashboards are green all quarter. Answer quality has declined because the corpus grew faster than the index. The runbook has no entry for \"quality declining, no code change.\"",
+  "evidence": [
+   "dashboards: green",
+   "quality: declining",
+   "runbook: no entry"
+  ],
+  "ask": "What should be added and done first?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Raise the model tier.",
+    "ok": false,
+    "why": "Distractor.",
+    "mis": "M4"
+   },
+   {
+    "t": "A runbook entry for the symptom with a first action to rerun the eval set and check model, prompt and retrieval drift.",
+    "ok": true,
+    "why": "The runbook row for this symptom."
+   },
+   {
+    "t": "Disable the cache.",
+    "ok": false,
+    "why": "Distractor.",
+    "mis": "M4"
+   },
+   {
+    "t": "Roll back the last deploy.",
+    "ok": false,
+    "why": "No code change.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: quiet decline.",
+    "分类：安静的下降。"
+   ],
+   [
+    "Rule: runbook row.",
+    "规则：运行手册条目。"
+   ],
+   [
+    "Act: eval and drift checks.",
+    "行动：评测与漂移检查。"
+   ]
+  ],
+  "takeaway": "Check model, prompt and retrieval drift first.",
+  "takeawayZh": "先查模型、prompt 和检索漂移。"
+ },
+ {
+  "id": "D7.3-q3",
+  "scenario": "S6",
+  "tag": "D7 · Operational Support",
+  "stem": "A tool the agent calls fails about one request in ten with no pattern the team can see. The tool's vendor reports no outage.",
+  "evidence": [
+   "symptom: intermittent tool failure"
+  ],
+  "ask": "What is the right first action?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Switch to a larger model.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "Disable the tool.",
+    "ok": false,
+    "why": "Loses a function.",
+    "mis": "M4"
+   },
+   {
+    "t": "Check that tool's authorization and rate limits and trace one failed call end to end.",
+    "ok": true,
+    "why": "Runbook first action for this symptom."
+   },
+   {
+    "t": "Retry forever.",
+    "ok": false,
+    "why": "Retries must be bounded.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: intermittent failure.",
+    "分类：间歇性失败。"
+   ],
+   [
+    "Rule: auth, rate limits, trace.",
+    "规则：授权、限流、追踪。"
+   ],
+   [
+    "Act: trace one call.",
+    "行动：追踪一次调用。"
+   ]
+  ],
+  "takeaway": "Trace one failed call end to end.",
+  "takeawayZh": "端到端追踪一次失败调用。"
+ },
+ {
+  "id": "D7.3-q4",
+  "scenario": "S4",
+  "tag": "D7 · Operational Support",
+  "stem": "Average latency was stable but p95 latency doubled this week. Token counts per request rose after a prompt template change, and cache-hit rate dropped.",
+  "evidence": [
+   "p95: doubled",
+   "tokens: up after template change",
+   "cache hits: down"
+  ],
+  "ask": "Which TWO checks fit best? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "Trace tokens per request and the slowest link.",
+    "ok": true,
+    "why": "Latency first action."
+   },
+   {
+    "t": "Raise the model tier.",
+    "ok": false,
+    "why": "Heavier.",
+    "mis": "M4"
+   },
+   {
+    "t": "Look at average latency only.",
+    "ok": false,
+    "why": "The average is the trap.",
+    "mis": "M10"
+   },
+   {
+    "t": "Disable logging to speed things up.",
+    "ok": false,
+    "why": "Loses visibility.",
+    "mis": "M3"
+   },
+   {
+    "t": "Check whether the template change broke the stable prefix so caching stopped hitting.",
+    "ok": true,
+    "why": "Cache behavior is part of the runbook."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: latency spike.",
+    "分类：延迟飙升。"
+   ],
+   [
+    "Rule: trace the slowest link.",
+    "规则：追踪最慢环节。"
+   ],
+   [
+    "Act: tokens and cache.",
+    "行动：token 与缓存。"
+   ]
+  ],
+  "takeaway": "Design and debug to p95.",
+  "takeawayZh": "按 p95 设计和调试。"
+ },
+ {
+  "id": "D7.3-q5",
+  "scenario": "S6",
+  "tag": "D7 · Operational Support",
+  "stem": "The architect has personally fixed the last eleven incidents of a platform team. Each time the same symptoms appear and the team asks the architect again.",
+  "evidence": [
+   "pattern: architect fixes every incident"
+  ],
+  "ask": "What would build the team's autonomy?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A faster response from the architect.",
+    "ok": false,
+    "why": "Firefighting, not enablement.",
+    "mis": "M1"
+   },
+   {
+    "t": "A larger model.",
+    "ok": false,
+    "why": "Unrelated.",
+    "mis": "M4"
+   },
+   {
+    "t": "More dashboards.",
+    "ok": false,
+    "why": "Observability is not a path.",
+    "mis": "M3"
+   },
+   {
+    "t": "A runbook mapping symptom to cause to first action, plus an escalation path stating who owns what and when it leaves the team.",
+    "ok": true,
+    "why": "Autonomy is built through runbook and escalation."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: enablement.",
+    "分类：赋能。"
+   ],
+   [
+    "Rule: runbook and escalation.",
+    "规则：运行手册和升级路径。"
+   ],
+   [
+    "Act: write them.",
+    "行动：写出来。"
+   ]
+  ],
+  "takeaway": "The team needs you only for genuinely new problems.",
+  "takeawayZh": "团队只有遇到全新问题才需要你。"
+ }
+]

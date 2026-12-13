@@ -1,0 +1,1347 @@
+[
+ {
+  "id": "D2.1-q1",
+  "scenario": "S8",
+  "tag": "D2 · Model Selection",
+  "stem": "A document-classification step runs 50,000 times per day. On a labeled eval set, the smallest tier scores 94% and the mid tier scores 96%. The requirement is 95%. Both tiers meet the latency SLA.",
+  "evidence": [
+   "smallest tier: 94%",
+   "mid tier: 96%",
+   "requirement: 95%",
+   "latency SLA: both meet"
+  ],
+  "ask": "What should the architect do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Use the smallest tier, since 94% is close enough to the requirement.",
+    "ok": false,
+    "why": "It misses the stated bar.",
+    "mis": "M1"
+   },
+   {
+    "t": "Use the largest tier to add a safety margin.",
+    "ok": false,
+    "why": "It adds cost without evidence.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use the smallest tier with chain-of-thought on every call, without re-running the eval.",
+    "ok": false,
+    "why": "Any prompt change needs a re-evaluation.",
+    "mis": "M4"
+   },
+   {
+    "t": "Use the mid tier for this step because only it clears the bar, keep the eval set as the gate for future swaps, and check whether easy segments can move to the smaller tier.",
+    "ok": true,
+    "why": "Smallest tier means smallest that clears the bar."
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: model selection, step 6.",
+    "定位：模型选择，第 6 步。"
+   ],
+   [
+    "Rule: smallest that clears the bar.",
+    "规则：达标的最小档。"
+   ],
+   [
+    "Act: mid tier plus eval gate.",
+    "行动：中档加评测关卡。"
+   ]
+  ],
+  "takeaway": "\"Smallest tier\" means smallest that clears the bar. Check the numbers first.",
+  "takeawayZh": "\"最小档\"是能达标的最小档，先看数字。"
+ },
+ {
+  "id": "D2.1-q2",
+  "scenario": "S8",
+  "tag": "D2 · Model Selection",
+  "stem": "A team wants to swap to a cheaper model across all traffic on Friday. They have a handful of spot checks showing the outputs look fine. There is no threshold defined.",
+  "evidence": [
+   "evidence: spot checks",
+   "threshold: none",
+   "plan: swap everything Friday"
+  ],
+  "ask": "What is missing?",
+  "select": 1,
+  "options": [
+   {
+    "t": "A larger spot-check sample reviewed by the team lead.",
+    "ok": false,
+    "why": "It is still informal and has no threshold set in advance.",
+    "mis": "M3"
+   },
+   {
+    "t": "A prompt instruction telling the cheaper model to be careful.",
+    "ok": false,
+    "why": "Instruction instead of a gate.",
+    "mis": "M2"
+   },
+   {
+    "t": "A curated tiered test set, a scoring function, and a pass or fail threshold set before the run, treating the swap as a release.",
+    "ok": true,
+    "why": "Swapping models is a release."
+   },
+   {
+    "t": "A rollback plan only.",
+    "ok": false,
+    "why": "Rollback matters, but the gate is missing first.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: model swap.",
+    "定位：换模型。"
+   ],
+   [
+    "Rule: a swap is a release with a gate.",
+    "规则：换模型是带关卡的发布。"
+   ],
+   [
+    "Act: define test set and threshold.",
+    "行动：定义测试集和阈值。"
+   ]
+  ],
+  "takeaway": "Gate every swap with a test set, a scorer and a threshold set in advance.",
+  "takeawayZh": "每次换模型都要有测试集、评分器和事先设定的阈值。"
+ },
+ {
+  "id": "D2.1-q3",
+  "scenario": "S2",
+  "tag": "D2 · Model Selection",
+  "stem": "A claims pipeline has three steps: classify the claim type, summarize adjuster notes, and judge a hard liability call with several interacting conditions. All three currently use the largest tier. Cost and latency exceed targets.",
+  "evidence": [
+   "step 1: classification",
+   "step 2: summarization",
+   "step 3: hard liability reasoning",
+   "current: largest tier everywhere"
+  ],
+  "ask": "What is the standard fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Select per step: a small tier for classification, a mid tier for summarization, and the top tier only where eval proves it necessary.",
+    "ok": true,
+    "why": "Per-step selection is the standard fix for cost and latency overruns."
+   },
+   {
+    "t": "Move all three steps to the smallest tier.",
+    "ok": false,
+    "why": "It risks the hard step without evidence.",
+    "mis": "M1"
+   },
+   {
+    "t": "Keep the largest tier and enable caching.",
+    "ok": false,
+    "why": "Caching does not fix tier mismatch.",
+    "mis": "M1"
+   },
+   {
+    "t": "Move everything to the mid tier and stop.",
+    "ok": false,
+    "why": "It ignores per-step evidence.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: per-step model choice.",
+    "定位：按步骤选模型。"
+   ],
+   [
+    "Rule: right-size each step by eval.",
+    "规则：每步按评测定档。"
+   ],
+   [
+    "Act: assign tiers per step.",
+    "行动：按步分配档位。"
+   ]
+  ],
+  "takeaway": "Per-step model selection is the standard cost and latency fix.",
+  "takeawayZh": "按步骤选模型是成本与延迟的标准解法。"
+ },
+ {
+  "id": "D2.1-q4",
+  "scenario": "S4",
+  "tag": "D2 · Model Selection",
+  "stem": "An engineer proposes turning on extended thinking at a high effort level for the intent router in front of an order-support assistant, because accuracy matters.",
+  "evidence": [
+   "component: intent router",
+   "proposal: high effort thinking"
+  ],
+  "ask": "What is the best response?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Do not enable it for a routing classifier. Raise effort only where eval shows a gap the prompt cannot close.",
+    "ok": true,
+    "why": "Thinking tokens bill as output and add latency."
+   },
+   {
+    "t": "Enable it, since more reasoning always helps.",
+    "ok": false,
+    "why": "It adds cost and latency without evidence.",
+    "mis": "M4"
+   },
+   {
+    "t": "Enable it only in production and not in eval.",
+    "ok": false,
+    "why": "Eval must match what ships.",
+    "mis": "M1"
+   },
+   {
+    "t": "Raise max_tokens instead.",
+    "ok": false,
+    "why": "max_tokens caps thinking plus answer; it does not improve routing.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: thinking effort.",
+    "定位：思考 effort。"
+   ],
+   [
+    "Rule: effort is a knob, eval is the gate.",
+    "规则：effort 是旋钮，评测是关卡。"
+   ],
+   [
+    "Act: leave routing light.",
+    "行动：路由保持轻量。"
+   ]
+  ],
+  "takeaway": "Effort is the knob; eval is the gate.",
+  "takeawayZh": "effort 是旋钮，评测是关卡。"
+ },
+ {
+  "id": "D2.1-q5",
+  "scenario": "S8",
+  "tag": "D2 · Model Selection",
+  "stem": "The mid tier clears the bar on easy documents at 99% and on hard documents at 93%. The smallest tier scores 98% on easy documents and 80% on hard ones. Overall requirement is 95%, and the document mix is 70% easy.",
+  "evidence": [
+   "mid: easy 99%, hard 93%",
+   "smallest: easy 98%, hard 80%",
+   "mix: 70% easy"
+  ],
+  "ask": "What migration is best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Move everything to the smallest tier since easy documents dominate.",
+    "ok": false,
+    "why": "Hard documents would fall far below the bar.",
+    "mis": "M11"
+   },
+   {
+    "t": "Route easy documents to the smaller tier and hard documents to the mid tier, behind segment-level thresholds set in advance.",
+    "ok": true,
+    "why": "Segment thresholds enable partial migration."
+   },
+   {
+    "t": "Keep everything on the mid tier forever.",
+    "ok": false,
+    "why": "It leaves savings on the table with evidence for a split.",
+    "mis": "M4"
+   },
+   {
+    "t": "Move everything to the largest tier.",
+    "ok": false,
+    "why": "No evidence it is needed.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: segment migration.",
+    "定位：分段迁移。"
+   ],
+   [
+    "Rule: segment thresholds.",
+    "规则：分段阈值。"
+   ],
+   [
+    "Act: route by difficulty.",
+    "行动：按难度路由。"
+   ]
+  ],
+  "takeaway": "Overall fine, one segment worse is a no for that segment.",
+  "takeawayZh": "总体可以但某个细分更差，那个细分就不迁移。"
+ },
+ {
+  "id": "D2.2-q1",
+  "scenario": "S1",
+  "tag": "D2 · Prompts and Guardrails",
+  "stem": "Support agents in four business units each copy and paste a reply-drafting prompt. The copies have drifted, and one unit's version lost the rule \"never promise a refund.\"",
+  "evidence": [
+   "units: 4",
+   "symptom: rule lost in one copy",
+   "distribution: copy and paste"
+  ],
+  "ask": "What is the best fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Email every unit the corrected prompt.",
+    "ok": false,
+    "why": "Copies drift again.",
+    "mis": "M2"
+   },
+   {
+    "t": "Package the procedure as a versioned Skill with the guardrail in its output contract, distribute it centrally with rollback, and add a deterministic output check.",
+    "ok": true,
+    "why": "It fixes governance and safety with structure."
+   },
+   {
+    "t": "Add the rule to each unit's CLAUDE.md file.",
+    "ok": false,
+    "why": "CLAUDE.md is guidance, not enforcement.",
+    "mis": "M2"
+   },
+   {
+    "t": "Store the prompt in a shared spreadsheet that units copy from.",
+    "ok": false,
+    "why": "It remains copy and paste.",
+    "mis": "M5"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: prompt reuse and guardrails.",
+    "定位：prompt 复用与护栏。"
+   ],
+   [
+    "Rule: solve governance and safety with structure.",
+    "规则：用结构同时解决治理和安全。"
+   ],
+   [
+    "Act: versioned Skill with output check.",
+    "行动：带输出检查的版本化 Skill。"
+   ]
+  ],
+  "takeaway": "When governance and safety both fail, choose the option that fixes both with structure.",
+  "takeawayZh": "治理和安全都出问题时，选能用结构同时解决的选项。"
+ },
+ {
+  "id": "D2.2-q2",
+  "scenario": "S2",
+  "tag": "D2 · Prompts and Guardrails",
+  "stem": "A claims drafting prompt states \"Be careful not to deny claims automatically.\" A review finds a few outputs that include the phrase \"your claim is denied\" with no human step.",
+  "evidence": [
+   "guardrail: prose sentence",
+   "violations: some outputs"
+  ],
+  "ask": "Which change best strengthens the guardrail?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Make the sentence louder with capital letters.",
+    "ok": false,
+    "why": "Still prose.",
+    "mis": "M2"
+   },
+   {
+    "t": "Add three few-shot examples of careful phrasing.",
+    "ok": false,
+    "why": "Examples do not guarantee a constraint.",
+    "mis": "M2"
+   },
+   {
+    "t": "Enforce it structurally: an output contract that forbids a denial field and a deterministic check that rejects any output containing a denial.",
+    "ok": true,
+    "why": "Structure beats sentences."
+   },
+   {
+    "t": "Switch to a larger model.",
+    "ok": false,
+    "why": "Heavier and not a guarantee.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: prose guardrail.",
+    "分类：文字护栏。"
+   ],
+   [
+    "Rule: structure beats sentences.",
+    "规则：结构胜过句子。"
+   ],
+   [
+    "Act: contract plus check.",
+    "行动：契约加检查。"
+   ]
+  ],
+  "takeaway": "Structure beats sentences: contract and deterministic check.",
+  "takeawayZh": "结构胜过句子：输出契约加确定性检查。"
+ },
+ {
+  "id": "D2.2-q3",
+  "scenario": "S4",
+  "tag": "D2 · Prompts and Guardrails",
+  "stem": "A platform team designs a reply template with slots for customer name, order summary and policy excerpt. A developer worries that a clever slot value could remove the instruction to cite the policy section.",
+  "evidence": [
+   "template: slots in a frame",
+   "concern: slot values override constraints"
+  ],
+  "ask": "Where should the must-cite constraint live?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Inside the policy excerpt slot.",
+    "ok": false,
+    "why": "Slot content is variable.",
+    "mis": "M2"
+   },
+   {
+    "t": "In the fixed frame and in the output contract, outside the slots.",
+    "ok": true,
+    "why": "Guardrails live in the frame so slots cannot remove them."
+   },
+   {
+    "t": "In a note to the developer team only.",
+    "ok": false,
+    "why": "Not part of the artifact.",
+    "mis": "M2"
+   },
+   {
+    "t": "Nowhere, since the model usually cites.",
+    "ok": false,
+    "why": "Usually is not a control.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: template design.",
+    "分类：模板设计。"
+   ],
+   [
+    "Rule: guardrails in the frame.",
+    "规则：护栏放在框架。"
+   ],
+   [
+    "Act: frame plus contract.",
+    "行动：框架加契约。"
+   ]
+  ],
+  "takeaway": "Guardrails live in the frame, not in the slots.",
+  "takeawayZh": "护栏放在框架里，不放在槽位里。"
+ },
+ {
+  "id": "D2.2-q4",
+  "scenario": "S6",
+  "tag": "D2 · Prompts and Guardrails",
+  "stem": "A team lead says: \"Write the never-delete-production-data rule in CLAUDE.md and we are safe.\" The team uses Claude Code with broad shell access.",
+  "evidence": [
+   "claim: CLAUDE.md enforces the rule",
+   "access: broad shell"
+  ],
+  "ask": "What is the correct view?",
+  "select": 1,
+  "options": [
+   {
+    "t": "CLAUDE.md is the system prompt and is enforced.",
+    "ok": false,
+    "why": "It is not the system prompt and not enforced.",
+    "mis": "M2"
+   },
+   {
+    "t": "CLAUDE.md is guidance inserted into messages and is not enforced; use a hook, permission setting or sandbox to guarantee the rule.",
+    "ok": true,
+    "why": "A never-allowed rule needs enforcement outside the model."
+   },
+   {
+    "t": "CLAUDE.md is enforced only in plan mode.",
+    "ok": false,
+    "why": "Neither is enforced.",
+    "mis": "M2"
+   },
+   {
+    "t": "A longer CLAUDE.md makes the rule stronger.",
+    "ok": false,
+    "why": "Length does not enforce.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: instruction versus structure.",
+    "分类：指令还是结构。"
+   ],
+   [
+    "Rule: neither CLAUDE.md nor the system prompt is enforced.",
+    "规则：两者都不强制执行。"
+   ],
+   [
+    "Act: use a hook or permissions.",
+    "行动：用 hook 或权限。"
+   ]
+  ],
+  "takeaway": "CLAUDE.md is guidance. Enforce never-allowed rules outside the model.",
+  "takeawayZh": "CLAUDE.md 只是指导。绝不允许的规则要在模型之外强制。"
+ },
+ {
+  "id": "D2.2-q5",
+  "scenario": "S8",
+  "tag": "D2 · Prompts and Guardrails",
+  "stem": "The team replaces the model behind a prompt with a cheaper one. The prompt text is unchanged. Nobody re-runs the evaluation because the prompt did not change.",
+  "evidence": [
+   "prompt text: unchanged",
+   "model: changed",
+   "eval: not re-run"
+  ],
+  "ask": "What is wrong?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Nothing, since the prompt text did not change.",
+    "ok": false,
+    "why": "The behavior can change with the model.",
+    "mis": "M1"
+   },
+   {
+    "t": "The prompt should be longer for a cheaper model.",
+    "ok": false,
+    "why": "It guesses without evidence.",
+    "mis": "M2"
+   },
+   {
+    "t": "What ships is the prompt-plus-model pair; any model swap requires re-evaluating the prompt.",
+    "ok": true,
+    "why": "The pair is the unit of release."
+   },
+   {
+    "t": "The evaluation should be skipped permanently.",
+    "ok": false,
+    "why": "Evaluation is the gate.",
+    "mis": "M3"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: unevaluated pair.",
+    "分类：未评测的组合。"
+   ],
+   [
+    "Rule: pair is the unit.",
+    "规则：组合才是发布单元。"
+   ],
+   [
+    "Act: re-run eval.",
+    "行动：重新评测。"
+   ]
+  ],
+  "takeaway": "A model swap is a prompt change in disguise: re-evaluate.",
+  "takeawayZh": "换模型相当于换 prompt，要重新评测。"
+ },
+ {
+  "id": "D2.3-q1",
+  "scenario": "S3",
+  "tag": "D2 · Prompt Techniques",
+  "stem": "A team classifies incoming documents into five categories already listed in the specification. Examples of each category are clearly described. A teammate suggests adding 20 few-shot examples and chain-of-thought to be safe.",
+  "evidence": [
+   "categories: 5, listed",
+   "task: scoped classification"
+  ],
+  "ask": "What is the best approach?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Add 20 few-shot examples and chain-of-thought now.",
+    "ok": false,
+    "why": "Heavier than needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Add chain-of-thought only.",
+    "ok": false,
+    "why": "It adds reasoning tokens to a simple task.",
+    "mis": "M4"
+   },
+   {
+    "t": "Fine-tune the model.",
+    "ok": false,
+    "why": "Last resort.",
+    "mis": "M4"
+   },
+   {
+    "t": "Start with zero-shot, measure on the eval set, and add techniques only if a gap appears.",
+    "ok": true,
+    "why": "Zero-shot first; each tier up adds tokens and latency."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: simple scoped task.",
+    "分类：简单且范围明确的任务。"
+   ],
+   [
+    "Rule: zero-shot first.",
+    "规则：先 zero-shot。"
+   ],
+   [
+    "Act: measure then add.",
+    "行动：先测量再增加。"
+   ]
+  ],
+  "takeaway": "Zero-shot first. Add technique only when eval shows a gap.",
+  "takeawayZh": "先 zero-shot，评测显示差距再加技巧。"
+ },
+ {
+  "id": "D2.3-q2",
+  "scenario": "S3",
+  "tag": "D2 · Prompt Techniques",
+  "stem": "An expense assistant must extract merchant, total and date from receipts. Receipts come in dozens of layouts, some photographed at an angle. Written instructions about where to look keep failing on new layouts.",
+  "evidence": [
+   "input: receipts in varying layouts",
+   "instructions: failing on new layouts"
+  ],
+  "ask": "Which technique fits best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Chain-of-thought on every receipt.",
+    "ok": false,
+    "why": "No interacting-conditions reasoning is needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "Few-shot with a small balanced set of example receipts showing the expected output format.",
+    "ok": true,
+    "why": "Format and layout are easier to show than describe."
+   },
+   {
+    "t": "A longer written instruction.",
+    "ok": false,
+    "why": "It is already failing.",
+    "mis": "M2"
+   },
+   {
+    "t": "A larger model only.",
+    "ok": false,
+    "why": "Heavier without evidence.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: varying layouts.",
+    "分类：版式各异。"
+   ],
+   [
+    "Rule: few-shot for format.",
+    "规则：格式问题用 few-shot。"
+   ],
+   [
+    "Act: balanced examples.",
+    "行动：平衡的示例。"
+   ]
+  ],
+  "takeaway": "When it is easier to show than describe, use few-shot.",
+  "takeawayZh": "展示比描述更容易时用 few-shot。"
+ },
+ {
+  "id": "D2.3-q3",
+  "scenario": "S2",
+  "tag": "D2 · Prompt Techniques",
+  "stem": "A liability determination depends on three interacting conditions: who had right of way, whether a policy exclusion applies, and whether a threshold is exceeded. The current single-pass prompt gives inconsistent answers.",
+  "evidence": [
+   "conditions: three, interacting",
+   "symptom: inconsistent single pass"
+  ],
+  "ask": "Which technique fits best?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Zero-shot with a stricter tone.",
+    "ok": false,
+    "why": "It does not address the reasoning path.",
+    "mis": "M2"
+   },
+   {
+    "t": "Chain-of-thought, so the model works through the interacting conditions, with the threshold still checked by the rules engine.",
+    "ok": true,
+    "why": "The answer depends on a reasoning path."
+   },
+   {
+    "t": "Few-shot only, no reasoning.",
+    "ok": false,
+    "why": "It does not show the path.",
+    "mis": "M1"
+   },
+   {
+    "t": "Remove the exclusion logic.",
+    "ok": false,
+    "why": "It drops a required condition.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: interacting conditions.",
+    "分类：相互作用的条件。"
+   ],
+   [
+    "Rule: reasoning path means chain-of-thought.",
+    "规则：需要推理路径就用 chain-of-thought。"
+   ],
+   [
+    "Act: reason then check the rule.",
+    "行动：先推理，规则仍交给规则引擎。"
+   ]
+  ],
+  "takeaway": "Several interacting conditions call for chain-of-thought.",
+  "takeawayZh": "多个相互作用的条件需要 chain-of-thought。"
+ },
+ {
+  "id": "D2.3-q4",
+  "scenario": "S4",
+  "tag": "D2 · Prompt Techniques",
+  "stem": "A team puts 40 of its 400 regression cases into the prompt as few-shot examples. The next release shows a perfect pass rate on the suite, while production complaints rise.",
+  "evidence": [
+   "examples: taken from the eval set",
+   "suite: perfect pass",
+   "production: complaints rising"
+  ],
+  "ask": "What went wrong?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The suite is too small.",
+    "ok": false,
+    "why": "Size is not the cause here.",
+    "mis": "M1"
+   },
+   {
+    "t": "The judge needs to be larger.",
+    "ok": false,
+    "why": "It does not solve contamination.",
+    "mis": "M4"
+   },
+   {
+    "t": "Eval contamination: the model has seen answers to cases in the suite, so the score no longer measures new behavior.",
+    "ok": true,
+    "why": "Examples from the eval set contaminate it."
+   },
+   {
+    "t": "Few-shot should be replaced by chain-of-thought.",
+    "ok": false,
+    "why": "It does not fix contamination.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: contamination.",
+    "分类：污染。"
+   ],
+   [
+    "Rule: keep eval cases out of prompts.",
+    "规则：评测用例不进 prompt。"
+   ],
+   [
+    "Act: replace examples and rebuild cases.",
+    "行动：换示例并重建用例。"
+   ]
+  ],
+  "takeaway": "Never use eval cases as prompt examples.",
+  "takeawayZh": "不要把评测用例当 prompt 示例。"
+ },
+ {
+  "id": "D2.3-q5",
+  "scenario": "S1",
+  "tag": "D2 · Prompt Techniques",
+  "stem": "A support team adds six few-shot examples, all showing polite refusals. Afterward the assistant refuses requests that it used to handle correctly.",
+  "evidence": [
+   "examples: six, all refusals",
+   "effect: more refusals"
+  ],
+  "ask": "What is the most likely cause and fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The model is too small; move up a tier.",
+    "ok": false,
+    "why": "Heavier and not the cause.",
+    "mis": "M4"
+   },
+   {
+    "t": "Remove all examples and add chain-of-thought.",
+    "ok": false,
+    "why": "It changes two things without evidence.",
+    "mis": "M4"
+   },
+   {
+    "t": "Lower the temperature.",
+    "ok": false,
+    "why": "It does not fix biased examples.",
+    "mis": "M1"
+   },
+   {
+    "t": "The examples are unbalanced and bias the model toward refusal; rebalance them to cover both outcomes and re-evaluate.",
+    "ok": true,
+    "why": "Few-shot examples can introduce bias if unbalanced."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: biased few-shot.",
+    "分类：few-shot 有偏。"
+   ],
+   [
+    "Rule: balance examples.",
+    "规则：示例要平衡。"
+   ],
+   [
+    "Act: rebalance and evaluate.",
+    "行动：平衡后评测。"
+   ]
+  ],
+  "takeaway": "Unbalanced few-shot examples introduce bias.",
+  "takeawayZh": "不平衡的 few-shot 示例会引入偏差。"
+ },
+ {
+  "id": "D2.4-q1",
+  "scenario": "S9",
+  "tag": "D2 · Context and Tokens",
+  "stem": "A research assistant loads all 400 pages of a section-numbered policy library into every request. Each question cites only two or three sections. Costs are high, and answers sometimes cite the wrong section.",
+  "evidence": [
+   "library: 400 pages",
+   "relevant per question: 2 to 3 sections",
+   "problems: cost, wrong citations"
+  ],
+  "ask": "Which change best addresses both problems?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Retrieve only the relevant sections per question, using hierarchical chunking that keeps each section path.",
+    "ok": true,
+    "why": "It fixes both problems."
+   },
+   {
+    "t": "Enable prompt caching on the full library.",
+    "ok": false,
+    "why": "It lowers cost and leaves wrong citations.",
+    "mis": "M1"
+   },
+   {
+    "t": "Add an instruction to cite only the most relevant section.",
+    "ok": false,
+    "why": "Instruction adds tokens and leaves the confusion.",
+    "mis": "M2"
+   },
+   {
+    "t": "Move to a model with a larger context window.",
+    "ok": false,
+    "why": "It does not reduce waste or miscitation.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: progressive versus monolithic.",
+    "定位：渐进与整体上下文。"
+   ],
+   [
+    "Rule: the right option fixes all problems.",
+    "规则：正确选项全部解决。"
+   ],
+   [
+    "Act: retrieve by section.",
+    "行动：按节检索。"
+   ]
+  ],
+  "takeaway": "Count the problems in the stem. The right option fixes all of them.",
+  "takeawayZh": "数一数题干的问题，正确选项全部解决。"
+ },
+ {
+  "id": "D2.4-q2",
+  "scenario": "S6",
+  "tag": "D2 · Context and Tokens",
+  "stem": "An agent loads definitions for 60 tools into every request and uses 3 to 5 of them. Cost and latency are rising, and the agent sometimes picks the wrong tool.",
+  "evidence": [
+   "tools loaded: 60",
+   "tools used: 3 to 5",
+   "symptoms: cost, latency, wrong picks"
+  ],
+  "ask": "What is the best fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Add an instruction describing when to use each tool.",
+    "ok": false,
+    "why": "It adds tokens while the confusing entries stay.",
+    "mis": "M2"
+   },
+   {
+    "t": "Enable prompt caching on the tool list.",
+    "ok": false,
+    "why": "Caching does not fix mis-selection.",
+    "mis": "M1"
+   },
+   {
+    "t": "Keep a small core set loaded and discover the rest on demand.",
+    "ok": true,
+    "why": "It lowers cost, latency and mis-selection together."
+   },
+   {
+    "t": "Switch to a larger model.",
+    "ok": false,
+    "why": "Heavier and not a fix.",
+    "mis": "M4"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: capability bloat in context.",
+    "分类：上下文里的能力臃肿。"
+   ],
+   [
+    "Rule: reduce what is loaded.",
+    "规则：减少加载量。"
+   ],
+   [
+    "Act: progressive discovery.",
+    "行动：渐进式发现。"
+   ]
+  ],
+  "takeaway": "Reduce what is loaded instead of stacking instruction on top.",
+  "takeawayZh": "减少加载内容，而不是叠加指令。"
+ },
+ {
+  "id": "D2.4-q3",
+  "scenario": "S10",
+  "tag": "D2 · Context and Tokens",
+  "stem": "A long-running session has grown over many turns. The team proposes compaction by summarizing early turns. The earlier turns contain exact obligation figures and TAS identifiers the analyst may ask about again.",
+  "evidence": [
+   "session: long",
+   "early turns: exact figures and identifiers",
+   "proposal: summarize"
+  ],
+  "ask": "What is the main risk of the proposal?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Summaries drop identifiers and numbers, and compaction is mostly irreversible, so fidelity is hard to evaluate.",
+    "ok": true,
+    "why": "The known compaction failure point."
+   },
+   {
+    "t": "Summaries always cost more than the original turns.",
+    "ok": false,
+    "why": "Not the stated risk.",
+    "mis": "M1"
+   },
+   {
+    "t": "Compaction cannot be done by Claude.",
+    "ok": false,
+    "why": "It can; the issue is fidelity.",
+    "mis": "M1"
+   },
+   {
+    "t": "The model will remember the old turns anyway.",
+    "ok": false,
+    "why": "The model has no native memory.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: compaction.",
+    "分类：压缩。"
+   ],
+   [
+    "Rule: summaries drop identifiers.",
+    "规则：摘要会丢标识符。"
+   ],
+   [
+    "Act: keep figures in application state.",
+    "行动：把数字放在应用状态里。"
+   ]
+  ],
+  "takeaway": "The model has no native memory; keep exact data in application state.",
+  "takeawayZh": "模型没有原生记忆；精确数据放在应用状态里。"
+ },
+ {
+  "id": "D2.4-q4",
+  "scenario": "S10",
+  "tag": "D2 · Context and Tokens",
+  "stem": "A developer estimates token counts by dividing character count by four to budget a pipeline. Production starts rejecting some requests as too long.",
+  "evidence": [
+   "estimate: characters divided by four",
+   "symptom: requests rejected"
+  ],
+  "ask": "What should the team do?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Divide by three instead of four.",
+    "ok": false,
+    "why": "Still a ratio.",
+    "mis": "M1"
+   },
+   {
+    "t": "Measure with the response usage field and the token-count API, and budget by the largest realistic input plus margin.",
+    "ok": true,
+    "why": "Never estimate from character ratios."
+   },
+   {
+    "t": "Retry rejected requests with the same input.",
+    "ok": false,
+    "why": "It will be rejected again.",
+    "mis": "M4"
+   },
+   {
+    "t": "Raise max_tokens.",
+    "ok": false,
+    "why": "It caps output, not input length.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: token measurement.",
+    "分类：token 测量。"
+   ],
+   [
+    "Rule: measure, do not estimate.",
+    "规则：测量而不估算。"
+   ],
+   [
+    "Act: token-count API.",
+    "行动：token 计数 API。"
+   ]
+  ],
+  "takeaway": "Measure tokens; never estimate from character ratios.",
+  "takeawayZh": "测量 token，不要按字符比例估算。"
+ },
+ {
+  "id": "D2.4-q5",
+  "scenario": "S10",
+  "tag": "D2 · Context and Tokens",
+  "stem": "The team asks which parts of context should be carried from the start, which in the next few steps, which on demand, and which can be safely compacted for a Q&A workflow.",
+  "evidence": [
+   "goal: a context plan"
+  ],
+  "ask": "Which TWO are good design questions for context? (Select 2)",
+  "select": 2,
+  "options": [
+   {
+    "t": "How can we load everything just in case?",
+    "ok": false,
+    "why": "The window is a ceiling, not a target.",
+    "mis": "M4"
+   },
+   {
+    "t": "Which model has the biggest window?",
+    "ok": false,
+    "why": "Not a design question about what is needed.",
+    "mis": "M4"
+   },
+   {
+    "t": "What is needed at the start, as the monolithic baseline?",
+    "ok": true,
+    "why": "One of the four context design questions."
+   },
+   {
+    "t": "What can be safely compacted, under a compaction policy?",
+    "ok": true,
+    "why": "One of the four context design questions."
+   },
+   {
+    "t": "How do we ask the model to remember across sessions?",
+    "ok": false,
+    "why": "The model has no native memory.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: context planning.",
+    "分类：上下文规划。"
+   ],
+   [
+    "Rule: start, next steps, on demand, compactable.",
+    "规则：起始、近期、按需、可压缩。"
+   ],
+   [
+    "Act: choose two.",
+    "行动：选两个。"
+   ]
+  ],
+  "takeaway": "Plan context in four layers: start, next few steps, on demand, compactable.",
+  "takeawayZh": "把上下文分四层规划：起始、近期、按需、可压缩。"
+ },
+ {
+  "id": "D2.5-q1",
+  "scenario": "S1",
+  "tag": "D2 · Prompt Reuse",
+  "stem": "An application sends the same 8,000-token system prompt and policy document on every request, followed by a short, varying user message. Latency and cost are both concerns.",
+  "evidence": [
+   "static prefix: 8,000 tokens",
+   "dynamic part: short message",
+   "concerns: latency and cost"
+  ],
+  "ask": "Which optimization most directly addresses both?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Truncate the policy document to the first 1,000 tokens.",
+    "ok": false,
+    "why": "It loses required policy.",
+    "mis": "M1"
+   },
+   {
+    "t": "Place the static system prompt and policy before the dynamic content and enable prompt caching.",
+    "ok": true,
+    "why": "A repeated stable prefix is reused, lowering time to first token and cost."
+   },
+   {
+    "t": "Switch to the smallest available model regardless of task fit.",
+    "ok": false,
+    "why": "It risks quality.",
+    "mis": "M4"
+   },
+   {
+    "t": "Move the policy document into a few-shot example block.",
+    "ok": false,
+    "why": "It does not create a cacheable prefix.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Locate: caching, step 6.",
+    "定位：缓存，第 6 步。"
+   ],
+   [
+    "Rule: static first, dynamic last.",
+    "规则：静态在前，动态在后。"
+   ],
+   [
+    "Act: reorder and enable caching.",
+    "行动：调整顺序并开启缓存。"
+   ]
+  ],
+  "takeaway": "Order stable content first and enable caching to cut both time and cost.",
+  "takeawayZh": "稳定内容放前面并开启缓存，同时降低时间与成本。"
+ },
+ {
+  "id": "D2.5-q2",
+  "scenario": "S1",
+  "tag": "D2 · Prompt Reuse",
+  "stem": "Caching is enabled, but the bill is unchanged. The developer inserts the customer's ticket text at the top of the request, above the fixed policy and instructions.",
+  "evidence": [
+   "caching: enabled",
+   "ticket text: above the fixed content",
+   "result: no savings"
+  ],
+  "ask": "What is the most likely cause and fix?",
+  "select": 1,
+  "options": [
+   {
+    "t": "The cache is too small; add four more breakpoints.",
+    "ok": false,
+    "why": "Breakpoints do not fix an unstable prefix.",
+    "mis": "M1"
+   },
+   {
+    "t": "The per-request ticket breaks the prefix; move it after the cache breakpoint and keep fixed content first.",
+    "ok": true,
+    "why": "The cache hits only when everything before the breakpoint is identical."
+   },
+   {
+    "t": "The ticket should be summarized by a larger model.",
+    "ok": false,
+    "why": "It does not address order.",
+    "mis": "M4"
+   },
+   {
+    "t": "Caching never saves money.",
+    "ok": false,
+    "why": "It does when the prefix repeats.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: unstable prefix.",
+    "分类：前缀不稳定。"
+   ],
+   [
+    "Rule: dynamic last.",
+    "规则：动态在后。"
+   ],
+   [
+    "Act: reorder.",
+    "行动：调整顺序。"
+   ]
+  ],
+  "takeaway": "A per-request document before fixed content breaks the prefix.",
+  "takeawayZh": "每次请求不同的文档放在固定内容之前会破坏前缀。"
+ },
+ {
+  "id": "D2.5-q3",
+  "scenario": "S6",
+  "tag": "D2 · Prompt Reuse",
+  "stem": "A team enables caching on a prompt that is called a few times a day, well beyond the cache TTL between calls. The team expects savings.",
+  "evidence": [
+   "calls: a few a day",
+   "gap between calls: longer than the TTL"
+  ],
+  "ask": "What is the correct assessment?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Caching always lowers cost regardless of call pattern.",
+    "ok": false,
+    "why": "Writes cost more than normal input.",
+    "mis": "M1"
+   },
+   {
+    "t": "Caching pays only when the same prefix repeats within the TTL, so little or no benefit is expected; check usage fields.",
+    "ok": true,
+    "why": "TTL governs whether a cache entry survives."
+   },
+   {
+    "t": "Caching works only for the first call of each day.",
+    "ok": false,
+    "why": "It depends on the TTL window.",
+    "mis": "M1"
+   },
+   {
+    "t": "Increase max_tokens to fix it.",
+    "ok": false,
+    "why": "It is unrelated.",
+    "mis": "M1"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: cache TTL.",
+    "分类：缓存 TTL。"
+   ],
+   [
+    "Rule: the prefix must repeat within the TTL.",
+    "规则：前缀要在 TTL 内重复。"
+   ],
+   [
+    "Act: verify and measure.",
+    "行动：核对并测量。"
+   ]
+  ],
+  "takeaway": "Caching pays only for repeated prefixes within the TTL.",
+  "takeawayZh": "缓存只对 TTL 内重复的前缀划算。"
+ },
+ {
+  "id": "D2.5-q4",
+  "scenario": "S6",
+  "tag": "D2 · Prompt Reuse",
+  "stem": "A company's support procedure is stable, used by every unit, and needs approval before changes plus the ability to roll back a bad edit. Today it is a shared document of prompt fragments that teams assemble themselves.",
+  "evidence": [
+   "procedure: stable, org-wide",
+   "need: approval and rollback",
+   "current: prompt library of fragments"
+  ],
+  "ask": "What is the best packaging?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Keep the prompt library and ask teams to be careful.",
+    "ok": false,
+    "why": "No version or rollback.",
+    "mis": "M5"
+   },
+   {
+    "t": "Email the new procedure to all units.",
+    "ok": false,
+    "why": "Copies drift.",
+    "mis": "M2"
+   },
+   {
+    "t": "Put the procedure in the system prompt of every app.",
+    "ok": false,
+    "why": "It is hard to govern and rollback.",
+    "mis": "M2"
+   },
+   {
+    "t": "A versioned Skill distributed centrally with an owner and a rollback path.",
+    "ok": true,
+    "why": "Stable, high-frequency, org-wide processes become Skills."
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: packaging.",
+    "分类：打包方式。"
+   ],
+   [
+    "Rule: Skill for stable, shared, governed process.",
+    "规则：稳定、共享、需治理的流程用 Skill。"
+   ],
+   [
+    "Act: versioned Skill.",
+    "行动：版本化 Skill。"
+   ]
+  ],
+  "takeaway": "Any shared asset needs a version, an owner and a rollback path.",
+  "takeawayZh": "任何共享资产都需要版本、负责人和回滚路径。"
+ },
+ {
+  "id": "D2.5-q5",
+  "scenario": "S6",
+  "tag": "D2 · Prompt Reuse",
+  "stem": "A candidate says a Skill and an MCP server are interchangeable ways to share instructions. Another says a Skill sits on top of tools. A third says tools are built on top of Skills.",
+  "evidence": [
+   "claim 1: interchangeable",
+   "claim 2: Skill sits on top of tools",
+   "claim 3: tools built on Skills"
+  ],
+  "ask": "Which claim is correct?",
+  "select": 1,
+  "options": [
+   {
+    "t": "Skills and MCP servers are interchangeable.",
+    "ok": false,
+    "why": "MCP shares tools across clients; a Skill packages a procedure.",
+    "mis": "M1"
+   },
+   {
+    "t": "Tools are built on top of Skills.",
+    "ok": false,
+    "why": "Reversed.",
+    "mis": "M1"
+   },
+   {
+    "t": "A Skill sits on top of tools: it packages how to do a procedure and can specify which tools to use.",
+    "ok": true,
+    "why": "Tools are never built on top of a Skill."
+   },
+   {
+    "t": "Skills enforce rules that tools cannot.",
+    "ok": false,
+    "why": "Packaging does not enforce; hooks enforce.",
+    "mis": "M2"
+   }
+  ],
+  "reasoning": [
+   [
+    "Classify: primitives.",
+    "分类：原语。"
+   ],
+   [
+    "Rule: tool, MCP, Skill and hook answer different questions.",
+    "规则：工具、MCP、Skill、hook 回答不同问题。"
+   ],
+   [
+    "Act: choose claim 2.",
+    "行动：选第 2 个说法。"
+   ]
+  ],
+  "takeaway": "Packaging (Skill) and sharing (MCP) change distribution, not enforcement.",
+  "takeawayZh": "打包（Skill）和共享（MCP）改变的是分发，不是强制执行。"
+ }
+]

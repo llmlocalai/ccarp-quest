@@ -1,0 +1,142 @@
+{
+ "id": "INC-03",
+ "title": "The unexplained merge",
+ "domain": "D7",
+ "objectives": [
+  "D7.2",
+  "D5.1",
+  "D4.2"
+ ],
+ "brief": "Illustrative scenario. A developer generated a contract-review orchestrator (S5). Tests are green and review is approved. **Decide on the merge.**",
+ "stages": [
+  {
+   "clock": "T+00:00",
+   "reveal": [
+    {
+     "kind": "chat",
+     "title": "PR thread",
+     "lines": [
+      "Reviewer: what happens with an empty clause list?",
+      "Author: not sure, Claude wrote it."
+     ]
+    }
+   ],
+   "prompt": "What do you do?",
+   "choices": [
+    {
+     "t": "Pause the merge until the author can explain it, and add a test.",
+     "tag": "mitigate",
+     "pts": 10,
+     "fb": "Human understanding is a checklist dimension."
+    },
+    {
+     "t": "Merge since tests passed.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "Green is not understanding."
+    },
+    {
+     "t": "Add a linter.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Not the missing control."
+    },
+    {
+     "t": "Switch model.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Not a model problem."
+    }
+   ]
+  },
+  {
+   "clock": "T+00:30",
+   "reveal": [
+    {
+     "kind": "trace",
+     "title": "Test",
+     "lines": [
+      "empty list: returns approved with no checks"
+     ]
+    }
+   ],
+   "prompt": "What does that show?",
+   "choices": [
+    {
+     "t": "A security and correctness gap that green tests missed.",
+     "tag": "classify",
+     "pts": 10,
+     "fb": "The checklist covered what tests did not."
+    },
+    {
+     "t": "A style issue.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "It is a real defect."
+    },
+    {
+     "t": "An AI flag only.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Verified by running."
+    },
+    {
+     "t": "Nothing important.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "Contracts would pass unchecked."
+    }
+   ]
+  },
+  {
+   "clock": "T+01:00",
+   "reveal": [
+    {
+     "kind": "page",
+     "title": "Process",
+     "lines": [
+      "Team has 30 heavy users and many chat-only users."
+     ]
+    }
+   ],
+   "prompt": "What process change helps?",
+   "choices": [
+    {
+     "t": "Automate the four-dimension checklist into gates, and run a champion rollout.",
+     "tag": "learn",
+     "pts": 10,
+     "fb": "Automates and spreads practice."
+    },
+    {
+     "t": "Ban generated code.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Overcorrects."
+    },
+    {
+     "t": "Rely on reviewers alone.",
+     "tag": "wrong",
+     "pts": -3,
+     "fb": "Does not scale."
+    },
+    {
+     "t": "Do nothing.",
+     "tag": "wrong",
+     "pts": -5,
+     "fb": "Recurs."
+    }
+   ]
+  }
+ ],
+ "debrief": [
+  "Green tests do not prove understanding.",
+  "The human decides; flags are input.",
+  "Automate the checklist."
+ ],
+ "regressionEvals": [
+  "Empty clause list is rejected"
+ ],
+ "monitors": [
+  "Checklist pass rate"
+ ]
+}

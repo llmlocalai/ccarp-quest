@@ -1,0 +1,131 @@
+{
+ "id": "D7",
+ "order": 7,
+ "weight": 7,
+ "minutes": 3,
+ "title": "Chapter 7 · Developer Enablement & Operations",
+ "zh": "第7章 · 开发者赋能与运维",
+ "intro": "Developer Enablement & Operations carries 7 percent of the exam. This chapter walks each mission in order.",
+ "introZh": "开发者赋能与运维占考试的百分之7。本章按顺序讲每个任务。",
+ "paras": [
+  {
+   "h": true,
+   "en": "Chapter 7. Developer Enablement & Operations.",
+   "zh": "第7章。开发者赋能与运维。"
+  },
+  {
+   "h": true,
+   "en": "D7.1. Configure Claude Tools and Environments for Teams.",
+   "zh": "D7.1。为团队配置 Claude 工具与环境。",
+   "links": []
+  },
+  {
+   "en": "A shared Skill is pushed to every team as a flat package, with no version and no rollback.",
+   "zh": "一个共享 Skill 以扁平包的形式推给所有团队，没有版本也没有回滚。"
+  },
+  {
+   "en": "One bad edit reaches everyone, and bad output continues during a manual fix.",
+   "zh": "一次错误修改会波及所有人，手动修复期间坏输出持续产生。"
+  },
+  {
+   "en": "Any shared asset needs a version, an owner, and a rollback path.",
+   "zh": "任何共享资产都需要版本、负责人和回滚路径。"
+  },
+  {
+   "en": "Follow a decision order. If the caller is a program, use an API Skill.",
+   "zh": "按顺序决策。调用方是程序，就用 API Skill。"
+  },
+  {
+   "en": "If it is a coding asset in a repo, use a project Skill. Git gives you rollback.",
+   "zh": "如果是仓库里的编码资产，用项目 Skill，git 提供回滚。"
+  },
+  {
+   "en": "For people teams, ask if you need centralized versioning and rollback. If yes, use a plugin.",
+   "zh": "对人的团队，问是否需要集中版本和回滚，需要就用 plugin。"
+  },
+  {
+   "en": "Audience size alone never decides. An org provisioned Skill has the weakest rollback.",
+   "zh": "只看受众规模从来不是依据。组织级 Skill 的回滚能力最弱。"
+  },
+  {
+   "en": "Roll out with one champion per department first, then small waves. Set cost policy before the first bill.",
+   "zh": "先每个部门一个 champion，再分小批推广，并在第一张账单前设好成本策略。"
+  },
+  {
+   "h": true,
+   "en": "D7.2. Improve Developer Workflows.",
+   "zh": "D7.2。改进开发者工作流。",
+   "links": []
+  },
+  {
+   "en": "Tests are green and review is approved.",
+   "zh": "测试是绿的，评审也通过了。"
+  },
+  {
+   "en": "But the author cannot explain how one input is handled.",
+   "zh": "但作者说不清楚某个输入是怎么处理的。"
+  },
+  {
+   "en": "Pause the merge. A linter or a faster model is not the missing control.",
+   "zh": "暂停合并。缺的控制不是 linter，也不是更快的模型。"
+  },
+  {
+   "en": "The checklist has four dimensions: correctness, security, maintainability, and human understanding.",
+   "zh": "清单有四个维度：正确性、安全性、可维护性和人的理解。"
+  },
+  {
+   "en": "Human understanding means the person merging can explain the code, including untested inputs.",
+   "zh": "人的理解指合并的人能解释代码，包括未测试的输入。"
+  },
+  {
+   "en": "Automate checklist items into tests and evals every change must pass.",
+   "zh": "把清单项自动化成每次改动都必须通过的测试和评测。"
+  },
+  {
+   "en": "An AI flag in a review is input, not a conclusion. The human decides.",
+   "zh": "评审中 AI 的标记是输入，不是结论，由人决定。"
+  },
+  {
+   "en": "Watch for uneven adoption and for teams staying at simple chat.",
+   "zh": "留意采用不均，以及团队停留在简单聊天。"
+  },
+  {
+   "h": true,
+   "en": "D7.3. Support Debugging and Operations.",
+   "zh": "D7.3。支持调试与运维。",
+   "links": []
+  },
+  {
+   "en": "Traffic is flat, but cost doubled.",
+   "zh": "流量没变，成本却翻了一倍。"
+  },
+  {
+   "en": "The architect translates symptoms into architectural root causes, and teaches the path.",
+   "zh": "架构师把症状翻译成架构层面的根因，并教会团队这条路径。"
+  },
+  {
+   "en": "For cost up with flat usage, check the per request model tier and the cache hit rate.",
+   "zh": "用量不变成本上升，先查每个请求的模型档位和缓存命中率。"
+  },
+  {
+   "en": "For quality declining with no code change, rerun the eval set and check model, prompt, and corpus.",
+   "zh": "质量下降且没改代码，重跑评测集并检查模型、prompt 和语料。"
+  },
+  {
+   "en": "For a latency spike, trace the slowest link: tokens per request, the slowest tool, and cache behavior.",
+   "zh": "延迟飙升就追踪最慢环节：每请求 token、最慢的工具、缓存行为。"
+  },
+  {
+   "en": "For an intermittent tool failure, check its auth and rate limits, and trace one failed call.",
+   "zh": "工具间歇失败，检查它的授权和限流，并追踪一次失败调用。"
+  },
+  {
+   "en": "Raising the tier or disabling the cache are heavy distractors.",
+   "zh": "提高档位或关闭缓存是笨重的干扰项。"
+  },
+  {
+   "en": "Build autonomy with a runbook and an escalation path.",
+   "zh": "用运行手册和升级路径建立自主能力。"
+  }
+ ]
+}

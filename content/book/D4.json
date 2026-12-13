@@ -1,0 +1,265 @@
+{
+ "id": "D4",
+ "order": 4,
+ "weight": 16,
+ "minutes": 4,
+ "title": "Chapter 4 · Evaluation, Testing & Optimization",
+ "zh": "第4章 · 评测、测试与优化",
+ "intro": "Evaluation, Testing & Optimization carries 16 percent of the exam. This chapter walks each mission in order.",
+ "introZh": "评测、测试与优化占考试的百分之16。本章按顺序讲每个任务。",
+ "paras": [
+  {
+   "h": true,
+   "en": "Chapter 4. Evaluation, Testing & Optimization.",
+   "zh": "第4章。评测、测试与优化。"
+  },
+  {
+   "h": true,
+   "en": "D4.1. Define Metrics and Acceptance Criteria.",
+   "zh": "D4.1。定义指标与验收标准。",
+   "links": []
+  },
+  {
+   "en": "A prototype scores ninety two percent on a test written last week.",
+   "zh": "原型在上周写的测试上得了 92%。"
+  },
+  {
+   "en": "Nobody can say whether that is good, because no one wrote the bar first.",
+   "zh": "没人说得清这好不好，因为没人事先写过标准。"
+  },
+  {
+   "en": "Write the eval suite before production code. It gates every later change.",
+   "zh": "先写评测集再写生产代码，它是之后每次改动的关卡。"
+  },
+  {
+   "en": "Set thresholds from the business requirement, not from what the prototype scored.",
+   "zh": "阈值来自业务要求，而不是原型的得分。"
+  },
+  {
+   "en": "Write field names. Turn each failure mode into a dataset category.",
+   "zh": "写出字段名，把每个失败模式变成数据集类别。"
+  },
+  {
+   "en": "Add noisy and adversarial input.",
+   "zh": "加入噪声和对抗输入。"
+  },
+  {
+   "en": "Read results by category. A higher average can hide an edge case that got worse.",
+   "zh": "按类别看结果，更高的平均值可能掩盖某个变差的边缘情况。"
+  },
+  {
+   "en": "Map technical metrics to sponsor KPIs. Task success becomes first-contact resolution.",
+   "zh": "把技术指标映射到发起方 KPI，任务成功率对应首次解决率。"
+  },
+  {
+   "en": "Multi-turn assistants are scored on the whole conversation.",
+   "zh": "多轮助手要按整段对话来评分。"
+  },
+  {
+   "h": true,
+   "en": "D4.2. Build Evaluation Datasets and Frameworks.",
+   "zh": "D4.2。构建评测数据集与框架。",
+   "links": []
+  },
+  {
+   "en": "A team uses an LLM judge to grade whether any claim was auto-denied.",
+   "zh": "团队用 LLM 评审来判断是否有理赔被自动拒绝。"
+  },
+  {
+   "en": "The risk is high, so they reached for a judge. That is the mistake.",
+   "zh": "风险高，所以他们选了评审模型，这是错误。"
+  },
+  {
+   "en": "Ask one question: does this check need explanation?",
+   "zh": "只问一个问题：这个检查需要解释吗？"
+  },
+  {
+   "en": "If a deterministic check exists, use code, even for high-risk behavior.",
+   "zh": "只要存在确定性检查就用代码，高风险也一样。"
+  },
+  {
+   "en": "Use a judge for tone, reasoning, and faithfulness, with a rubric, fixed labels, and a rationale.",
+   "zh": "语气、推理、忠实度用评审模型，配评分细则、固定标签和理由。"
+  },
+  {
+   "en": "Calibrate it against human labels, and run it on a different model.",
+   "zh": "用人工标注校准它，并且用另一个模型来跑。"
+  },
+  {
+   "en": "Human review is for high-risk or novel behavior. Sample only.",
+   "zh": "人工审核用于高风险或新行为，只做抽样。"
+  },
+  {
+   "en": "The riskiest moment is a stale eval. The prompt changed and the golden set did not.",
+   "zh": "最危险的是评测过期：prompt 变了，金标集没变。"
+  },
+  {
+   "en": "Eval runs fail loudly. A silent model fallback mixes two models scores.",
+   "zh": "评测运行要大声失败。静默回退模型会把两个模型的分数混在一起。"
+  },
+  {
+   "h": true,
+   "en": "D4.3. Design A/B and Shadow Experiments.",
+   "zh": "D4.3。设计 A/B 与影子实验。",
+   "links": []
+  },
+  {
+   "en": "A variant lifts overall accuracy from ninety one to ninety three percent.",
+   "zh": "一个变体把总体准确率从 91% 提高到 93%。"
+  },
+  {
+   "en": "A key segment drops from eighty five to seventy.",
+   "zh": "一个关键细分从 85% 降到 70%。"
+  },
+  {
+   "en": "Set the hypothesis, one primary metric, the minimum effect, and the guardrails before the run.",
+   "zh": "运行前定好假设、单一主指标、最小效应和护栏。"
+  },
+  {
+   "en": "Register segment guardrails in advance. Choosing a metric after the data is outcome-shopping.",
+   "zh": "提前登记细分护栏，看了数据再选指标是挑结果。"
+  },
+  {
+   "en": "Here the guardrail fails, so do not ship. Statistically significant is not enough.",
+   "zh": "这里护栏失败，所以不能上线。统计显著还不够。"
+  },
+  {
+   "en": "Keep effect size and confidence apart. Confidence is the cost of being wrong.",
+   "zh": "把效应大小和置信度分开。置信度是出错的代价。"
+  },
+  {
+   "en": "Halving the effect roughly quadruples the sample you need.",
+   "zh": "效应减半，所需样本大约变成四倍。"
+  },
+  {
+   "en": "For a regulated change, mirror traffic as a shadow test and score it offline.",
+   "zh": "对受监管的变更，镜像流量做影子测试并离线评分。"
+  },
+  {
+   "en": "You lose real user signal and depend on gold answers or a rubric.",
+   "zh": "代价是失去真实用户信号，要依赖金标答案或评分细则。"
+  },
+  {
+   "h": true,
+   "en": "D4.4. Diagnose Performance Issues.",
+   "zh": "D4.4。诊断性能问题。",
+   "links": []
+  },
+  {
+   "en": "After a document refresh, the assistant gives confident wrong answers.",
+   "zh": "文档刷新之后，助手给出自信的错误答案。"
+  },
+  {
+   "en": "The model version and latency did not change.",
+   "zh": "模型版本和延迟都没有变。"
+  },
+  {
+   "en": "List what changed and what did not. The fix follows what changed.",
+   "zh": "列出变了什么、没变什么，修复跟着变了的走。"
+  },
+  {
+   "en": "The documents changed, so check the reindex and chunk relevance first.",
+   "zh": "文档变了，所以先查重建索引和块相关性。"
+  },
+  {
+   "en": "Raising the model tier is the wrong lever. Nothing about the model changed.",
+   "zh": "提高模型档位是错的杠杆，模型本身没变。"
+  },
+  {
+   "en": "For a hallucination, ground the answer. More instruction does not fix it.",
+   "zh": "对幻觉要做接地，更多指令修不好。"
+  },
+  {
+   "en": "For a model swap with no evaluation, re-select the model behind an eval gate.",
+   "zh": "对没做评测的换模型，要在评测关卡后重新选。"
+  },
+  {
+   "en": "For missing subagent results, trace across the orchestrator and add a coverage check.",
+   "zh": "对缺失的 subagent 结果，沿 orchestrator 追踪并加覆盖检查。"
+  },
+  {
+   "en": "Whatever the fix, pin versions and keep an update runbook ready.",
+   "zh": "无论怎么修，都要固定版本并备好升级手册。"
+  },
+  {
+   "h": true,
+   "en": "D4.5. Optimize Token Use, Latency and Cost.",
+   "zh": "D4.5。优化 token 使用、延迟与成本。",
+   "links": []
+  },
+  {
+   "en": "A sizing spreadsheet multiplies average tokens by monthly volume.",
+   "zh": "一个测算表用平均 token 乘月调用量。"
+  },
+  {
+   "en": "A long tail of big requests makes the real bill two to three times higher.",
+   "zh": "大请求的长尾让真实账单高出两到三倍。"
+  },
+  {
+   "en": "Get volume from the business owner. Count follow-up calls in multi-turn conversations.",
+   "zh": "调用量向业务负责人要，多轮对话的后续调用也要算。"
+  },
+  {
+   "en": "Model the token distribution. Price input, output, cache reads and cache writes.",
+   "zh": "按 token 分布建模，对输入、输出、缓存读和缓存写分别计价。"
+  },
+  {
+   "en": "Run a sensitivity case: double the volume and push tokens toward the tail.",
+   "zh": "做一个敏感性情形：调用量翻倍，token 偏向长尾。"
+  },
+  {
+   "en": "Over budget? Change the architecture before writing code.",
+   "zh": "超预算？在写代码之前改架构。"
+  },
+  {
+   "en": "Cut loaded context, cache the stable prefix, and choose the cheapest tier that clears the bar.",
+   "zh": "减少加载上下文，缓存稳定前缀，选能达标的最便宜档位。"
+  },
+  {
+   "en": "If async is allowed, price the Batch API discount. Check BAA coverage for regulated data.",
+   "zh": "如果允许异步，计入 Batch API 折扣；受监管数据要确认 BAA 覆盖。"
+  },
+  {
+   "en": "Every lever stays behind the eval gate. Design to p95.",
+   "zh": "每个杠杆都在评测关卡之后，并按 p95 设计。"
+  },
+  {
+   "h": true,
+   "en": "D4.6. Monitor Production with Logging and Observability.",
+   "zh": "D4.6。用日志与可观测性监控生产系统。",
+   "links": []
+  },
+  {
+   "en": "Dashboards stay green for a quarter, while quality erodes.",
+   "zh": "仪表盘绿了一个季度，质量却在下滑。"
+  },
+  {
+   "en": "Log request, response, context, and outcome on every call.",
+   "zh": "每次调用都记录请求、响应、上下文和结果。"
+  },
+  {
+   "en": "Sample production outputs and score them by segment.",
+   "zh": "抽样生产输出并按细分评分。"
+  },
+  {
+   "en": "Task success comes from downstream acceptance, not from the model confidence.",
+   "zh": "任务成功看下游是否接受，不看模型置信度。"
+  },
+  {
+   "en": "Label outputs accept, revise, or reject. Feed the labels back into the eval suite.",
+   "zh": "把输出标为接受、修改或拒绝，并回流到评测集。"
+  },
+  {
+   "en": "Set anomaly alerts, such as cost above one fifty percent of the seven day average.",
+   "zh": "设置异常告警，比如成本超过七日平均的 150%。"
+  },
+  {
+   "en": "Use one shared trace ID across the orchestrator and subagents.",
+   "zh": "在 orchestrator 和 subagent 之间用同一个 trace ID。"
+  },
+  {
+   "en": "The decision log is sensitive data. Minimize it, limit retention, and control access.",
+   "zh": "决策日志本身是敏感数据：最小化、限制保留、控制访问。"
+  }
+ ]
+}

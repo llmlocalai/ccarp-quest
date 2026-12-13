@@ -1,0 +1,335 @@
+{
+ "id": "D4.4",
+ "domain": "D4",
+ "title": "Diagnose Performance Issues",
+ "zh": "诊断性能问题",
+ "guide": "Diagnose performance issues in Claude-based systems and recommend corrective actions.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "After a document refresh the assistant gives confident wrong answers. Model version and latency did not change. List what changed and what did not, then fix what changed.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Diagnose by elimination",
+   "body": [
+    "List what changed and what did not. The fix follows what changed. **Read the givens as eliminations:** \"no code change\" rules out a rollback, \"model version unchanged\" rules out a model update, \"flat volume\" points to per-request cost."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Failure types and their fixes",
+   "body": [
+    "Each failure type has its own fix: **prompt failure** (vague instructions followed inconsistently) means edit the prompt. **Hallucination** (confident and ungrounded) means ground with retrieval, tools and verification; more instruction does not fix it. **Model mismatch** (wrong tier, or a swap with no evaluation) means re-select behind an eval gate. **Retrieval or index failure** (confident wrong answers after a document refresh, model and latency unchanged) means check reindex and chunk relevance first. **Orchestrator-worker failure** (missing or conflicting units) means trace across orchestrator and subagents and separate recoverable from unrecoverable.",
+    "Architectures fail first in different places. An **agent** fails at unbounded tool calls and growing context, so set a per-turn token budget, a tool-call cap and stop conditions. **RAG** fails at retrieval-quality drift, so track precision and recall as a system metric. A **document pipeline** has no exception path unless you add confidence scores and a human route. An **orchestrator-workers** system has fuzzy failure boundaries, fragmented traces and silent loss.",
+    "Version pinning applies to every architecture: pin versions, watch deprecation pages, and keep an update runbook."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S4, quality dropped after a document refresh with no code change. The team checks the reindex and chunk relevance first, using a labeled retrieval set. In S5, a fleet of 20 subagents returns 780 results out of 800 contracts. A coverage check against the manifest finds the 20 missing units."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Distractors raise the model tier, add more prompt instructions for a hallucination, or roll back when nothing was deployed. The right answer matches the failure type to its fix."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "List what changed and what did not. The fix follows what changed.",
+   "zh": "列出变了什么、没变什么，修复跟着变了的走。"
+  },
+  {
+   "en": "Hallucination is fixed by grounding, not by more instruction.",
+   "zh": "幻觉用接地解决，不是更多指令。"
+  },
+  {
+   "en": "Confident wrong answers after a document refresh: check reindex and chunk relevance first.",
+   "zh": "文档刷新后出现自信的错误答案：先查重建索引和块相关性。"
+  },
+  {
+   "en": "Agents need a per-turn token budget, a tool-call cap, and stop conditions.",
+   "zh": "agent 要有每轮 token 预算、工具调用上限和停止条件。"
+  },
+  {
+   "en": "Orchestrator-workers need a shared trace ID, a recoverable versus unrecoverable boundary, and a coverage check.",
+   "zh": "orchestrator-workers 要有共享 trace ID、可恢复与不可恢复边界以及覆盖检查。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Raise the model tier for a hallucination.",
+   "move": "Ground with retrieval, tools and verification.",
+   "why": "More capability does not ground claims.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Add more instructions for a hallucination.",
+   "move": "Add grounding structure.",
+   "why": "More instruction does not fix it.",
+   "mis": "M2"
+  },
+  {
+   "trap": "Roll back when nothing was deployed.",
+   "move": "Check what did change, such as the index.",
+   "why": "The givens eliminate rollback.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Trust a pipeline with no exception path.",
+   "move": "Add confidence scores and human routing.",
+   "why": "Edge-case failure equals clean success."
+  }
+ ],
+ "cues": [
+  "confident wrong answers after a refresh",
+  "no code change",
+  "model and latency unchanged",
+  "missing subagent results",
+  "quality drop with healthy dashboards"
+ ],
+ "scene": {
+  "title": "Eliminate, then fix what changed",
+  "nodes": [
+   {
+    "id": "sym",
+    "x": 125,
+    "y": 110,
+    "w": 220,
+    "label": "Symptom",
+    "sub": "confident wrong answers",
+    "kind": "alert"
+   },
+   {
+    "id": "chg",
+    "x": 400,
+    "y": 40,
+    "w": 200,
+    "label": "Changed",
+    "sub": "documents refreshed",
+    "kind": "box"
+   },
+   {
+    "id": "same",
+    "x": 400,
+    "y": 190,
+    "w": 230,
+    "label": "Did not change",
+    "sub": "model, latency, code",
+    "kind": "store"
+   },
+   {
+    "id": "idx",
+    "x": 700,
+    "y": 40,
+    "w": 220,
+    "label": "Check retrieval first",
+    "sub": "reindex, chunk relevance",
+    "kind": "gate"
+   },
+   {
+    "id": "lab",
+    "x": 700,
+    "y": 190,
+    "w": 220,
+    "label": "Labeled retrieval set",
+    "sub": "precision, recall",
+    "kind": "tool"
+   },
+   {
+    "id": "bad",
+    "x": 400,
+    "y": 360,
+    "w": 230,
+    "label": "Raise the tier",
+    "sub": "wrong lever",
+    "kind": "alert"
+   },
+   {
+    "id": "fix",
+    "x": 700,
+    "y": 360,
+    "w": 220,
+    "label": "Fix and re-evaluate",
+    "sub": "behind the gate",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "sym",
+    "to": "chg"
+   },
+   {
+    "id": "e2",
+    "from": "sym",
+    "to": "same"
+   },
+   {
+    "id": "e3",
+    "from": "chg",
+    "to": "idx"
+   },
+   {
+    "id": "e4",
+    "from": "idx",
+    "to": "lab"
+   },
+   {
+    "id": "e5",
+    "from": "sym",
+    "to": "bad",
+    "dashed": true
+   },
+   {
+    "id": "e6",
+    "from": "lab",
+    "to": "fix"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "sym"
+    ],
+    "bad": [
+     "sym"
+    ],
+    "caption": "Confident but wrong"
+   },
+   {
+    "line": 2,
+    "show": [
+     "chg",
+     "e1"
+    ],
+    "hi": [
+     "chg"
+    ],
+    "caption": "Documents changed"
+   },
+   {
+    "line": 3,
+    "show": [
+     "same",
+     "e2"
+    ],
+    "hi": [
+     "same"
+    ],
+    "caption": "Model and latency did not"
+   },
+   {
+    "line": 4,
+    "show": [
+     "idx",
+     "e3"
+    ],
+    "ok": [
+     "idx"
+    ],
+    "caption": "Check retrieval first"
+   },
+   {
+    "line": 5,
+    "show": [
+     "lab",
+     "e4"
+    ],
+    "ok": [
+     "lab"
+    ],
+    "caption": "Measure retrieval"
+   },
+   {
+    "line": 6,
+    "show": [
+     "bad",
+     "e5"
+    ],
+    "bad": [
+     "bad"
+    ],
+    "caption": "Not a bigger model"
+   },
+   {
+    "line": 7,
+    "show": [
+     "fix",
+     "e6"
+    ],
+    "ok": [
+     "fix"
+    ],
+    "caption": "Fix, then re-evaluate"
+   }
+  ]
+ },
+ "narration": [
+  "After a document refresh, the assistant gives confident wrong answers.",
+  "The model version and latency did not change.",
+  "List what changed and what did not. The fix follows what changed.",
+  "The documents changed, so check the reindex and chunk relevance first.",
+  "Raising the model tier is the wrong lever. Nothing about the model changed.",
+  "For a hallucination, ground the answer. More instruction does not fix it.",
+  "For a model swap with no evaluation, re-select the model behind an eval gate.",
+  "For missing subagent results, trace across the orchestrator and add a coverage check.",
+  "Whatever the fix, pin versions and keep an update runbook ready."
+ ],
+ "narrationZh": [
+  "文档刷新之后，助手给出自信的错误答案。",
+  "模型版本和延迟都没有变。",
+  "列出变了什么、没变什么，修复跟着变了的走。",
+  "文档变了，所以先查重建索引和块相关性。",
+  "提高模型档位是错的杠杆，模型本身没变。",
+  "对幻觉要做接地，更多指令修不好。",
+  "对没做评测的换模型，要在评测关卡后重新选。",
+  "对缺失的 subagent 结果，沿 orchestrator 追踪并加覆盖检查。",
+  "无论怎么修，都要固定版本并备好升级手册。"
+ ],
+ "cards": [
+  {
+   "q": "How to start a diagnosis?",
+   "a": "List what changed and what did not; read the givens as eliminations.",
+   "zh": "列出变与不变。"
+  },
+  {
+   "q": "Fix for hallucination?",
+   "a": "Ground with retrieval, tools, verification; more instruction does not fix it.",
+   "zh": "接地：检索、工具、验证。"
+  },
+  {
+   "q": "Confident wrong answers after a refresh?",
+   "a": "Check reindex and chunk relevance first.",
+   "zh": "先查重建索引和块相关性。"
+  },
+  {
+   "q": "Where do agents fail first?",
+   "a": "Unbounded tool calls and growing context; budget, cap and stop conditions.",
+   "zh": "无界工具调用和上下文增长。"
+  },
+  {
+   "q": "Orchestrator-workers failure boundary?",
+   "a": "Fuzzy; use a shared trace ID, recoverable vs unrecoverable, and a coverage check.",
+   "zh": "边界模糊，用共享 trace ID 和覆盖检查。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D3.4",
+  "D3.5",
+  "D4.6",
+  "D1.4"
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "id": "D5.4",
+ "domain": "D5",
+ "title": "Ensure Compliance: Controls, Owners and Evidence",
+ "zh": "确保合规：控制、负责人与证据",
+ "guide": "Ensure compliance with applicable regulations (e.g., GDPR, HIPAA, FedRAMP) in solution design.",
+ "level": "untested",
+ "minutes": 50,
+ "hook": "A team holds a Claude Enterprise license and says the CUI workload is covered. FedRAMP means only authorized routes qualify, and a license count is not an authorization.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "The route is a prerequisite, not proof",
+   "body": [
+    "Compliance filters routes and entry points first, before identity, authorization, data handling and observability. **The route is a prerequisite, not proof.** Every obligation becomes three things: a specific technical control, a named owner, and continuously updated evidence. Evidence is the most commonly missing piece.",
+    "Governance constraints **exclude options first** (pass or fail). Cost and convenience only decide among what is left."
+   ],
+   "table": {
+    "head": [
+     "Constraint",
+     "Route or integration"
+    ],
+    "rows": [
+     [
+      "Attorney-client privilege",
+      "Firm's own app plus a gateway that holds the keys, enforces access control and owns the audit log"
+     ],
+     [
+      "HIPAA",
+      "BAA covers the exact configuration; minimum necessary; log model version, user, data scope"
+     ],
+     [
+      "GDPR / EU residency",
+      "Pin the region per request; EU residency means a cloud-provider route (the direct API is US or global only)"
+     ],
+     [
+      "FedRAMP",
+      "Only Claude for Government, Bedrock GovCloud, or Vertex Assured Workloads. A Claude Enterprise license is not compliant"
+     ],
+     [
+      "Internal policy",
+      "CIO-approved cloud; reuse SSO, data classification, logging"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "The register and the evidence",
+   "body": [
+    "Build a **control register**: obligation, control, owner, evidence. Reviewers accept signed agreements, config screenshots, authorization records and a log query that returns a result. They do not accept a design doc that names a control with no owner and no evidence. A prompt instruction to handle health data carefully is not HIPAA evidence; a BAA plus an enabled configuration is.",
+    "**Not used for training is not the same as not retained.** Data can be excluded from training and still be retained for logging, abuse prevention or legal reasons. Configurations drift, so revalidate the register periodically.",
+    "On cloud-provider routes, model ID strings differ, features may lag, and Bedrock and Vertex require explicit region configuration. Accepting a default or global endpoint is the classic residency violation. Write an entry-point responsibility map before integration code. Procurement and data residency decide the primary route; latency decides only what a secondary route is used for."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S7 summarizes CUI for a defense agency under FedRAMP High. Only an authorized route is considered, and the register records the control, the platform lead as owner, and the authorization record as evidence. A Claude Enterprise license count does not enter the decision."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Reason from the exam rule, not from \"DoD already uses Bedrock.\" Filter by authorization first. Distractors pick a route on cost, name a control with no owner or evidence, or treat a license as compliance."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Compliance filters routes first. The route is a prerequisite, not proof.",
+   "zh": "合规先过滤路线。路线是前提，不是证明。"
+  },
+  {
+   "en": "Every obligation needs a control, a named owner and continuously updated evidence.",
+   "zh": "每项义务都要有控制、指定负责人、持续更新的证据。"
+  },
+  {
+   "en": "FedRAMP: only authorized routes. A Claude Enterprise license is not compliant.",
+   "zh": "FedRAMP：只有已授权路线，Claude Enterprise 许可不等于合规。"
+  },
+  {
+   "en": "EU residency: pin the region per request, on a cloud-provider route. Never accept a default or global endpoint.",
+   "zh": "欧盟驻留：每次请求固定区域，走云厂商路线，绝不接受默认或全球端点。"
+  },
+  {
+   "en": "Not used for training is not the same as not retained.",
+   "zh": "不用于训练不等于不保留。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Rely on a Claude Enterprise license for CUI.",
+   "move": "Use an authorized FedRAMP route.",
+   "why": "License is not authorization.",
+   "mis": "M5"
+  },
+  {
+   "trap": "Name a control with no owner or evidence.",
+   "move": "Fill all three.",
+   "why": "Reviewers do not accept it."
+  },
+  {
+   "trap": "Accept a default region on a cloud route.",
+   "move": "Set the region explicitly.",
+   "why": "The classic residency violation.",
+   "mis": "M5"
+  },
+  {
+   "trap": "Choose the route for lowest cost first.",
+   "move": "Let governance exclude options first.",
+   "why": "Cost decides only among what is left.",
+   "mis": "M5"
+  }
+ ],
+ "cues": [
+  "CUI or FedRAMP",
+  "EU residency",
+  "HIPAA PHI",
+  "a control register",
+  "a route chosen for convenience"
+ ],
+ "scene": {
+  "title": "Governance excludes first",
+  "nodes": [
+   {
+    "id": "ob",
+    "x": 104,
+    "y": 110,
+    "w": 180,
+    "label": "Obligation",
+    "sub": "FedRAMP High",
+    "kind": "user"
+   },
+   {
+    "id": "flt",
+    "x": 350,
+    "y": 110,
+    "w": 220,
+    "label": "Authorization filter",
+    "sub": "pass or fail routes",
+    "kind": "gate"
+   },
+   {
+    "id": "ok",
+    "x": 650,
+    "y": 40,
+    "w": 250,
+    "label": "Authorized route",
+    "sub": "GovCloud or Assured Workloads",
+    "kind": "cloud"
+   },
+   {
+    "id": "no",
+    "x": 650,
+    "y": 190,
+    "w": 250,
+    "label": "Enterprise license",
+    "sub": "not an authorization",
+    "kind": "alert"
+   },
+   {
+    "id": "reg",
+    "x": 350,
+    "y": 330,
+    "w": 260,
+    "label": "Control register",
+    "sub": "control, owner, evidence",
+    "kind": "store"
+   },
+   {
+    "id": "ev",
+    "x": 660,
+    "y": 330,
+    "w": 240,
+    "label": "Evidence",
+    "sub": "config, record, log query",
+    "kind": "tool"
+   },
+   {
+    "id": "cost",
+    "x": 350,
+    "y": 480,
+    "w": 300,
+    "label": "Cost and convenience",
+    "sub": "only among what is left",
+    "kind": "box"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "ob",
+    "to": "flt"
+   },
+   {
+    "id": "e2",
+    "from": "flt",
+    "to": "ok"
+   },
+   {
+    "id": "e3",
+    "from": "flt",
+    "to": "no",
+    "dashed": true
+   },
+   {
+    "id": "e4",
+    "from": "flt",
+    "to": "reg"
+   },
+   {
+    "id": "e5",
+    "from": "reg",
+    "to": "ev"
+   },
+   {
+    "id": "e6",
+    "from": "ok",
+    "to": "cost"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "ob",
+     "flt",
+     "e1"
+    ],
+    "hi": [
+     "ob"
+    ],
+    "caption": "A FedRAMP High workload"
+   },
+   {
+    "line": 2,
+    "show": [
+     "no",
+     "e3"
+    ],
+    "bad": [
+     "no"
+    ],
+    "caption": "A license is not enough"
+   },
+   {
+    "line": 3,
+    "show": [
+     "ok",
+     "e2"
+    ],
+    "ok": [
+     "ok"
+    ],
+    "caption": "Authorized routes only"
+   },
+   {
+    "line": 4,
+    "show": [
+     "reg",
+     "e4"
+    ],
+    "hi": [
+     "reg"
+    ],
+    "caption": "Control, owner, evidence"
+   },
+   {
+    "line": 5,
+    "show": [
+     "ev",
+     "e5"
+    ],
+    "ok": [
+     "ev"
+    ],
+    "caption": "Evidence reviewers accept"
+   },
+   {
+    "line": 7,
+    "show": [
+     "cost",
+     "e6"
+    ],
+    "hi": [
+     "cost"
+    ],
+    "caption": "Then cost decides"
+   }
+  ]
+ },
+ "narration": [
+  "A team holds a Claude Enterprise license and says the CUI workload is covered.",
+  "For FedRAMP, only authorized routes qualify. A license count is not an authorization.",
+  "Compliance filters routes first. Cost and convenience only decide among what is left.",
+  "The route is a prerequisite, not proof.",
+  "Every obligation needs a control, a named owner, and evidence that stays current.",
+  "Reviewers accept a signed agreement, a config screenshot, an authorization record, or a log query that returns a result.",
+  "A prompt line about handling data carefully is not evidence. A BAA plus an enabled configuration is.",
+  "On cloud routes, set the region explicitly. A default or global endpoint breaks residency.",
+  "Not used for training is not the same as not retained. Revalidate the register on a schedule."
+ ],
+ "narrationZh": [
+  "团队持有 Claude Enterprise 许可，就说 CUI 工作负载已经合规。",
+  "对于 FedRAMP，只有已授权路线才算，许可数量不是授权。",
+  "合规先过滤路线，成本和便利只在剩下的里面选。",
+  "路线是前提，不是证明。",
+  "每项义务都要有控制、指定负责人和持续更新的证据。",
+  "审核者接受签署的协议、配置截图、授权记录或能返回结果的日志查询。",
+  "一句小心处理数据的 prompt 不是证据，BAA 加已启用的配置才是。",
+  "在云厂商路线上要明确设置区域，默认或全球端点会破坏数据驻留。",
+  "不用于训练不等于不保留。定期重新验证登记表。"
+ ],
+ "cards": [
+  {
+   "q": "Order of integration decisions?",
+   "a": "Compliance filters routes first, then identity, authorization, data, observability.",
+   "zh": "先合规，再身份、授权、数据、可观测性。"
+  },
+  {
+   "q": "What does every obligation need?",
+   "a": "A control, a named owner, and current evidence.",
+   "zh": "控制、负责人、证据。"
+  },
+  {
+   "q": "FedRAMP routes?",
+   "a": "Claude for Government, Bedrock GovCloud, Vertex Assured Workloads; a Claude Enterprise license is not compliant.",
+   "zh": "已授权路线。"
+  },
+  {
+   "q": "What breaks residency on cloud routes?",
+   "a": "Accepting a default or global endpoint instead of an explicit region.",
+   "zh": "默认或全球端点。"
+  },
+  {
+   "q": "Not trained on versus not retained?",
+   "a": "Different: data can be retained for logging, abuse prevention or legal reasons.",
+   "zh": "二者不同。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D3.2",
+  "D6.2",
+  "D5.1",
+  "D4.6"
+ ]
+}

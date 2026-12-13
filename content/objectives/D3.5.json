@@ -1,0 +1,388 @@
+{
+ "id": "D3.5",
+ "domain": "D3",
+ "title": "Design a RAG Pipeline: Chunking and Indexing",
+ "zh": "设计 RAG 流水线：分块与索引",
+ "guide": "Design a RAG pipeline with appropriate chunking and indexing strategies.",
+ "level": "untested",
+ "minutes": 45,
+ "hook": "Chunking looks at the corpus. Indexing looks at how queries are phrased. They are two independent decisions, and the answer always states the three-way trade-off: quality, latency and maintenance cost.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Two independent decisions",
+   "body": [
+    "**Chunking** looks at the corpus itself and its structure. **Indexing** looks at how queries are phrased across the whole corpus. Decide them separately.",
+    "RAG is for a **stable corpus** that is chunked and indexed, with relevant chunks placed in context. Used for live state, it fails by design."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Options and the trade-off",
+   "body": [
+    "Chunking: **fixed-size with overlap** for homogeneous, weakly structured text and the simplest build. **Semantic** when each chunk must stand alone as coherent prose. **Hierarchical** for numbered-section documents such as contracts, manuals, policy and the FMR, where section context carries meaning; keep a section path on each chunk.",
+    "Indexing: **dense** (embedding) for paraphrase, concept and intent matching. **Sparse** (BM25 or keyword) for exact tokens such as part numbers, citations, error codes and TAS or SFIS codes. **Hybrid with reciprocal rank fusion (RRF)** for mixed query patterns, the common production case. RRF sums 1/(k+rank) across lists, needs only rank and no score calibration, and is the lowest-tuning default.",
+    "Always state the **three-way trade-off**: retrieval quality versus latency versus maintenance cost. Smaller chunks plus hybrid indexing raise quality and latency together. Larger chunks plus dense-only is cheaper and faster but misses exact codes. An answer that skips the trade-off is incomplete."
+   ],
+   "table": {
+    "head": [
+     "Decision",
+     "Option",
+     "Use when"
+    ],
+    "rows": [
+     [
+      "Chunking",
+      "Fixed-size + overlap",
+      "Homogeneous, weakly structured text"
+     ],
+     [
+      "Chunking",
+      "Semantic",
+      "Each chunk must stand alone"
+     ],
+     [
+      "Chunking",
+      "Hierarchical",
+      "Numbered sections where context matters"
+     ],
+     [
+      "Indexing",
+      "Dense",
+      "Paraphrase, concept, intent"
+     ],
+     [
+      "Indexing",
+      "Sparse (BM25)",
+      "Exact tokens and codes"
+     ],
+     [
+      "Indexing",
+      "Hybrid + RRF",
+      "Mixed query patterns"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S9 has a section-numbered policy library, so hierarchical chunking with a section path on each chunk. S10 queries mix exact codes (TAS) with plain-English phrasing, so hybrid indexing with RRF."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "A confident answer built on the wrong chunk looks identical to a correct one. Measure retrieval with a labeled set. A pipeline that is correct at launch quietly degrades as documents grow. Sample 3 of the exam guide: after a document refresh, confident wrong answers point to retrieval and indexing first."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Chunking follows the corpus structure. Indexing follows how queries are phrased.",
+   "zh": "分块看语料结构，索引看查询怎么问。"
+  },
+  {
+   "en": "Hierarchical chunking with a section path for numbered-section documents.",
+   "zh": "带章节路径的层级分块，适用于有编号章节的文档。"
+  },
+  {
+   "en": "Dense for meaning, sparse for exact codes, hybrid with RRF for mixed queries.",
+   "zh": "稠密索引找语义，稀疏索引找精确代码，混合加 RRF 处理混合查询。"
+  },
+  {
+   "en": "State the three-way trade-off: quality, latency, maintenance cost.",
+   "zh": "说明三方取舍：质量、延迟、维护成本。"
+  },
+  {
+   "en": "Measure retrieval with a labeled set. Pipelines degrade quietly as documents grow.",
+   "zh": "用标注集测量检索，文档增长时流水线会悄悄退化。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Use dense-only search for part numbers and TAS codes.",
+   "move": "Add sparse or hybrid indexing.",
+   "why": "Dense misses exact tokens.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Use fixed-size chunks on a numbered policy manual.",
+   "move": "Use hierarchical chunks with section paths.",
+   "why": "Section context carries meaning.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Skip the trade-off statement.",
+   "move": "State quality, latency and maintenance cost.",
+   "why": "The answer is incomplete without it."
+  },
+  {
+   "trap": "Assume retrieval stays correct after launch.",
+   "move": "Measure with a labeled set.",
+   "why": "It degrades quietly.",
+   "mis": "M3"
+  }
+ ],
+ "cues": [
+  "numbered-section documents",
+  "exact codes in queries",
+  "mixed paraphrase and exact queries",
+  "confident but wrong after a document refresh",
+  "a choice between chunk sizes"
+ ],
+ "scene": {
+  "title": "Chunk by the corpus, index by the queries",
+  "nodes": [
+   {
+    "id": "doc",
+    "x": 100,
+    "y": 100,
+    "w": 170,
+    "label": "Policy library",
+    "sub": "numbered sections",
+    "kind": "store"
+   },
+   {
+    "id": "ch",
+    "x": 340,
+    "y": 100,
+    "w": 220,
+    "label": "Hierarchical chunks",
+    "sub": "section path on each",
+    "kind": "tool"
+   },
+   {
+    "id": "q",
+    "x": 109,
+    "y": 300,
+    "w": 190,
+    "label": "Queries",
+    "sub": "codes and paraphrase",
+    "kind": "user"
+   },
+   {
+    "id": "den",
+    "x": 400,
+    "y": 300,
+    "w": 170,
+    "label": "Dense index",
+    "sub": "meaning",
+    "kind": "tool"
+   },
+   {
+    "id": "sp",
+    "x": 400,
+    "y": 430,
+    "w": 170,
+    "label": "Sparse index",
+    "sub": "exact tokens",
+    "kind": "tool"
+   },
+   {
+    "id": "rrf",
+    "x": 680,
+    "y": 360,
+    "w": 200,
+    "label": "RRF fusion",
+    "sub": "1/(k+rank)",
+    "kind": "gate"
+   },
+   {
+    "id": "ans",
+    "x": 880,
+    "y": 130,
+    "w": 150,
+    "label": "Answer",
+    "sub": "with section cited",
+    "kind": "box"
+   },
+   {
+    "id": "lab",
+    "x": 680,
+    "y": 110,
+    "w": 200,
+    "label": "Labeled retrieval set",
+    "sub": "measure quality",
+    "kind": "store"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "doc",
+    "to": "ch"
+   },
+   {
+    "id": "e2",
+    "from": "q",
+    "to": "den"
+   },
+   {
+    "id": "e3",
+    "from": "q",
+    "to": "sp"
+   },
+   {
+    "id": "e4",
+    "from": "den",
+    "to": "rrf"
+   },
+   {
+    "id": "e5",
+    "from": "sp",
+    "to": "rrf"
+   },
+   {
+    "id": "e6",
+    "from": "ch",
+    "to": "rrf"
+   },
+   {
+    "id": "e7",
+    "from": "rrf",
+    "to": "ans"
+   },
+   {
+    "id": "e8",
+    "from": "lab",
+    "to": "rrf",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "doc",
+     "ch",
+     "e1"
+    ],
+    "hi": [
+     "ch"
+    ],
+    "caption": "Chunk by structure"
+   },
+   {
+    "line": 2,
+    "show": [
+     "q",
+     "den",
+     "e2"
+    ],
+    "hi": [
+     "den"
+    ],
+    "caption": "Dense: meaning"
+   },
+   {
+    "line": 3,
+    "show": [
+     "sp",
+     "e3"
+    ],
+    "hi": [
+     "sp"
+    ],
+    "caption": "Sparse: exact codes"
+   },
+   {
+    "line": 4,
+    "show": [
+     "rrf",
+     "e4",
+     "e5",
+     "e6"
+    ],
+    "ok": [
+     "rrf"
+    ],
+    "caption": "Fuse by rank"
+   },
+   {
+    "line": 5,
+    "show": [
+     "ans",
+     "e7"
+    ],
+    "ok": [
+     "ans"
+    ],
+    "caption": "Cite the section"
+   },
+   {
+    "line": 7,
+    "show": [
+     "lab",
+     "e8"
+    ],
+    "hi": [
+     "lab"
+    ],
+    "caption": "Measure retrieval"
+   }
+  ]
+ },
+ "narration": [
+  "Two independent decisions: chunking and indexing.",
+  "Chunking looks at the corpus. Numbered policy sections call for hierarchical chunks with a section path on each.",
+  "Indexing looks at how queries are phrased.",
+  "Dense indexes match meaning. Sparse indexes match exact tokens like TAS codes.",
+  "Mixed queries are the common case. Use hybrid indexing with reciprocal rank fusion.",
+  "It needs only ranks, so there is no score calibration to tune.",
+  "Always state the trade-off: retrieval quality, latency, and maintenance cost.",
+  "A confident answer on the wrong chunk looks exactly like a correct one.",
+  "So measure retrieval with a labeled set, and keep measuring as documents grow."
+ ],
+ "narrationZh": [
+  "两个独立的决定：分块和索引。",
+  "分块看语料。有编号的政策章节适合每块都带章节路径的层级分块。",
+  "索引看查询的措辞。",
+  "稠密索引匹配语义，稀疏索引匹配 TAS 代码之类的精确词。",
+  "混合查询最常见，用混合索引加倒数排名融合。",
+  "它只需要排名，不用调分数校准。",
+  "一定要说明取舍：检索质量、延迟和维护成本。",
+  "基于错误块的自信答案看起来和正确答案一模一样。",
+  "所以用标注集测量检索，并在文档增长时持续测量。"
+ ],
+ "cards": [
+  {
+   "q": "What does chunking depend on?",
+   "a": "The corpus and its structure.",
+   "zh": "语料及其结构。"
+  },
+  {
+   "q": "What does indexing depend on?",
+   "a": "How queries are phrased across the whole corpus.",
+   "zh": "整个语料面对的查询措辞。"
+  },
+  {
+   "q": "Hierarchical chunking when?",
+   "a": "Numbered-section documents like contracts, manuals, policy, FMR; keep a section path on each chunk.",
+   "zh": "有编号章节的文档。"
+  },
+  {
+   "q": "What does RRF do?",
+   "a": "Sums 1/(k+rank) across lists; needs only rank; lowest-tuning hybrid default.",
+   "zh": "按排名融合，无需分数校准。"
+  },
+  {
+   "q": "The three-way trade-off?",
+   "a": "Retrieval quality versus latency versus maintenance cost.",
+   "zh": "质量、延迟、维护成本。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D3.6",
+  "D2.4",
+  "D1.2",
+  "D4.1"
+ ]
+}

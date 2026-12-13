@@ -1,0 +1,344 @@
+{
+ "id": "D5.1",
+ "domain": "D5",
+ "title": "Implement Guardrails and Safety Controls",
+ "zh": "实施护栏与安全控制",
+ "guide": "Implement guardrails and safety controls.",
+ "level": "untested",
+ "minutes": 50,
+ "hook": "Claude refused every harmful test prompt, so the team assumes it will also block cross-tenant access. It will not. A normal-looking in-domain request that violates a policy exists in none of the trained layers.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Where the alignment boundary sits",
+   "body": [
+    "**Training-time alignment is Anthropic's job.** It lowers baseline risk for broadly harmful categories on every request, the same for every user. **Inference-time control is yours:** system instructions, runtime screening, tool authorization and human review enforce deployment-specific rules.",
+    "**Claude cannot enforce a rule it was never told.** Your domain policy, data rules and authorization model are not in the training. Broad harm goes to trained behavior. Tenant isolation, approved phrasing, refund sign-off and program eligibility go to the application layer."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Three control points, fail closed",
+   "body": [
+    "Place controls at three decision points, each answering a different question. **Input screening:** should this request reach the model? **Output screening:** can this output be returned safely? **Tool-call authorization:** can this caller do this action in this context? A control at one point does nothing for the others: an output filter at the end cannot stop a refund tool that already fired.",
+    "Use a model when intent is ambiguous or for judging toxicity and policy. Use a **deterministic rule** for blocklists, regex, length, schemas, and **almost always for tool authorization**: allowlist plus identity plus scope, provable and replayable. Scope comes from the server-side session, never from a model-supplied tool parameter. A classifier can be talked around, and a rule is brittle, so chain them and write down what each one misses.",
+    "**Fail closed** wherever a wrong pass-through causes harm. A guardrail that silently fails open is worse than none. Log every block and failure at a gate. For a Skill or prompt, remember neither enforces: a hook or authorization can. Handle refusals per category and rewrite or reset the refused turn, because resending the same context keeps getting refused. Verify current docs for exact stop reasons.",
+    "Skills carry supply-chain risk: a Skill is distributed code plus instructions. Audit network, shell, filesystem and credential use before trusting it, run it with least privilege and sandboxing, use a trusted-source policy (internal repos, verified publishers, signed releases), and record every audit outcome."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S7 sends regulated documents through input screening, then the model, then output screening that blocks disallowed fields, then deterministic authorization before any side effect, with every gate logged and set to fail closed."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "The common pull is toward a detective control such as a trace ID or more logging when a preventive option exists. Also watch for a Skill or prompt offered as enforcement, a scope read from a tool parameter the model fills in, and a screening service that times out and lets traffic through."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Anthropic trains against broad harm. Your domain policy and authorization are your application layer.",
+   "zh": "Anthropic 的训练覆盖广泛有害内容，领域政策和授权属于你的应用层。"
+  },
+  {
+   "en": "Three control points: input screening, output screening, tool-call authorization. One does not cover the others.",
+   "zh": "三个控制点：输入筛查、输出筛查、工具调用授权，互不替代。"
+  },
+  {
+   "en": "Tool authorization is deterministic: allowlist, identity and scope, provable and replayable.",
+   "zh": "工具授权是确定性的：允许名单、身份、范围，可证明可重放。"
+  },
+  {
+   "en": "Scope comes from the server-side session, never from a model-supplied tool parameter.",
+   "zh": "范围来自服务端会话，绝不来自模型提供的工具参数。"
+  },
+  {
+   "en": "Fail closed where a wrong pass-through causes harm, and log every block.",
+   "zh": "放行错误会造成危害的地方要 fail closed，并记录每次拦截。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Claude refused every harmful test, so it will block cross-tenant access.",
+   "move": "Enforce tenant isolation in the application layer.",
+   "why": "Trained behavior does not know your policy.",
+   "mis": "M1"
+  },
+  {
+   "trap": "Put the never-allowed rule in a Skill or prompt.",
+   "move": "Use a hook or authorization.",
+   "why": "Neither a Skill nor a prompt enforces.",
+   "mis": "M2"
+  },
+  {
+   "trap": "Add trace IDs when a gate is available.",
+   "move": "Prevent first; log as well.",
+   "why": "Logs tell you later.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Let the screening service pass traffic on timeout.",
+   "move": "Fail closed and log.",
+   "why": "A guardrail that fails open is worse than none."
+  }
+ ],
+ "cues": [
+  "a never-allowed action",
+  "tenant isolation",
+  "a screening service that times out",
+  "a Skill from an unknown source",
+  "a refund tool the model can call"
+ ],
+ "scene": {
+  "title": "Three gates, fail closed",
+  "nodes": [
+   {
+    "id": "in",
+    "x": 90,
+    "y": 110,
+    "w": 150,
+    "label": "Request",
+    "sub": "",
+    "kind": "user"
+   },
+   {
+    "id": "is",
+    "x": 300,
+    "y": 110,
+    "w": 190,
+    "label": "Input screening",
+    "sub": "fail closed",
+    "kind": "gate"
+   },
+   {
+    "id": "m",
+    "x": 560,
+    "y": 110,
+    "w": 150,
+    "label": "Model",
+    "sub": "",
+    "kind": "model"
+   },
+   {
+    "id": "os",
+    "x": 790,
+    "y": 110,
+    "w": 200,
+    "label": "Output screening",
+    "sub": "fail closed",
+    "kind": "gate"
+   },
+   {
+    "id": "au",
+    "x": 560,
+    "y": 310,
+    "w": 280,
+    "label": "Tool authorization",
+    "sub": "allowlist, identity, scope",
+    "kind": "gate"
+   },
+   {
+    "id": "tool",
+    "x": 880,
+    "y": 310,
+    "w": 200,
+    "label": "Refund tool",
+    "sub": "side effect",
+    "kind": "tool"
+   },
+   {
+    "id": "sess",
+    "x": 300,
+    "y": 310,
+    "w": 240,
+    "label": "Server session",
+    "sub": "scope source",
+    "kind": "store"
+   },
+   {
+    "id": "log",
+    "x": 560,
+    "y": 470,
+    "w": 340,
+    "label": "Log every block and failure",
+    "sub": "",
+    "kind": "box"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "in",
+    "to": "is"
+   },
+   {
+    "id": "e2",
+    "from": "is",
+    "to": "m"
+   },
+   {
+    "id": "e3",
+    "from": "m",
+    "to": "os"
+   },
+   {
+    "id": "e4",
+    "from": "m",
+    "to": "au"
+   },
+   {
+    "id": "e5",
+    "from": "au",
+    "to": "tool"
+   },
+   {
+    "id": "e6",
+    "from": "sess",
+    "to": "au"
+   },
+   {
+    "id": "e7",
+    "from": "au",
+    "to": "log",
+    "dashed": true
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "in",
+     "is",
+     "e1"
+    ],
+    "hi": [
+     "is"
+    ],
+    "caption": "Should it reach the model?"
+   },
+   {
+    "line": 3,
+    "show": [
+     "m",
+     "e2"
+    ],
+    "hi": [
+     "m"
+    ],
+    "caption": "Model"
+   },
+   {
+    "line": 4,
+    "show": [
+     "os",
+     "e3"
+    ],
+    "hi": [
+     "os"
+    ],
+    "caption": "Can the output return?"
+   },
+   {
+    "line": 5,
+    "show": [
+     "au",
+     "e4"
+    ],
+    "ok": [
+     "au"
+    ],
+    "caption": "Can this caller act?"
+   },
+   {
+    "line": 6,
+    "show": [
+     "tool",
+     "e5",
+     "sess",
+     "e6"
+    ],
+    "ok": [
+     "sess"
+    ],
+    "caption": "Scope from the session"
+   },
+   {
+    "line": 7,
+    "show": [
+     "log",
+     "e7"
+    ],
+    "hi": [
+     "log"
+    ],
+    "caption": "Log every block"
+   }
+  ]
+ },
+ "narration": [
+  "A team saw Claude refuse every harmful test prompt.",
+  "They assume it will also block cross tenant access. It will not.",
+  "Anthropic trains against broad harm. Your domain policy and authorization are not in the training.",
+  "Place three controls. Input screening asks if the request should reach the model.",
+  "Output screening asks if the output can be returned.",
+  "Tool authorization asks if this caller can do this action now. Make it deterministic.",
+  "Take scope from the server session, never from a parameter the model fills in.",
+  "Fail closed. A guardrail that fails open is worse than none.",
+  "A Skill or a prompt cannot enforce a rule. A hook or authorization can."
+ ],
+ "narrationZh": [
+  "团队看到 Claude 拒绝了所有有害测试提示。",
+  "他们以为它也会阻止跨租户访问，其实不会。",
+  "Anthropic 训练覆盖广泛有害内容，你的领域政策和授权不在训练里。",
+  "放三个控制。输入筛查问：这个请求该不该到达模型。",
+  "输出筛查问：这个输出能不能返回。",
+  "工具授权问：这个调用者现在能不能做这个动作，要做成确定性的。",
+  "范围取自服务端会话，不取自模型填写的参数。",
+  "要 fail closed。静默放行的护栏比没有更糟。",
+  "Skill 或 prompt 无法强制规则，hook 或授权可以。"
+ ],
+ "cards": [
+  {
+   "q": "Who owns what in safety?",
+   "a": "Anthropic trains against broad harm; you own domain policy, data rules, authorization at inference time.",
+   "zh": "Anthropic 管广泛有害，你管领域规则。"
+  },
+  {
+   "q": "Three control points?",
+   "a": "Input screening, output screening, tool-call authorization.",
+   "zh": "输入、输出、工具授权。"
+  },
+  {
+   "q": "Where does scope come from?",
+   "a": "The server-side session, never a model-supplied parameter.",
+   "zh": "服务端会话。"
+  },
+  {
+   "q": "What does fail closed mean?",
+   "a": "When a gate fails or times out, block the request and log it.",
+   "zh": "失败或超时就拦截并记录。"
+  },
+  {
+   "q": "Skill supply-chain steps?",
+   "a": "Audit, runtime isolation, trusted-source policy, record outcomes.",
+   "zh": "审计、隔离、可信来源、记录。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D5.2",
+  "D3.1",
+  "D2.2",
+  "D5.3"
+ ]
+}

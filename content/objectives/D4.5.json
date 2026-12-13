@@ -1,0 +1,326 @@
+{
+ "id": "D4.5",
+ "domain": "D4",
+ "title": "Optimize Token Use, Latency and Cost",
+ "zh": "优化 token 使用、延迟与成本",
+ "guide": "Optimize token usage, latency, and cost while maintaining quality.",
+ "level": "untested",
+ "minutes": 50,
+ "hook": "A sizing spreadsheet multiplies average tokens by monthly volume. A long tail of big requests makes the real bill 2 to 3 times higher. Model the distribution, not the average.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Sizing is a model, not a guess",
+   "body": [
+    "Get call volume from the **business owner**, not sampled from logs, and count follow-up calls in multi-turn conversations. Compute tokens per request as a **distribution**. A long tail can skew average-based estimates 2 to 3 times.",
+    "Monthly cost is input tokens times input price plus output tokens times output price, with cached tokens at the cache-read price plus cache-write cost. Compare it to the budget cap. If the SLA allows async work, price the Batch API discount, and confirm BAA coverage for regulated data. Verify current prices before quoting numbers."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "Sensitivity, then the levers",
+   "body": [
+    "Run a **sensitivity analysis**: double the call volume and shift tokens toward the long tail. If over budget, **change the architecture before writing code**: narrow the scope, use a cheaper tier, add caching, or batch.",
+    "The levers, in the order they usually pay: cut loaded context (progressive discovery, retrieval), cache the stable prefix, pick the cheapest tier per step that clears the eval bar, batch async work, stream for perceived latency, and set effort levels. **Quality stays gated by the eval suite** at every step. Design to p95.",
+    "Cost per request tells you more than monthly spend. Break it down per request, because an average hides a few costly or wrong requests."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "S8 sizes classification of 50,000 documents a day. The team models the token distribution including a tail of long documents, runs a double-volume sensitivity case, caches the shared prefix, and routes easy segments to the cheaper tier behind thresholds."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Average is the trap in a cost stem. The correct option models the distribution, includes cache writes and reads, and runs a sensitivity case. Distractors multiply average by volume, or cut cost by dropping the eval gate."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Get volume from the business owner. Count follow-up calls.",
+   "zh": "调用量向业务负责人要，别从日志抽样；多轮对话的后续调用也要算。"
+  },
+  {
+   "en": "Model the token distribution, not the average. A long tail skews estimates 2 to 3 times.",
+   "zh": "按 token 分布建模，不要用平均值，长尾会让估算偏差 2 到 3 倍。"
+  },
+  {
+   "en": "Run a sensitivity analysis: double the volume and shift tokens toward the tail.",
+   "zh": "做敏感性分析：调用量翻倍，token 向长尾偏移。"
+  },
+  {
+   "en": "If over budget, change the architecture before writing code.",
+   "zh": "超预算就在写代码之前改架构。"
+  },
+  {
+   "en": "Every cost lever stays gated by the eval suite.",
+   "zh": "每个成本杠杆都要受评测集把关。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Multiply average tokens by volume.",
+   "move": "Model the token distribution.",
+   "why": "The long tail skews it 2 to 3 times.",
+   "mis": "M10"
+  },
+  {
+   "trap": "Cut cost by dropping the eval gate.",
+   "move": "Cut cost behind the gate.",
+   "why": "You lose the quality bar.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Estimate volume from sampled logs.",
+   "move": "Get it from the business owner.",
+   "why": "Logs miss growth and follow-ups."
+  },
+  {
+   "trap": "Price synchronous work when async is allowed.",
+   "move": "Price the Batch API discount.",
+   "why": "A lever left unpriced."
+  }
+ ],
+ "cues": [
+  "an average-based estimate",
+  "a budget cap",
+  "async allowed in the SLA",
+  "a long tail of big requests",
+  "doubling of volume"
+ ],
+ "scene": {
+  "title": "Size from the distribution",
+  "nodes": [
+   {
+    "id": "vol",
+    "x": 114,
+    "y": 100,
+    "w": 200,
+    "label": "Call volume",
+    "sub": "from the business owner",
+    "kind": "user"
+   },
+   {
+    "id": "dist",
+    "x": 360,
+    "y": 100,
+    "w": 230,
+    "label": "Token distribution",
+    "sub": "not the average",
+    "kind": "gate"
+   },
+   {
+    "id": "avg",
+    "x": 360,
+    "y": 280,
+    "w": 230,
+    "label": "Average x volume",
+    "sub": "2 to 3x off",
+    "kind": "alert"
+   },
+   {
+    "id": "cost",
+    "x": 660,
+    "y": 100,
+    "w": 230,
+    "label": "Monthly cost model",
+    "sub": "input, output, cache",
+    "kind": "tool"
+   },
+   {
+    "id": "sens",
+    "x": 660,
+    "y": 280,
+    "w": 240,
+    "label": "Sensitivity",
+    "sub": "double volume, heavy tail",
+    "kind": "gate"
+   },
+   {
+    "id": "lev",
+    "x": 360,
+    "y": 450,
+    "w": 280,
+    "label": "Levers",
+    "sub": "less context, cache, tier, batch",
+    "kind": "store"
+   },
+   {
+    "id": "eval",
+    "x": 700,
+    "y": 450,
+    "w": 230,
+    "label": "Eval gate",
+    "sub": "quality stays fixed",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "vol",
+    "to": "dist"
+   },
+   {
+    "id": "e2",
+    "from": "dist",
+    "to": "cost"
+   },
+   {
+    "id": "e3",
+    "from": "avg",
+    "to": "cost",
+    "dashed": true
+   },
+   {
+    "id": "e4",
+    "from": "cost",
+    "to": "sens"
+   },
+   {
+    "id": "e5",
+    "from": "sens",
+    "to": "lev"
+   },
+   {
+    "id": "e6",
+    "from": "lev",
+    "to": "eval"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "vol",
+     "dist",
+     "e1"
+    ],
+    "hi": [
+     "dist"
+    ],
+    "caption": "Volume and a distribution"
+   },
+   {
+    "line": 2,
+    "show": [
+     "avg",
+     "e3"
+    ],
+    "bad": [
+     "avg"
+    ],
+    "caption": "The average misleads"
+   },
+   {
+    "line": 3,
+    "show": [
+     "cost",
+     "e2"
+    ],
+    "ok": [
+     "cost"
+    ],
+    "caption": "Build the cost model"
+   },
+   {
+    "line": 4,
+    "show": [
+     "sens",
+     "e4"
+    ],
+    "hi": [
+     "sens"
+    ],
+    "caption": "Stress it"
+   },
+   {
+    "line": 6,
+    "show": [
+     "lev",
+     "e5"
+    ],
+    "hi": [
+     "lev"
+    ],
+    "caption": "Pull the levers"
+   },
+   {
+    "line": 7,
+    "show": [
+     "eval",
+     "e6"
+    ],
+    "ok": [
+     "eval"
+    ],
+    "caption": "Gate each one"
+   }
+  ]
+ },
+ "narration": [
+  "A sizing spreadsheet multiplies average tokens by monthly volume.",
+  "A long tail of big requests makes the real bill two to three times higher.",
+  "Get volume from the business owner. Count follow-up calls in multi-turn conversations.",
+  "Model the token distribution. Price input, output, cache reads and cache writes.",
+  "Run a sensitivity case: double the volume and push tokens toward the tail.",
+  "Over budget? Change the architecture before writing code.",
+  "Cut loaded context, cache the stable prefix, and choose the cheapest tier that clears the bar.",
+  "If async is allowed, price the Batch API discount. Check BAA coverage for regulated data.",
+  "Every lever stays behind the eval gate. Design to p95."
+ ],
+ "narrationZh": [
+  "一个测算表用平均 token 乘月调用量。",
+  "大请求的长尾让真实账单高出两到三倍。",
+  "调用量向业务负责人要，多轮对话的后续调用也要算。",
+  "按 token 分布建模，对输入、输出、缓存读和缓存写分别计价。",
+  "做一个敏感性情形：调用量翻倍，token 偏向长尾。",
+  "超预算？在写代码之前改架构。",
+  "减少加载上下文，缓存稳定前缀，选能达标的最便宜档位。",
+  "如果允许异步，计入 Batch API 折扣；受监管数据要确认 BAA 覆盖。",
+  "每个杠杆都在评测关卡之后，并按 p95 设计。"
+ ],
+ "cards": [
+  {
+   "q": "Where does volume come from?",
+   "a": "The business owner, not sampled logs; count follow-ups.",
+   "zh": "业务负责人。"
+  },
+  {
+   "q": "Why a distribution?",
+   "a": "A long tail skews average-based estimates by 2 to 3 times.",
+   "zh": "长尾使平均估算偏 2 到 3 倍。"
+  },
+  {
+   "q": "What does a sensitivity analysis do?",
+   "a": "Doubles call volume and shifts tokens toward the tail.",
+   "zh": "调用量翻倍、token 偏长尾。"
+  },
+  {
+   "q": "Over budget: what first?",
+   "a": "Change the architecture before code: scope, tier, caching, batching.",
+   "zh": "先改架构。"
+  },
+  {
+   "q": "Cost levers stay gated by?",
+   "a": "The eval suite and p95 design.",
+   "zh": "评测集与 p95 设计。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D1.6",
+  "D2.5",
+  "D3.3",
+  "D4.3"
+ ]
+}

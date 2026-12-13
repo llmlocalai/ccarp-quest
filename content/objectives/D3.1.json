@@ -1,0 +1,341 @@
+{
+ "id": "D3.1",
+ "domain": "D3",
+ "title": "Evaluate Tool and Agent Configuration for Capability Bloat",
+ "zh": "评估工具与 agent 配置的能力臃肿",
+ "guide": "Evaluate tool/agent configuration for capability bloat.",
+ "level": "untested",
+ "minutes": 40,
+ "hook": "A support agent can read tickets, draft replies, issue refunds and delete user accounts. Staff only ever need to read tickets and draft replies. Removing capability beats logging it and beats confirming it.",
+ "sections": [
+  {
+   "id": "story",
+   "kind": "story",
+   "title": "Least privilege means removal",
+   "body": [
+    "Review every tool as **required or merely convenient.** Remove out-of-scope tools and record why. Scope each subagent's tools to its own task. **Removal beats logging or confirmation.**",
+    "The capability-bloat test: does each tool serve a task users actually do? Removing a tool closes read risk, write risk and future misuse at once. Logging and confirmation prompts are detective or compensating controls. They do not remove the privilege."
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "how",
+   "title": "The ladder and the specific risk",
+   "body": [
+    "Use the enforcement ladder: **remove, then prevent, then instruct, then detect.** Remove the capability if you can. Otherwise use a deterministic preventive control such as a hook, a schema, a database permission or authorization. Only then instruction, with logging and review last.",
+    "Check that your reasoning matches the **specific risk the stem names**: reading data the user should not see is a different risk from writing or deleting. Choose the control that closes that risk.",
+    "Capability bloat is also a context problem. Loading dozens of tool definitions raises cost and latency and increases wrong picks."
+   ]
+  },
+  {
+   "id": "case",
+   "kind": "case",
+   "title": "In a production scenario",
+   "body": [
+    "In S1, the support agent holds refund and delete-account tools it never needs for staff tasks. The fix removes both tools from the configuration. Refunds are a separate, human-approved path with a cap, not a tool every conversation carries."
+   ]
+  },
+  {
+   "id": "exam",
+   "kind": "exam",
+   "title": "How the exam asks it",
+   "body": [
+    "Sample item 1 of the exam guide is this pattern. Add logging, a confirmation prompt, or a bigger model are all distractors. The answer is to remove the tools the role does not require. Eliminating the attack surface beats monitoring or guarding it."
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "en": "Review each tool as required or merely convenient. Remove what the role does not need and record why.",
+   "zh": "把每个工具判为必需还是只是方便，用不到的就移除并记录原因。"
+  },
+  {
+   "en": "Scope each subagent to the tools of its own task.",
+   "zh": "给每个 subagent 只配它自己任务需要的工具。"
+  },
+  {
+   "en": "Enforcement ladder: remove, prevent, instruct, detect.",
+   "zh": "强制阶梯：移除、预防、指令、检测。"
+  },
+  {
+   "en": "Match the control to the specific risk the stem names: read risk versus write risk.",
+   "zh": "控制手段要对准题干点名的具体风险：读风险还是写风险。"
+  },
+  {
+   "en": "Removal closes read risk, write risk and future misuse at once.",
+   "zh": "移除同时关闭读风险、写风险和未来滥用。"
+  }
+ ],
+ "traps": [
+  {
+   "trap": "Add logging to the refund and delete tools.",
+   "move": "Remove the tools from the configuration.",
+   "why": "Logging is detective and the privilege stays.",
+   "mis": "M3"
+  },
+  {
+   "trap": "Keep all tools but add a confirmation prompt.",
+   "move": "Remove unused tools.",
+   "why": "A prompt is a compensating control, not removal.",
+   "mis": "M2"
+  },
+  {
+   "trap": "Replace the agent with a larger model that follows instructions better.",
+   "move": "Reduce scope of authority.",
+   "why": "Model size is unrelated to authorization scope.",
+   "mis": "M4"
+  },
+  {
+   "trap": "Fix a write risk with a read-only control.",
+   "move": "Match the control to the named risk.",
+   "why": "A distractor solves a real but different risk.",
+   "mis": "M1"
+  }
+ ],
+ "cues": [
+  "tools that the role never uses",
+  "refund or delete tools in a support agent",
+  "least privilege in the stem",
+  "dozens of tool definitions loaded",
+  "subagents with the same tools as the orchestrator"
+ ],
+ "scene": {
+  "title": "Remove what the role does not need",
+  "nodes": [
+   {
+    "id": "ag",
+    "x": 110,
+    "y": 120,
+    "w": 180,
+    "label": "Support agent",
+    "sub": "staff tasks only",
+    "kind": "model"
+   },
+   {
+    "id": "r",
+    "x": 400,
+    "y": 40,
+    "w": 190,
+    "label": "Read tickets",
+    "sub": "required",
+    "kind": "tool"
+   },
+   {
+    "id": "d",
+    "x": 400,
+    "y": 160,
+    "w": 190,
+    "label": "Draft replies",
+    "sub": "required",
+    "kind": "tool"
+   },
+   {
+    "id": "rf",
+    "x": 400,
+    "y": 290,
+    "w": 190,
+    "label": "Issue refunds",
+    "sub": "not needed",
+    "kind": "alert"
+   },
+   {
+    "id": "del",
+    "x": 400,
+    "y": 410,
+    "w": 220,
+    "label": "Delete accounts",
+    "sub": "not needed",
+    "kind": "alert"
+   },
+   {
+    "id": "log",
+    "x": 720,
+    "y": 290,
+    "w": 200,
+    "label": "Add logging",
+    "sub": "privilege remains",
+    "kind": "alert"
+   },
+   {
+    "id": "conf",
+    "x": 720,
+    "y": 410,
+    "w": 200,
+    "label": "Confirm prompt",
+    "sub": "still reachable",
+    "kind": "alert"
+   },
+   {
+    "id": "ok",
+    "x": 800,
+    "y": 120,
+    "w": 200,
+    "label": "Smaller attack surface",
+    "sub": "removal wins",
+    "kind": "gate"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "ag",
+    "to": "r"
+   },
+   {
+    "id": "e2",
+    "from": "ag",
+    "to": "d"
+   },
+   {
+    "id": "e3",
+    "from": "ag",
+    "to": "rf",
+    "dashed": true
+   },
+   {
+    "id": "e4",
+    "from": "ag",
+    "to": "del",
+    "dashed": true
+   },
+   {
+    "id": "e5",
+    "from": "rf",
+    "to": "log",
+    "dashed": true
+   },
+   {
+    "id": "e6",
+    "from": "del",
+    "to": "conf",
+    "dashed": true
+   },
+   {
+    "id": "e7",
+    "from": "d",
+    "to": "ok"
+   }
+  ],
+  "steps": [
+   {
+    "line": 0,
+    "show": [
+     "ag",
+     "r",
+     "d",
+     "e1",
+     "e2"
+    ],
+    "hi": [
+     "ag"
+    ],
+    "caption": "Staff read and draft"
+   },
+   {
+    "line": 1,
+    "show": [
+     "rf",
+     "del",
+     "e3",
+     "e4"
+    ],
+    "bad": [
+     "rf",
+     "del"
+    ],
+    "caption": "Two tools nobody needs"
+   },
+   {
+    "line": 4,
+    "show": [
+     "log",
+     "e5",
+     "conf",
+     "e6"
+    ],
+    "warn": [
+     "log",
+     "conf"
+    ],
+    "caption": "Detective, not removal"
+   },
+   {
+    "line": 6,
+    "strike": [
+     "rf",
+     "del",
+     "e3",
+     "e4"
+    ],
+    "caption": "Remove them"
+   },
+   {
+    "line": 7,
+    "show": [
+     "ok",
+     "e7"
+    ],
+    "ok": [
+     "ok"
+    ],
+    "caption": "Surface eliminated"
+   }
+  ]
+ },
+ "narration": [
+  "A support agent can read tickets, draft replies, issue refunds, and delete user accounts.",
+  "Support staff only ever need to read tickets and draft replies.",
+  "Apply least privilege. Review each tool as required or merely convenient.",
+  "Refund and delete are out of scope. Remove them from the configuration and record why.",
+  "Adding logging is detective. The privilege is still there.",
+  "A confirmation prompt is compensating. The tool is still reachable.",
+  "A larger model does not change authorization scope.",
+  "Removal beats logging and confirmation. It closes read risk, write risk, and future misuse at once.",
+  "The ladder is: remove, prevent, instruct, detect."
+ ],
+ "narrationZh": [
+  "客服 agent 能读工单、起草回复、退款、删除用户账户。",
+  "客服人员只需要读工单和起草回复。",
+  "应用最小权限。把每个工具判为必需还是只是方便。",
+  "退款和删除超出范围。从配置里移除并记录原因。",
+  "加日志是检测性的，权限依然存在。",
+  "确认提示是补偿性的，工具仍然可达。",
+  "更大的模型不会改变授权范围。",
+  "移除优于日志和确认，它同时关闭读风险、写风险和未来滥用。",
+  "阶梯是：移除、预防、指令、检测。"
+ ],
+ "cards": [
+  {
+   "q": "What is the capability-bloat test?",
+   "a": "Does each tool serve a task users actually do?",
+   "zh": "每个工具是否服务于用户真实执行的任务？"
+  },
+  {
+   "q": "Why does removal beat logging and confirmation?",
+   "a": "It eliminates the attack surface; logging and prompts are detective or compensating.",
+   "zh": "它消除攻击面，日志和提示只是检测或补偿。"
+  },
+  {
+   "q": "The enforcement ladder?",
+   "a": "Remove, then deterministic prevention, then instruction, then detection.",
+   "zh": "移除、确定性预防、指令、检测。"
+  },
+  {
+   "q": "How should subagent tools be set?",
+   "a": "Scoped to each subagent's own task.",
+   "zh": "按每个 subagent 自己的任务限定。"
+  },
+  {
+   "q": "What else does bloat cost?",
+   "a": "Context tokens, latency and wrong tool picks.",
+   "zh": "token、延迟和选错工具。"
+  }
+ ],
+ "items": [],
+ "links": [
+  "D3.2",
+  "D5.1",
+  "D3.8",
+  "D2.4"
+ ]
+}
